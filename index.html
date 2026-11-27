@@ -173,6 +173,30 @@ h3 .nw{margin-left:6px}
 #codeIn{font:16px Inter;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);text-align:center}
 .gin .row{justify-content:center}.gin .row .btn{flex:1;justify-content:center}
 [data-open]{cursor:pointer}
+#itsm{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 20px) 20px calc(env(safe-area-inset-bottom,0px) + 20px)}
+#itsm[hidden]{display:none}
+.im-bg{position:absolute;inset:0;background:linear-gradient(160deg,rgba(108,76,241,.96),rgba(255,107,74,.96))}
+.im-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.im-fx i{position:absolute;bottom:-40px;font-style:normal;color:#fff;opacity:.9;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.im-in{position:relative;text-align:center;color:#fff;max-width:380px;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.im-t{font:700 clamp(52px,15vw,74px)/.95 Fraunces,serif;margin:0;color:#fff;text-shadow:0 4px 0 rgba(43,27,74,.35);font-style:italic;transform:rotate(-4deg)}
+.im-s{margin:2px 0 6px;font-weight:600;opacity:.95}
+.im-duo{display:flex;align-items:center;justify-content:center;margin:6px 0}
+.im-av{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font:700 30px Fraunces;color:#2B1B4A;background:#FFF6E0;border:4px solid #fff;z-index:2}
+.im-av.a{margin-right:-18px}.im-av.b{margin-left:-18px}
+.im-p{width:130px;border-radius:14px;overflow:hidden;border:4px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.35);background:#1B1230;z-index:1}
+.im-p img{width:100%;display:block}
+#itsm h3{font:700 24px/1.1 Fraunces;margin:4px 0 0;color:#fff}
+.im-n{margin:0;font-size:15px;opacity:.95;min-height:1em}
+.im-act{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:10px}
+.im-act .btn{justify-content:center;min-height:50px;font-size:16px}
+#itsm .btn.pri{background:#fff;color:#2B1B4A;border-color:#fff}
+#itsm .btn:not(.pri){background:transparent;color:#fff;border-color:#fff}
+@media(prefers-reduced-motion:no-preference){#itsm:not([hidden]) .im-t{animation:pop .55s cubic-bezier(.2,1.6,.4,1)}#itsm:not([hidden]) .im-av.a{animation:inL .6s ease-out}#itsm:not([hidden]) .im-av.b{animation:inR .6s ease-out}#itsm:not([hidden]) .im-p{animation:pop .7s .1s cubic-bezier(.2,1.5,.4,1) both}}
+@keyframes pop{0%{transform:scale(.3) rotate(-4deg);opacity:0}100%{transform:scale(1) rotate(-4deg);opacity:1}}
+@keyframes inL{from{transform:translateX(-120px);opacity:0}}@keyframes inR{from{transform:translateX(120px);opacity:0}}
+.im-p{transform:none}
 /* panneau détails */
 .side h3{font:700 22px Fraunces;margin:0 0 4px}
 .hook{font:500 21px/1.3 Fraunces,serif;margin:0 0 14px}
@@ -236,6 +260,11 @@ header{padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important}
 <div id="gate" hidden><div class="gin"><div class="logo">Ciné<span>·</span>match</div><p class="sub">Votre appli ciné à deux pour le Caméo.</p>
  <div id="gCode"><label class="sub" for="codeIn">Code du couple</label><input id="codeIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Code reçu par message"><p class="sub" id="gErr"></p></div>
  <p><b>Qui es-tu ?</b></p><div class="row"><button class="btn pri" data-who="valentin">Valentin</button><button class="btn pri" data-who="elisa">Elisa</button></div></div></div>
+<div id="itsm" hidden><div class="im-bg"></div><div class="im-fx" aria-hidden="true"></div><div class="im-in" role="dialog" aria-modal="true" aria-label="C'est un match">
+ <h2 class="im-t">It's a<br>match !</h2><p class="im-s" id="imSub"></p>
+ <div class="im-duo"><span class="im-av a" id="imA"></span><div class="im-p"><img id="imP" alt=""></div><span class="im-av b" id="imB"></span></div>
+ <h3 id="imTitle"></h3><p class="im-n" id="imNext"></p>
+ <div class="im-act"><button class="btn pri" id="imGo">Voir les séances</button><button class="btn" id="imLater">Continuer à swiper</button></div></div></div>
 <header><div class="wrap">
  <div class="top"><div><div class="logo">Ciné<span>·</span>match</div><div class="sub" id="week">Au Caméo, Namur</div></div>
  <div class="topr"><span class="sub" id="me"></span><button class="btn s gear" id="gear" aria-label="Réglages">⚙ Réglages</button></div></div>
@@ -768,7 +797,29 @@ document.getElementById('evList').addEventListener('click',e=>{const b=e.target.
 function route(){const h=(location.hash||'#swiper').slice(1);const v=['swiper','matchs','programme','affiche','events'].includes(h)?h:'swiper';
  document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
  document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
-function renderAll(){renderDeck();renderMatchs();renderProg();renderAff();renderEvents()}
+
+// ---- It's a match !
+let matchInit=false,imQueue=[];const SEEN='cm-seen';let seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem(SEEN)||'[]'))}catch(e){}
+const saveSeen=()=>{try{localStorage.setItem(SEEN,JSON.stringify([...seen]))}catch(e){}};
+function checkMatches(){const M=F.filter(f=>isMatch(f.id)).map(f=>f.id);
+ if(!matchInit){M.forEach(id=>seen.add(id));saveSeen();return}
+ M.forEach(id=>{if(!seen.has(id)){seen.add(id);imQueue.push(id)}});saveSeen();
+ if(imQueue.length&&document.getElementById('itsm').hidden)showMatch(imQueue.shift())}
+function showMatch(id){const f=byId[id];if(!f)return;const o=document.getElementById('itsm');
+ const other=Object.keys(all).find(u=>u!==me);const ini=u=>(NAMES[u]||'?')[0];
+ document.getElementById('imA').textContent=ini(me);document.getElementById('imB').textContent=ini(other);
+ document.getElementById('imP').src='p-'+f.id+'.jpg';document.getElementById('imTitle').textContent=f.t;
+ const sup=supers(id).length;document.getElementById('imSub').textContent=(sup?'⭐ Super match ! ':'')+'Vous avez tous les deux envie de le voir.';
+ const n=new Date(),nx=f.S.find(s=>s.dt>n);document.getElementById('imNext').textContent=nx?'Prochaine séance : '+dl(nx.k)+' à '+nx.h:'';
+ o.dataset.fid=id;o.hidden=false;
+ const fx=o.querySelector('.im-fx');fx.innerHTML='';
+ if(!reduce){for(let i=0;i<26;i++){const h=document.createElement('i');h.textContent=i%5?'♥':'★';h.style.left=Math.random()*100+'%';h.style.fontSize=(14+Math.random()*26)+'px';h.style.animationDuration=(2.2+Math.random()*2.5)+'s';h.style.animationDelay=(Math.random()*1.2)+'s';fx.appendChild(h)}}
+ try{S.vib&&navigator.vibrate&&navigator.vibrate([30,60,30,60,80])}catch(e){}
+ document.getElementById('imGo').focus()}
+function closeMatch(){const o=document.getElementById('itsm');o.hidden=true;if(imQueue.length)setTimeout(()=>showMatch(imQueue.shift()),250)}
+document.getElementById('imLater').onclick=closeMatch;
+document.getElementById('imGo').onclick=()=>{const id=+document.getElementById('itsm').dataset.fid;closeMatch();openSheet(id)};
+function renderAll(){renderDeck();renderMatchs();renderProg();renderAff();renderEvents();checkMatches()}
 addEventListener('hashchange',route);route();renderAll();
 
 const NAMES={valentin:'Valentin',elisa:'Elisa'};let P='';
@@ -783,7 +834,7 @@ const NAMES={valentin:'Valentin',elisa:'Elisa'};let P='';
   try{firebase.initializeApp(FBC)}catch(e){}
   dbRef=firebase.firestore();
   dbRef.collection(P+'/votes').onSnapshot(q=>{const nv={};q.docs.forEach(d=>{const x=d.data();if(x&&typeof x==='object')nv[d.id]={films:x.films&&typeof x.films==='object'?x.films:{},nope:x.nope&&typeof x.nope==='object'?x.nope:{},ev:x.ev&&typeof x.ev==='object'?x.ev:{}}});
-   const firstMine=!all[me]&&!nv[me];all=nv;
+   const firstMine=!all[me]&&!nv[me];all=nv;if(!matchInit){checkMatches();matchInit=true}
    if(firstMine&&(Object.keys(local.films).length||Object.keys(local.nope).length)){all[me]=local;save()}
    safeRender()},err=>{try{localStorage.removeItem('cm-code')}catch(e){}gate.hidden=false;document.getElementById('gCode').hidden=false;document.getElementById('gErr').textContent='Code incorrect. Vérifie le lien reçu.'})};
  if(code&&who){start();return}
