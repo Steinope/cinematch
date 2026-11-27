@@ -197,6 +197,10 @@ h3 .nw{margin-left:6px}
 @keyframes pop{0%{transform:scale(.3) rotate(-4deg);opacity:0}100%{transform:scale(1) rotate(-4deg);opacity:1}}
 @keyframes inL{from{transform:translateX(-120px);opacity:0}}@keyframes inR{from{transform:translateX(120px);opacity:0}}
 .im-p{transform:none}
+details>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"Réduire ▴";font-size:13px;font-weight:600;color:var(--soft);white-space:nowrap}
+details:not([open])>summary::after{content:"Afficher ▾"}
 /* panneau détails */
 .side h3{font:700 22px Fraunces;margin:0 0 4px}
 .hook{font:500 21px/1.3 Fraunces,serif;margin:0 0 14px}
@@ -666,7 +670,7 @@ function sideHtml(f){return `<h3>${esc(f.t)} ${freshTag(f)}</h3>${orHtml(f)}<p c
  <p class="crit"><em>La critique adore</em> ${esc(f.plus)}. <em>Ça divise sur</em> ${esc(f.moins)}.</p>
  <p class="moment"><b>Le moment idéal</b>${esc(f.w)}</p>
  <div class="row" style="margin-bottom:12px"><a class="btn pri" href="${yt(f)}">▶ Bande-annonce</a><a class="btn" href="${book(f)}">Réserver</a></div>
- <details><summary>Synopsis et séances</summary><p>${esc(f.s)}</p><p class="sub">Avec ${esc(f.c)}</p><div class="times">${timesHtml(f)}</div></details>`}
+ <details open><summary>Synopsis et séances</summary><p>${esc(f.s)}</p><p class="sub">Avec ${esc(f.c)}</p><div class="times">${timesHtml(f)}</div></details>`}
 function renderDeck(){const q=queue();
  {const tt=F.filter(pass).length,done=tt-q.length;const nn=q.filter(f=>fresh(f)).length;document.getElementById('count').innerHTML=q.length?`${nn?`<span class="nwc">✨ ${nn} nouveauté${nn>1?'s':''} à swiper</span> `:''}${done+1} / ${tt} · ← bof · ↑ waouh · envie →${filtOn()?'<span class="filt">· filtres actifs</span>':''}`:''}
  document.getElementById('acts').style.visibility=q.length?'visible':'hidden';
@@ -745,14 +749,14 @@ function renderProg(){document.getElementById('days').innerHTML=days.map(k=>`<bu
  document.getElementById('progList').innerHTML=E.map(({f,s})=>{const lk=likers(f.id).map(nm);return `<li class="srow${s.dt<n?' past':''}"><div class="hr">${s.h}</div><div class="th" data-open="${f.id}"><img src="p-${f.id}.jpg" alt="" onerror="this.remove()"></div>
   <div data-open="${f.id}"><h4>${esc(f.t)}</h4><div class="sub">${dur(f.d)} · ${esc(f.v)} · ★ ${lbt(f)}${f.pr!=null?' · presse '+f.pr.toFixed(1):''}</div>${isMatch(f.id)?'<div class="lk">♥ Match</div>':lk.length?`<div class="lk">♥ ${esc(lk.join(', '))}</div>`:''}</div>
   <div class="act"><a class="btn s" href="${yt(f)}">▶ Trailer</a><a class="btn s pri" href="${book(f)}">Réserver</a></div></li>`}).join('')||'<li class="empty">Aucune séance ce jour-là.</li>'}
-let asort='envie';
+let asort='envie';const closedD=new Set();document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.dataset.fid){if(d.open)closedD.delete(d.dataset.fid);else closedD.add(d.dataset.fid)}},true);
 function renderAff(){const st=mine();const op=new Set([...document.querySelectorAll('#affList details[open]')].map(d=>d.closest('.fc').dataset.id));
  const L=F.filter(pass).filter(f=>asort!=='new'||fresh(f)).sort({new:(a,b)=>(relD(b)||0)-(relD(a)||0),envie:(a,b)=>b.envie-a.envie,court:(a,b)=>a.d-b.d,az:(a,b)=>a.t.localeCompare(b.t,'fr')}[asort]);
  document.querySelectorAll('#sortA .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.sort===asort));
  document.getElementById('affList').innerHTML=L.map(f=>{const y=!!st.films[f.id],no=!!st.nope[f.id];return `<article class="fc" data-id="${f.id}"><div class="pic" data-open="${f.id}">${img(f)}${isMatch(f.id)?'<span class="heart">♥ Match</span>':''}</div><div class="bd">
   <h4 data-open="${f.id}">${esc(f.t)}</h4>${freshTag(f)}${orHtml(f)}<div class="sub">★ ${lbt(f)}${f.pr!=null?' · presse '+f.pr.toFixed(1):''} · ${dur(f.d)} · ${esc(f.v)}</div>
   <p class="hk">${esc(f.h)}</p><div class="ctags">${f.m.map(t=>`<span>${esc(t)}</span>`).join('')}</div>${castHtml(f)}
-  <details${op.has(String(f.id))?' open':''}><summary>Critique, synopsis, séances</summary><p class="crit"><em>La critique adore</em> ${esc(f.plus)}. <em>Ça divise sur</em> ${esc(f.moins)}.</p><p><b>Le moment idéal :</b> ${esc(f.w)}</p><p>${esc(f.s)}</p><p class="sub">${esc(f.o)} · avec ${esc(f.c)}</p><div class="times">${timesHtml(f)}</div></details>
+  <details data-fid="${f.id}"${closedD.has(String(f.id))?'':' open'}><summary>Critique, synopsis, séances</summary><p class="crit"><em>La critique adore</em> ${esc(f.plus)}. <em>Ça divise sur</em> ${esc(f.moins)}.</p><p><b>Le moment idéal :</b> ${esc(f.w)}</p><p>${esc(f.s)}</p><p class="sub">${esc(f.o)} · avec ${esc(f.c)}</p><div class="times">${timesHtml(f)}</div></details>
   <div class="row"><a class="btn s pri" href="${yt(f)}">▶ Trailer</a><a class="btn s" href="${book(f)}">Réserver</a></div>
   <div class="vote"><button class="btn n" data-v="${f.id}" data-l="0" aria-pressed="${no}">✕ Bof</button><button class="btn y" data-v="${f.id}" data-l="1" aria-pressed="${y}">♥ Envie</button></div></div></article>`}).join('')}
 document.getElementById('sortA').addEventListener('click',e=>{const b=e.target.closest('[data-sort]');if(b){asort=b.dataset.sort;renderAff()}});
