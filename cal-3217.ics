@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-ev-3217@steinope.github.io
+DTSTAMP:20261127T185345Z
+DTSTART:20261219T130000Z
+DTEND:20261219T153000Z
+SUMMARY:Avant-première · Carmen\, l'oiseau rebelle
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Une merveille d'animation de Sébastien Laudenbach\, librement inspirée de l'opéra de Bizet\, avec une bande de gamins de Séville. Parfait en famille.\n\nInfos : https://www.grignoux.be/fr/evenement/3217/x
+URL:https://www.grignoux.be/fr/evenement/3217/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Rappel
+END:VALARM
+END:VEVENT
+END:VCALENDAR

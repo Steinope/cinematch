@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-ev-3229@steinope.github.io
+DTSTAMP:20261127T185345Z
+DTSTART:20261202T183000Z
+DTEND:20261202T210000Z
+SUMMARY:Projection spéciale · Le Faux Soir
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:1943 : des résistants belges impriment un faux numéro du Soir pour ridiculiser l'occupant. Le film de Michaël R. Roskam\, avec Rouli Lanners.\n\nInfos : https://www.grignoux.be/fr/evenement/3229/x
+URL:https://www.grignoux.be/fr/evenement/3229/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Rappel
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-ev-3214@steinope.github.io
+DTSTAMP:20261127T185345Z
+DTSTART:20261203T170000Z
+DTEND:20261203T193000Z
+SUMMARY:Projection unique · Marcinelle\, le 56 minutes
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Un film d'archives de la SONUMA et du Bois du Cazier sur la catastrophe minière de 1956 et l'immigration qui a fait le Pays noir.\n\nInfos : https://www.grignoux.be/fr/evenement/3214/x
+URL:https://www.grignoux.be/fr/evenement/3214/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Rappel
+END:VALARM
+END:VEVENT
+END:VCALENDAR

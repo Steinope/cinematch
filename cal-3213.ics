@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-ev-3213@steinope.github.io
+DTSTAMP:20261127T185345Z
+DTSTART:20261215T184500Z
+DTEND:20261215T211500Z
+SUMMARY:Avant-première · Dune : Troisième partie
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Le dernier volet de la saga de Denis Villeneuve\, la veille de sa sortie. À voir sur le plus grand écran possible.\n\nInfos : https://www.grignoux.be/fr/evenement/3213/x
+URL:https://www.grignoux.be/fr/evenement/3213/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Rappel
+END:VALARM
+END:VEVENT
+END:VCALENDAR

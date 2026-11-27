@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-ev-3209@steinope.github.io
+DTSTAMP:20261127T185345Z
+DTSTART:20261213T160000Z
+DTEND:20261213T183000Z
+SUMMARY:Séance anticipée · La bola negra
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:La grande fresque flamboyante de Los Javis sur une identité queer refoulée\, primée à Cannes pour sa mise en scène. Avant sa sortie.\n\nInfos : https://www.grignoux.be/fr/evenement/3209/x
+URL:https://www.grignoux.be/fr/evenement/3209/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Rappel
+END:VALARM
+END:VEVENT
+END:VCALENDAR

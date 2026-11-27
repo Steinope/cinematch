@@ -207,6 +207,7 @@ details:not([open])>summary::after{content:"Afficher ▾"}
 .fc .more{font-size:13px;font-weight:700;color:var(--violet)}
 .fc .hk{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 @media(max-width:600px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fc .bd{padding:10px}.fc h4{font-size:16px}.fc .hk{font-size:14px}.fc .orig .lg{display:none}.vote .btn{font-size:13px;min-height:38px}}
+.btn.cal{border-color:var(--coral);color:var(--coral)}
 /* panneau détails */
 .side h3{font:700 22px Fraunces;margin:0 0 4px}
 .hook{font:500 21px/1.3 Fraunces,serif;margin:0 0 14px}
@@ -804,7 +805,7 @@ function renderEvents(){const n=new Date(),st=mine();
   <div class="evb"><span class="evt" style="background:${col}">${esc(e.ty)}</span>${both?'<span class="evt" style="background:var(--coral)">♥ Partants tous les deux</span>':''}
    <h4>${esc(e.t)}</h4><div class="sub">${e.h} · ${esc(e.pl)}</div><p>${esc(e.b)}</p>
    ${who.length&&!both?`<div class="who">♥ ${esc(who.map(nm).join(', '))} ${who.length>1?'sont':'est'} partant${who.length>1?'s':''}</div>`:''}
-   <div class="row"><button class="btn s evgo${mineOn?' on':''}" data-ev="${e.id}" aria-pressed="${mineOn}">${mineOn?'♥ Partant·e':'♡ Ça me tente'}</button><a class="btn s pri" href="https://www.grignoux.be/fr/evenement/${e.id}/x">Infos & réservation</a>${e.film?`<a class="btn s" href="#affiche">Voir la fiche</a>`:''}</div></div></article>`}).join('')||'<div class="empty">Aucun événement à venir dans cette catégorie.</div>'}
+   <div class="row"><button class="btn s evgo${mineOn?' on':''}" data-ev="${e.id}" aria-pressed="${mineOn}">${mineOn?'♥ Partant·e':'♡ Ça me tente'}</button><a class="btn s cal" href="cal-${e.id}.ics">📅 Au calendrier</a><a class="btn s pri" href="https://www.grignoux.be/fr/evenement/${e.id}/x">Infos & réservation</a>${e.film?`<a class="btn s" href="#affiche">Voir la fiche</a>`:''}</div></div></article>`}).join('')||'<div class="empty">Aucun événement à venir dans cette catégorie.</div>'}
 document.getElementById('evChips').addEventListener('click',e=>{const b=e.target.closest('[data-evk]');if(b){evk=b.dataset.evk;renderEvents()}});
 document.getElementById('evList').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!b)return;const id=b.dataset.ev,st=mine();const s={films:{...st.films},nope:{...st.nope},ev:{...(st.ev||{})}};if(s.ev[id])delete s.ev[id];else s.ev[id]=true;if(me)all[me]=s;else local=s;save();renderEvents()});
 function route(){const h=(location.hash||'#swiper').slice(1);const v=['swiper','matchs','programme','affiche','events'].includes(h)?h:'swiper';

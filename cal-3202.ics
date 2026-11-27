@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-ev-3202@steinope.github.io
+DTSTAMP:20261127T185345Z
+DTSTART:20261220T100000Z
+DTEND:20261220T123000Z
+SUMMARY:CinéMailles · Changer l'eau des fleurs
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Jean-Pierre Jeunet adapte le best-seller de Valérie Perrin\, avec Leïla Bekhti. Une séance CinéMailles avant la sortie du 9 décembre.\n\nInfos : https://www.grignoux.be/fr/evenement/3202/x
+URL:https://www.grignoux.be/fr/evenement/3202/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Rappel
+END:VALARM
+END:VEVENT
+END:VCALENDAR
