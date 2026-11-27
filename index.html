@@ -73,6 +73,7 @@ section{display:none;padding:18px 0 48px}section.on{display:block}
 @keyframes nudge{25%{transform:translate(calc(-50% - 14px),-50%)}75%{transform:translate(calc(-50% + 14px),-50%)}}
 .c img{-webkit-user-drag:none}
 .round{transition:transform .12s}
+.evrow .th img{object-fit:cover}.evrow .evt{display:inline-block;margin-bottom:4px}
 .sched{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .srow{display:grid;grid-template-columns:72px 58px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px 10px 16px}
 .srow.past{opacity:.45}
@@ -313,7 +314,7 @@ header{padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important}
 </section>
 <section id="v-programme">
  <h2 class="sec">Les horaires</h2>
- <p class="lede">Toutes les séances du Caméo, dans l'ordre de la journée.</p>
+ <p class="lede">Toutes les séances et les événements du Caméo, dans l'ordre de la journée.</p>
  <div class="chips" id="days" role="group" aria-label="Jour"></div>
  <ol class="sched" id="progList"></ol>
 </section>
@@ -644,10 +645,10 @@ F.forEach(f=>{f.S=f.x.split(',').map(s=>{const[a,b]=s.split('-');const[d,m]=a.sp
 F.sort((a,b)=>b.envie-a.envie);
 const byId=Object.fromEntries(F.map(f=>[f.id,f]));
 const keyNum=k=>{const[d,m]=k.split('.').map(Number);return m*100+d};
-const days=[...new Set(F.flatMap(f=>f.S.map(s=>s.k)))].sort((a,b)=>keyNum(a)-keyNum(b));
+const evKey=d=>d.split('.').map(Number).join('.');const fdays=[...new Set(F.flatMap(f=>f.S.map(s=>s.k)))].sort((a,b)=>keyNum(a)-keyNum(b));const days=[...new Set(F.flatMap(f=>f.S.map(s=>s.k)).concat(EV.map(e=>evKey(e.d))))].sort((a,b)=>keyNum(a)-keyNum(b));
 const dl=k=>{const[d,m]=k.split('.').map(Number);return J[new Date(Y,m-1,d).getDay()]+' '+d};
 const fd=k=>{const[d,m]=k.split('.').map(Number);return d+' '+MO[m-1]};
-document.getElementById('week').textContent='Au Caméo du '+fd(days[0])+' au '+fd(days.at(-1));
+document.getElementById('week').textContent='Au Caméo du '+fd(fdays[0])+' au '+fd(fdays.at(-1));
 document.getElementById('upd').textContent=UPDATED;
 const dur=m=>Math.floor(m/60)+' h '+String(m%60).padStart(2,'0');
 const yt=f=>f.yt?'https://www.youtube.com/watch?v='+f.yt:'https://www.youtube.com/results?search_query='+encodeURIComponent(f.t+' bande annonce');
@@ -787,8 +788,10 @@ function renderMatchs(){const M=F.filter(f=>isMatch(f.id));const EM=evUp().filte
 let pday=days.find(k=>{const[d,m]=k.split('.').map(Number);const t=new Date();return m*100+d>=(t.getMonth()+1)*100+t.getDate()})||days[0];
 function renderProg(){document.getElementById('days').innerHTML=days.map(k=>`<button class="chip" data-day="${k}" aria-pressed="${k===pday}">${dl(k)}</button>`).join('');
  const n=new Date();
- const E=F.filter(pass).flatMap(f=>f.S.filter(s=>s.k===pday&&!(S.hidepast&&s.dt<new Date())).map(s=>({f,s}))).sort((a,b)=>a.s.dt-b.s.dt);
- document.getElementById('progList').innerHTML=E.map(({f,s})=>{const lk=likers(f.id).map(nm);return `<li class="srow${s.dt<n?' past':''}"><div class="hr">${s.h}</div><div class="th" data-open="${f.id}"><img src="p-${f.id}.jpg" alt="" onerror="this.remove()"></div>
+ const E=F.filter(pass).flatMap(f=>f.S.filter(s=>s.k===pday&&!(S.hidepast&&s.dt<new Date())).map(s=>({f,s}))).concat(evUp().filter(e=>evKey(e.d)===pday&&!(S.hidepast&&e.dt<n)).map(e=>({e,s:{dt:e.dt,h:e.h}}))).sort((a,b)=>a.s.dt-b.s.dt);
+ document.getElementById('progList').innerHTML=E.map(({f,s,e})=>{if(e){const col=EVK[e.k]?.[1]||'#6C4CF1';return `<li class="srow evrow${s.dt<n?' past':''}"><div class="hr">${s.h}</div><div class="th"><img src="e-${e.id}.jpg" alt="" onerror="this.remove()"></div>
+  <div><span class="evt" style="background:${col}">✷ ${esc(e.ty)}</span><h4>${esc(e.t)}</h4><div class="sub">${esc(e.pl)}</div>${evMatch(e.id)?'<div class="lk">♥ Match</div>':evOn(mine(),e.id)?'<div class="lk">♥ toi</div>':''}</div>
+  <div class="act"><a class="btn s" href="cal-${e.id}.ics">📅 Calendrier</a><a class="btn s pri" href="https://www.grignoux.be/fr/evenement/${e.id}/x">Réserver</a></div></li>`}const lk=likers(f.id).map(nm);return `<li class="srow${s.dt<n?' past':''}"><div class="hr">${s.h}</div><div class="th" data-open="${f.id}"><img src="p-${f.id}.jpg" alt="" onerror="this.remove()"></div>
   <div data-open="${f.id}"><h4>${esc(f.t)}</h4><div class="sub">${dur(f.d)} · ${esc(f.v)} · ★ ${lbt(f)}${f.pr!=null?' · presse '+f.pr.toFixed(1):''}</div>${isMatch(f.id)?'<div class="lk">♥ Match</div>':supers(f.id).some(u=>u!==me)?'<div class="lk">⭐ Super like de '+esc(nm(supers(f.id).find(u=>u!==me)))+'</div>':mine().films[f.id]?'<div class="lk">♥ toi</div>':''}</div>
   <div class="act"><a class="btn s" href="${yt(f)}">▶ Trailer</a><a class="btn s pri" href="${book(f)}">Réserver</a></div></li>`}).join('')||`<li class="empty">Aucune séance ce jour-là.</li>`}
 let asort='envie';const closedD=new Set();document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.dataset.fid){if(d.open)closedD.delete(d.dataset.fid);else closedD.add(d.dataset.fid)}},true);
