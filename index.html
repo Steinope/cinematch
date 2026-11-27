@@ -305,6 +305,8 @@ header{padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important}
  <h2 class="sec">Nos matchs</h2>
  <p class="lede">Les films qui vous ont plu à tous les deux. Il ne reste qu'à choisir la séance.</p>
  <div class="list" id="matchList"></div>
+ <div id="evMatchWrap"><h2 class="sec" style="font-size:26px;margin-top:34px">Événements en commun</h2>
+ <div class="evlist" id="evMatchList"></div></div>
  <h2 class="sec" style="font-size:26px;margin-top:34px">Presque…</h2>
  <p class="lede">Tes envies en attente, et les super likes de ta moitié. Ses likes simples restent secrets pour ne pas t'influencer.</p>
  <div class="list" id="halfList"></div>
@@ -317,7 +319,20 @@ header{padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important}
 </section>
 <section id="v-events">
  <h2 class="sec">Événements</h2>
- <p class="lede">Avant-premières, classiques sur grand écran, concerts au Caféo… les rendez-vous ponctuels du Caméo. Marque ceux qui te tentent : si vous êtes partants tous les deux, ça s'affiche.</p>
+ <p class="lede">Avant-premières, classiques sur grand écran, concerts au Caféo… les rendez-vous ponctuels du Caméo. Swipe-les comme les films : si vous êtes partants tous les deux, c'est un match.</p>
+ <div class="deckzone evzone">
+  <div>
+   <div class="deck" id="evDeck" aria-live="polite"></div>
+   <div class="acts" id="evActs">
+    <button class="round" id="eNo" aria-label="Pas pour moi">✕</button>
+    <button class="round yes" id="eYes" aria-label="Ça me tente">♥</button>
+    <button class="round sm" id="eBack" aria-label="Revenir à l'événement précédent">↺</button>
+   </div>
+   <div class="count" id="evCount"></div>
+  </div>
+  <aside class="side" id="evSide"></aside>
+ </div>
+ <h2 class="sec" style="font-size:26px;margin-top:34px">Tous les événements</h2>
  <div class="chips" id="evChips" role="group" aria-label="Type d'événement"></div>
  <div class="evlist" id="evList"></div>
 </section>
@@ -341,7 +356,9 @@ header{padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important}
  <label class="tg"><span><b>Afficher l'aide « ← Bof · Envie → »</b><i>Sur la première carte</i></span><input type="checkbox" data-k="hint"></label>
  <h3 class="st" style="margin-top:22px">Recommencer</h3>
  <p class="sub" id="voteInfo"></p>
- <div class="danger"><button class="btn" id="resetMine">Effacer mes likes</button><button class="btn" id="resetAll" hidden>Effacer nos likes à tous les deux</button></div>
+ <div class="danger"><button class="btn" id="resetMine">Effacer mes likes de films</button><button class="btn" id="resetAll" hidden>Effacer nos likes de films à tous les deux</button></div>
+ <p class="sub" id="evInfo" style="margin-top:14px"></p>
+ <div class="danger"><button class="btn" id="resetMineEv">Effacer mes choix d'événements</button><button class="btn" id="resetAllEv" hidden>Effacer nos choix d'événements à tous les deux</button></div>
  <p class="sub" id="resetMsg" role="status"></p>
 </div></div>
 <footer><div class="wrap">
@@ -661,6 +678,11 @@ const pass=f=>(S.vo==='all'||(S.vo==='vo'?isVO(f):!isVO(f)))&&(S.maxd==='0'||f.d
 const filtOn=()=>S.vo!=='all'||S.maxd!=='0';
 
 async function save(){const st=mine();if(dbRef&&me){try{await dbRef.doc(P+'/votes/'+me).set({films:st.films,nope:st.nope,ev:st.ev||{},supAt:st.supAt||{}})}catch(e){console.warn(e)}}else{try{localStorage.setItem(LS,JSON.stringify(local))}catch(e){}}}
+function setEv(id,v){const st=mine();const s={...st,films:{...st.films},nope:{...st.nope},ev:{...(st.ev||{})},supAt:{...(st.supAt||{})}};delete s.ev[id];if(v===true)s.ev[id]=true;if(v===false)s.ev[id]=0;if(me){all[me]=s}else local=s;save()}
+const evOn=(v,id)=>!!(v&&v.ev&&v.ev[id]);
+const evLikers=id=>Object.entries(all).filter(([u,v])=>evOn(v,id)).map(([u])=>u).concat(!me&&evOn(local,id)?['local']:[]);
+const evMatch=id=>new Set(evLikers(id)).size>=2;
+function evUp(){const n=new Date();return EV.map(e=>{const[d,m]=e.d.split('.').map(Number);const[hh,mm]=e.h.split(':').map(Number);return{...e,dt:new Date(Y,m-1,d,hh,mm)}}).filter(e=>e.dt>n-3*3600e3).sort((a,b)=>a.dt-b.dt)}
 function setVote(id,like){const st=mine();const s={films:{...st.films},nope:{...st.nope},ev:{...(st.ev||{})},supAt:{...(st.supAt||{})}};delete s.films[id];delete s.nope[id];delete s.supAt[id];if(like===true)s.films[id]=true;if(like==='super'){s.films[id]=2;s.supAt[id]=Date.now()}if(like===false)s.nope[id]=true;if(me){all[me]=s}else local=s;save()}
 const queue=()=>{const st=mine();let q=F.filter(f=>!st.films[f.id]&&!st.nope[f.id]&&pass(f));q=S.order==='court'?q.sort((a,b)=>a.d-b.d):S.order==='hasard'?q.sort((a,b)=>rnd[a.id]-rnd[b.id]):q;
  const osup=f=>others().some(([u,v])=>v.films&&v.films[f.id]===2)?1:0,fr=f=>S.newfirst&&fresh(f)?1:0;
@@ -697,13 +719,13 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let dragging=false,pendingRender=false;
 function safeRender(){if(dragging){pendingRender=true;return}renderAll()}
 const HINT='cinematch-hint';let showHint=true;try{showHint=!localStorage.getItem(HINT)}catch(e){}
-function bindDrag(c){if(!c)return;
- const yes=c.querySelector('.stamp.yes'),no=c.querySelector('.stamp.no'),sup=c.querySelector('.stamp.sup'),tint=c.querySelector('.tintov');const bS=document.getElementById('bSup');
- const bY=document.getElementById('bYes'),bN=document.getElementById('bNo');
+function bindDrag(c,ctx){if(!c)return;ctx=ctx||{decide,side,yes:'bYes',no:'bNo',sup:'bSup'};const decide_=ctx.decide,side_=ctx.side;
+ const yes=c.querySelector('.stamp.yes'),no=c.querySelector('.stamp.no'),sup=c.querySelector('.stamp.sup')||{style:{}},tint=c.querySelector('.tintov');const bS=(ctx.sup&&document.getElementById(ctx.sup))||{style:{}};
+ const bY=document.getElementById(ctx.yes),bN=document.getElementById(ctx.no);
  let sx=0,sy=0,dx=0,dy=0,t0=0,id=null,mode=null,lastX=0,lastT=0,vx=0,crossed=false;
  const W=()=>c.offsetWidth||360;
  const H=()=>c.offsetHeight||520;
- const paint=()=>{const up=Math.max(0,Math.min(1,(-dy-Math.abs(dx))/(H()*.18)));const p=up>0?0:Math.max(-1,Math.min(1,dx/(W()*.3)));
+ const paint=()=>{const up=ctx.sup?Math.max(0,Math.min(1,(-dy-Math.abs(dx))/(H()*.18))):0;const p=up>0?0:Math.max(-1,Math.min(1,dx/(W()*.3)));
   c.style.transform=`translate(${dx}px,${up>0?dy*.6:dy*.2}px) rotate(${dx/W()*12}deg)`;sup.style.opacity=up;bS.style.transform=`scale(${(1+up*.25).toFixed(2)})`;
   yes.style.opacity=Math.max(0,p);no.style.opacity=Math.max(0,-p);
   tint.style.background=up>0?`rgba(255,196,0,${(up*.35).toFixed(2)})`:p>0?`rgba(255,107,74,${(p*.35).toFixed(2)})`:`rgba(43,27,74,${(-p*.45).toFixed(2)})`;
@@ -722,9 +744,9 @@ function bindDrag(c){if(!c)return;
  function end(commit){if(id===null)return;id=null;dragging=false;
   const tap=Math.abs(dx)<8&&Math.abs(dy)<8&&performance.now()-t0<350;
   const fast=Math.abs(vx)>.4&&Math.abs(dx)>30&&Math.sign(vx)===Math.sign(dx);
-  if(commit&&-dy>H()*.18&&-dy>Math.abs(dx)*1.2){bS.style.transform='';if(decide('super')!==false)return}
-  if(commit&&mode!=='v'&&(Math.abs(dx)>W()*.25||fast)){bY.style.transform='';bN.style.transform='';decide(dx>0);return}
-  if(commit&&tap&&matchMedia('(max-width:820px)').matches){side.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
+  if(ctx.sup&&commit&&-dy>H()*.18&&-dy>Math.abs(dx)*1.2){bS.style.transform='';if(decide_('super')!==false)return}
+  if(commit&&mode!=='v'&&(Math.abs(dx)>W()*.25||fast)){bY.style.transform='';bN.style.transform='';decide_(dx>0);return}
+  if(commit&&tap&&matchMedia('(max-width:820px)').matches){side_.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
   reset()}
  c.addEventListener('pointerup',()=>end(true));c.addEventListener('pointercancel',()=>end(false));
  c.addEventListener('lostpointercapture',()=>{if(id!==null)end(true)});
@@ -750,8 +772,14 @@ function mCard(f,label,day){return `<article class="m"><div class="pic" data-ope
  ${day?'':`<div class="who">${esc(f.h)}</div>`}
  <div class="times">${timesHtml(f,day)}</div>
  <div class="row"><a class="btn pri" href="${yt(f)}">▶ Trailer</a><a class="btn" href="${book(f)}">Réserver</a></div></div></article>`}
-function renderMatchs(){const M=F.filter(f=>isMatch(f.id));
- {const nb=document.getElementById('nb');nb.textContent=M.length;nb.hidden=!M.length}
+function evMCard(e){const col=EVK[e.k]?.[1]||'#6C4CF1';return `<article class="ev both"><div class="evd"><b>${e.dt.getDate()}</b><span>${MO[e.dt.getMonth()]}</span><i>${J[e.dt.getDay()]}</i></div>
+  <div class="evp"><img src="e-${e.id}.jpg" alt=""></div>
+  <div class="evb"><span class="evt" style="background:${col}">${esc(e.ty)}</span><span class="evt" style="background:var(--coral)">♥ Match</span>
+   <h4>${esc(e.t)}</h4><div class="sub">${e.h} · ${esc(e.pl)}</div>
+   <div class="row"><a class="btn s cal" href="cal-${e.id}.ics">📅 Au calendrier</a><a class="btn s pri" href="https://www.grignoux.be/fr/evenement/${e.id}/x">Infos & réservation</a></div></div></article>`}
+function renderMatchs(){const M=F.filter(f=>isMatch(f.id));const EM=evUp().filter(e=>evMatch(e.id));
+ {const nb=document.getElementById('nb');nb.textContent=M.length+EM.length;nb.hidden=!(M.length+EM.length)}
+ document.getElementById('evMatchWrap').hidden=!EM.length;document.getElementById('evMatchList').innerHTML=EM.map(evMCard).join('');
  document.getElementById('matchList').innerHTML=M.length?M.map(f=>mCard(f,supers(f.id).length?'⭐ Super match':'♥ Match')).join(''):`<div class="empty">Pas encore de match. Swipez chacun de votre côté : dès que vous aimez le même film, il apparaît ici.${others().length?'':'<br><br>Ta moitié n\'a pas encore swipé : envoie-lui le lien de cette page.'}</div>`;
  const H=F.filter(f=>!isMatch(f.id)&&likers(f.id).length===1&&(likers(f.id)[0]===me||likers(f.id)[0]==='local'||supers(f.id).length));
  document.getElementById('halfList').innerHTML=H.length?H.sort((a,b)=>supers(b.id).length-supers(a.id).length).map(f=>mCard(f,(supers(f.id).length?'⭐ ':'♥ ')+nm(likers(f.id)[0]))).join(''):`<div class="empty">Rien pour l'instant.</div>`}
@@ -778,8 +806,9 @@ document.getElementById('days').addEventListener('click',e=>{const b=e.target.cl
 const setEl=document.getElementById('settings');
 function paintSettings(){setEl.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(S[g.dataset.k])===b.dataset.v)));
  setEl.querySelectorAll('input[data-k]').forEach(i=>i.checked=!!S[i.dataset.k]);
- const st=mine();document.getElementById('voteInfo').textContent=`Tu as ${Object.keys(st.films).length} « envie » et ${Object.keys(st.nope).length} « bof ».`;
- isOwnerV.then(o=>{document.getElementById('resetAll').hidden=!(o&&dbRef)})}
+ const st=mine();document.getElementById('voteInfo').textContent=`Films : tu as ${Object.keys(st.films).length} « envie » et ${Object.keys(st.nope).length} « bof ».`;
+ const ev=Object.values(st.ev||{});document.getElementById('evInfo').textContent=`Événements : ${ev.filter(Boolean).length} « ça me tente » et ${ev.filter(v=>!v).length} « bof ».`;
+ isOwnerV.then(o=>{document.getElementById('resetAll').hidden=document.getElementById('resetAllEv').hidden=!(o&&dbRef)})}
 function saveS(){try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}applyTheme();renderAll()}
 document.getElementById('gear').onclick=()=>{paintSettings();document.getElementById('resetMsg').textContent='';setEl.hidden=false;document.body.style.overflow='hidden';setEl.querySelector('.close').focus()};
 const closeSet=()=>{setEl.hidden=true;document.body.style.overflow=''};
@@ -789,18 +818,43 @@ setEl.addEventListener('change',e=>{const i=e.target.closest('input[data-k]');if
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!setEl.hidden)closeSet()});
 function twoStep(btn,label,fn){btn.onclick=async()=>{if(!btn.classList.contains('sure')){btn.classList.add('sure');btn.dataset.l=btn.textContent;btn.textContent=label;setTimeout(()=>{if(btn.classList.contains('sure')){btn.classList.remove('sure');btn.textContent=btn.dataset.l}},4000);return}
  btn.classList.remove('sure');btn.textContent=btn.dataset.l;await fn()}}
-twoStep(document.getElementById('resetMine'),'Sûr ? Touche encore',async()=>{if(me){all[me]={films:{},nope:{},ev:{}}}else local={films:{},nope:{},ev:{}};history=[];await save();renderAll();paintSettings();document.getElementById('resetMsg').textContent='Tes likes sont effacés, tu peux recommencer à swiper.'});
-twoStep(document.getElementById('resetAll'),'Sûr ? Ça efface aussi les siens',async()=>{if(!dbRef)return;const ids=Object.keys(all);for(const u of ids){try{await dbRef.doc(P+'/votes/'+u).set({films:{},nope:{},ev:{}})}catch(e){console.warn(e)}all[u]={films:{},nope:{},ev:{}}}
- local={films:{},nope:{},ev:{}};history=[];renderAll();paintSettings();document.getElementById('resetMsg').textContent='Tous les likes sont effacés : nouvelle partie pour vous deux.'});
+twoStep(document.getElementById('resetMine'),'Sûr ? Touche encore',async()=>{const st=mine();const s={...st,films:{},nope:{},supAt:{},ev:{...(st.ev||{})}};if(me){all[me]=s}else local=s;history=[];await save();renderAll();paintSettings();document.getElementById('resetMsg').textContent='Tes likes de films sont effacés (tes événements sont gardés).'});
+twoStep(document.getElementById('resetMineEv'),'Sûr ? Touche encore',async()=>{const st=mine();const s={...st,films:{...st.films},nope:{...st.nope},supAt:{...(st.supAt||{})},ev:{}};if(me){all[me]=s}else local=s;evHist=[];await save();renderAll();paintSettings();document.getElementById('resetMsg').textContent='Tes choix d\'événements sont effacés (tes films sont gardés).'});
+twoStep(document.getElementById('resetAllEv'),'Sûr ? Ça efface aussi les siens',async()=>{if(!dbRef)return;for(const u of Object.keys(all)){const v=all[u]||{};const s={films:v.films||{},nope:v.nope||{},supAt:v.supAt||{},ev:{}};try{await dbRef.doc(P+'/votes/'+u).set(s)}catch(e){console.warn(e)}all[u]=s}
+ local={...local,ev:{}};evHist=[];renderAll();paintSettings();document.getElementById('resetMsg').textContent='Les choix d\'événements sont effacés pour vous deux (les films sont gardés).'});
+twoStep(document.getElementById('resetAll'),'Sûr ? Ça efface aussi les siens',async()=>{if(!dbRef)return;const ids=Object.keys(all);for(const u of ids){const s={films:{},nope:{},supAt:{},ev:(all[u]&&all[u].ev)||{}};try{await dbRef.doc(P+'/votes/'+u).set(s)}catch(e){console.warn(e)}all[u]=s}
+ local={...local,films:{},nope:{},supAt:{}};history=[];renderAll();paintSettings();document.getElementById('resetMsg').textContent='Tous les likes de films sont effacés pour vous deux (les événements sont gardés).'});
 
 
-let evk='all';
-function renderEvents(){const n=new Date(),st=mine();
- const L=EV.map(e=>{const[d,m]=e.d.split('.').map(Number);const[hh,mm]=e.h.split(':').map(Number);return{...e,dt:new Date(Y,m-1,d,hh,mm)}}).filter(e=>e.dt>n-3*3600e3).sort((a,b)=>a.dt-b.dt);
+let evk='all',evHist=[];
+const evDeck=document.getElementById('evDeck'),evSide=document.getElementById('evSide');
+const EVCTX={decide:evDecide,side:evSide,yes:'eYes',no:'eNo',sup:null};
+const evQueue=()=>{const st=mine();return evUp().filter(e=>!(st.ev&&e.id in st.ev))};
+const evWhen=e=>`${J[e.dt.getDay()]} ${e.dt.getDate()} ${MO[e.dt.getMonth()]} · ${e.h}`;
+function evCardHtml(e,back){const col=EVK[e.k]?.[1]||'#6C4CF1';
+ return `<div class="c${back?' back':''}" data-id="${e.id}"><div class="pic"><img class="bgp" src="e-${e.id}.jpg" alt="" onerror="this.remove()"><img src="e-${e.id}.jpg" alt="${esc(e.t)}" onerror="this.remove()"><div class="tintov"></div>${!back&&showHint&&S.hint?'<div class="hint"><span>← Bof</span><span>Ça me tente →</span></div>':''}<div class="stamp yes">PARTANT</div><div class="stamp no">BOF</div>
+ <div class="ov"><div class="pill"><span style="background:${col};color:#fff">${esc(e.ty)}</span><span>${evWhen(e)}</span></div>
+ <h2>${esc(e.t)}</h2><p>${esc(e.b)}</p></div></div></div>`}
+function evSideHtml(e){const col=EVK[e.k]?.[1]||'#6C4CF1';return `<h3>${esc(e.t)}</h3><p class="hook"><span class="evt" style="background:${col}">${esc(e.ty)}</span> ${evWhen(e)} · ${esc(e.pl)}</p><p>${esc(e.b)}</p>
+ <div class="row" style="margin-bottom:12px"><a class="btn pri" href="https://www.grignoux.be/fr/evenement/${e.id}/x">Infos & réservation</a><a class="btn" href="cal-${e.id}.ics">📅 Au calendrier</a>${e.film&&byId[e.film]?`<button class="btn" data-open="${e.film}">Voir la fiche du film</button>`:''}</div>`}
+function renderEvDeck(){const q=evQueue(),tt=evUp().length;
+ document.getElementById('evCount').innerHTML=q.length?`${tt-q.length+1} / ${tt} · ← bof · ça me tente →`:'';
+ document.getElementById('eNo').style.visibility=document.getElementById('eYes').style.visibility=q.length?'visible':'hidden';
+ if(!q.length){evDeck.innerHTML=`<div class="done"><b>Tu as tout vu !</b><span class="sub">${evUp().filter(e=>evOn(mine(),e.id)).length} événement(s) te tentent.</span><a class="btn pri" href="#matchs">Voir nos matchs</a></div>`;evSide.innerHTML='';return}
+ evDeck.innerHTML=(q[1]?evCardHtml(q[1],true):'')+evCardHtml(q[0],false);evSide.innerHTML=evSideHtml(q[0]);bindDrag(evDeck.querySelector('.c:not(.back)'),EVCTX)}
+function evDecide(like){const c=evDeck.querySelector('.c:not(.back)');if(!c)return false;if(showHint){showHint=false;try{localStorage.setItem(HINT,'1')}catch(e){}}const id=+c.dataset.id;evHist.push(id);
+ c.classList.add('fly');c.style.transform=`translateX(${like?140:-140}%) rotate(${like?22:-22}deg)`;c.style.opacity='0';
+ setEv(id,like);setTimeout(()=>{renderAll()},reduce?0:300)}
+document.getElementById('eYes').onclick=()=>evDecide(true);
+document.getElementById('eNo').onclick=()=>evDecide(false);
+document.getElementById('eBack').onclick=()=>{const id=evHist.pop();if(id==null){toast('Rien à annuler.');return}setEv(id,null);renderAll()};
+evSide.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openSheet(+b.dataset.open)});
+function renderEvents(){const n=new Date(),st=mine();renderEvDeck();
+ const L=evUp();
  const kinds=[...new Set(L.map(e=>e.k))];
  document.getElementById('evChips').innerHTML=[['all','Tout'],...kinds.map(k=>[k,EVK[k]?.[0]||k])].map(([k,l])=>`<button class="chip" data-evk="${k}" aria-pressed="${evk===k}">${esc(l)}</button>`).join('');
  const V=L.filter(e=>evk==='all'||e.k===evk);
- document.getElementById('evList').innerHTML=V.map(e=>{const who=Object.entries(all).filter(([u,v])=>v.ev&&v.ev[e.id]).map(([u])=>u).concat(!me&&local.ev&&local.ev[e.id]?['local']:[]);
+ document.getElementById('evList').innerHTML=V.map(e=>{const who=evLikers(e.id);
   const both=new Set(who).size>=2,mineOn=!!(st.ev&&st.ev[e.id]);const col=EVK[e.k]?.[1]||'#6C4CF1';
   return `<article class="ev${both?' both':''}"><div class="evd"><b>${e.dt.getDate()}</b><span>${MO[e.dt.getMonth()]}</span><i>${J[e.dt.getDay()]}</i></div>
   <div class="evp"><img src="e-${e.id}.jpg" alt=""></div>
@@ -809,7 +863,7 @@ function renderEvents(){const n=new Date(),st=mine();
    ${who.length&&!both?`<div class="who">♥ ${esc(who.map(nm).join(', '))} ${who.length>1?'sont':'est'} partant${who.length>1?'s':''}</div>`:''}
    <div class="row"><button class="btn s evgo${mineOn?' on':''}" data-ev="${e.id}" aria-pressed="${mineOn}">${mineOn?'♥ Partant·e':'♡ Ça me tente'}</button><a class="btn s cal" href="cal-${e.id}.ics">📅 Au calendrier</a><a class="btn s pri" href="https://www.grignoux.be/fr/evenement/${e.id}/x">Infos & réservation</a>${e.film?`<a class="btn s" href="#affiche">Voir la fiche</a>`:''}</div></div></article>`}).join('')||`<div class="empty">Aucun événement à venir dans cette catégorie.</div>`}
 document.getElementById('evChips').addEventListener('click',e=>{const b=e.target.closest('[data-evk]');if(b){evk=b.dataset.evk;renderEvents()}});
-document.getElementById('evList').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!b)return;const id=b.dataset.ev,st=mine();const s={films:{...st.films},nope:{...st.nope},ev:{...(st.ev||{})}};if(s.ev[id])delete s.ev[id];else s.ev[id]=true;if(me)all[me]=s;else local=s;save();renderEvents()});
+document.getElementById('evList').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!b)return;const id=+b.dataset.ev;setEv(id,evOn(mine(),id)?null:true);renderAll()});
 function route(){const h=(location.hash||'#swiper').slice(1);const v=['swiper','matchs','programme','affiche','events'].includes(h)?h:'swiper';
  document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
  document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
@@ -817,24 +871,31 @@ function route(){const h=(location.hash||'#swiper').slice(1);const v=['swiper','
 // ---- It's a match !
 let matchInit=false,imQueue=[];const SEEN='cm-seen';let seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem(SEEN)||'[]'))}catch(e){}
 const saveSeen=()=>{try{localStorage.setItem(SEEN,JSON.stringify([...seen]))}catch(e){}};
-function checkMatches(){const M=F.filter(f=>isMatch(f.id)).map(f=>f.id);
+function checkMatches(){const M=F.filter(f=>isMatch(f.id)).map(f=>f.id).concat(evUp().filter(e=>evMatch(e.id)).map(e=>'e'+e.id));
  if(!matchInit){M.forEach(id=>seen.add(id));saveSeen();return}
  M.forEach(id=>{if(!seen.has(id)){seen.add(id);imQueue.push(id)}});saveSeen();
  if(imQueue.length&&document.getElementById('itsm').hidden)showMatch(imQueue.shift())}
-function showMatch(id){const f=byId[id];if(!f)return;const o=document.getElementById('itsm');
+function showMatch(id){const o=document.getElementById('itsm');
+ if(typeof id==='string'&&id[0]==='e'){const e=evUp().find(x=>x.id===+id.slice(1));if(!e)return;const other=Object.keys(all).find(u=>u!==me);
+  document.getElementById('imA').textContent=(NAMES[me]||'?')[0];document.getElementById('imB').textContent=(NAMES[other||(me==='valentin'?'elisa':'valentin')]||'?')[0];
+  document.getElementById('imP').src='e-'+e.id+'.jpg';document.getElementById('imTitle').textContent=e.t;
+  document.getElementById('imSub').textContent='Vous êtes partants tous les deux.';document.getElementById('imNext').textContent=evWhen(e)+' · '+e.pl;
+  document.getElementById('imGo').textContent='📅 Au calendrier';document.getElementById('imLater').textContent='Continuer';o.dataset.fid=id;matchFx(o);return}
+ const f=byId[id];if(!f)return;document.getElementById('imGo').textContent='Voir les séances';document.getElementById('imLater').textContent='Continuer à swiper';
  const other=Object.keys(all).find(u=>u!==me);const ini=u=>(NAMES[u]||'?')[0];
  document.getElementById('imA').textContent=(NAMES[me]||'?')[0];document.getElementById('imB').textContent=(NAMES[other||(me==='valentin'?'elisa':'valentin')]||'?')[0];
  document.getElementById('imP').src='p-'+f.id+'.jpg';document.getElementById('imTitle').textContent=f.t;
  const sup=supers(id).length;document.getElementById('imSub').textContent=(sup?'⭐ Super match ! ':'')+'Vous avez tous les deux envie de le voir.';
  const n=new Date(),nx=f.S.find(s=>s.dt>n);document.getElementById('imNext').textContent=nx?'Prochaine séance : '+dl(nx.k)+' à '+nx.h:'';
- o.dataset.fid=id;o.hidden=false;
+ o.dataset.fid=id;matchFx(o)}
+function matchFx(o){o.hidden=false;
  const fx=o.querySelector('.im-fx');fx.innerHTML='';
  if(!reduce){for(let i=0;i<26;i++){const h=document.createElement('i');h.textContent=i%5?'♥':'★';h.style.left=Math.random()*100+'%';h.style.fontSize=(14+Math.random()*26)+'px';h.style.animationDuration=(2.2+Math.random()*2.5)+'s';h.style.animationDelay=(Math.random()*1.2)+'s';fx.appendChild(h)}}
  try{S.vib&&navigator.vibrate&&navigator.vibrate([30,60,30,60,80])}catch(e){}
  document.getElementById('imGo').focus()}
 function closeMatch(){const o=document.getElementById('itsm');o.hidden=true;if(imQueue.length)setTimeout(()=>showMatch(imQueue.shift()),250)}
 document.getElementById('imLater').onclick=closeMatch;
-document.getElementById('imGo').onclick=()=>{const id=+document.getElementById('itsm').dataset.fid;closeMatch();openSheet(id)};
+document.getElementById('imGo').onclick=()=>{const k=document.getElementById('itsm').dataset.fid;closeMatch();if(k[0]==='e'){location.href='cal-'+k.slice(1)+'.ics';return}openSheet(+k)};
 function renderAll(){supLeft();renderDeck();renderMatchs();renderProg();renderAff();renderEvents();checkMatches()}
 addEventListener('hashchange',route);route();renderAll();
 
