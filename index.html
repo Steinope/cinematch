@@ -201,6 +201,9 @@ details>summary{list-style:none;display:flex;align-items:center;justify-content:
 details>summary::-webkit-details-marker{display:none}
 details>summary::after{content:"Réduire ▴";font-size:13px;font-weight:600;color:var(--soft);white-space:nowrap}
 details:not([open])>summary::after{content:"Afficher ▾"}
+#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;background:#2B1B4A;color:#fff;border:2px solid #FFC400;padding:12px 16px;border-radius:16px;font-size:14px;font-weight:600;max-width:min(92vw,420px);z-index:95;transition:opacity .25s,transform .25s;pointer-events:none;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.round.sup.used{background:var(--card);color:var(--soft);border-color:var(--line);box-shadow:0 4px 0 var(--line);opacity:.6}
 /* panneau détails */
 .side h3{font:700 22px Fraunces;margin:0 0 4px}
 .hook{font:500 21px/1.3 Fraunces,serif;margin:0 0 14px}
@@ -297,7 +300,7 @@ header{padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important}
  <p class="lede">Les films qui vous ont plu à tous les deux. Il ne reste qu'à choisir la séance.</p>
  <div class="list" id="matchList"></div>
  <h2 class="sec" style="font-size:26px;margin-top:34px">Presque…</h2>
- <p class="lede">Un seul de vous deux a craqué. À négocier autour d'un verre.</p>
+ <p class="lede">Tes envies en attente, et les super likes de ta moitié. Ses likes simples restent secrets pour ne pas t'influencer.</p>
  <div class="list" id="halfList"></div>
 </section>
 <section id="v-programme">
@@ -651,8 +654,8 @@ const isVO=f=>!/^VF|Français/.test(f.v)&&!(f.lg&&/^français$/.test(f.lg));
 const pass=f=>(S.vo==='all'||(S.vo==='vo'?isVO(f):!isVO(f)))&&(S.maxd==='0'||f.d<=+S.maxd);
 const filtOn=()=>S.vo!=='all'||S.maxd!=='0';
 
-async function save(){const st=mine();if(dbRef&&me){try{await dbRef.doc(P+'/votes/'+me).set({films:st.films,nope:st.nope,ev:st.ev||{}})}catch(e){console.warn(e)}}else{try{localStorage.setItem(LS,JSON.stringify(local))}catch(e){}}}
-function setVote(id,like){const st=mine();const s={films:{...st.films},nope:{...st.nope},ev:{...(st.ev||{})}};delete s.films[id];delete s.nope[id];if(like===true)s.films[id]=true;if(like==='super')s.films[id]=2;if(like===false)s.nope[id]=true;if(me){all[me]=s}else local=s;save()}
+async function save(){const st=mine();if(dbRef&&me){try{await dbRef.doc(P+'/votes/'+me).set({films:st.films,nope:st.nope,ev:st.ev||{},supAt:st.supAt||{}})}catch(e){console.warn(e)}}else{try{localStorage.setItem(LS,JSON.stringify(local))}catch(e){}}}
+function setVote(id,like){const st=mine();const s={films:{...st.films},nope:{...st.nope},ev:{...(st.ev||{})},supAt:{...(st.supAt||{})}};delete s.films[id];delete s.nope[id];delete s.supAt[id];if(like===true)s.films[id]=true;if(like==='super'){s.films[id]=2;s.supAt[id]=Date.now()}if(like===false)s.nope[id]=true;if(me){all[me]=s}else local=s;save()}
 const queue=()=>{const st=mine();let q=F.filter(f=>!st.films[f.id]&&!st.nope[f.id]&&pass(f));q=S.order==='court'?q.sort((a,b)=>a.d-b.d):S.order==='hasard'?q.sort((a,b)=>rnd[a.id]-rnd[b.id]):q;
  const osup=f=>others().some(([u,v])=>v.films&&v.films[f.id]===2)?1:0,fr=f=>S.newfirst&&fresh(f)?1:0;
  return q.map((f,i)=>[f,i]).sort((a,b)=>(osup(b[0])-osup(a[0]))||(fr(b[0])-fr(a[0]))||(a[1]-b[1])).map(x=>x[0])};
@@ -661,7 +664,7 @@ const queue=()=>{const st=mine();let q=F.filter(f=>!st.films[f.id]&&!st.nope[f.i
 const deck=document.getElementById('deck'),side=document.getElementById('side');
 function cardHtml(f,back){const lk=others().filter(([u,v])=>v.films&&v.films[f.id]&&v.films[f.id]!==2).map(([u])=>nm(u));const sk=others().filter(([u,v])=>v.films&&v.films[f.id]===2).map(([u])=>nm(u));
  return `<div class="c${back?' back':''}" data-id="${f.id}"><div class="pic"><img class="bgp" src="p-${f.id}.jpg" alt="" onerror="this.remove()">${img(f)}<div class="tintov"></div>${!back&&showHint&&S.hint?'<div class="hint"><span>← Bof</span><span>↑ Waouh</span><span>Envie →</span></div>':''}<div class="stamp yes">ENVIE</div><div class="stamp no">BOF</div><div class="stamp sup">WAOUH ⭐</div>${sk.length?`<div class="supb">⭐ ${esc(sk.join(', '))} a super-liké !</div>`:''}${freshTag(f)?`<div class="frb">${freshTag(f)}</div>`:''}
- <div class="ov"><div class="pill"><span>★ ${lbt(f)}</span>${f.pr!=null?`<span>Presse ${f.pr.toFixed(1)}</span>`:''}<span>${dur(f.d)}</span>${lk.length?`<span class="lk">♥ ${esc(lk.join(', '))} a envie</span>`:''}</div>
+ <div class="ov"><div class="pill"><span>★ ${lbt(f)}</span>${f.pr!=null?`<span>Presse ${f.pr.toFixed(1)}</span>`:''}<span>${dur(f.d)}</span></div>
  <h2>${esc(f.t)}</h2>${orHtml(f)}<p>${esc(f.h)}</p></div></div>
  </div>`}
 function sideHtml(f){return `<h3>${esc(f.t)} ${freshTag(f)}</h3>${orHtml(f)}<p class="hook">${esc(f.h)}</p>
@@ -676,7 +679,12 @@ function renderDeck(){const q=queue();
  document.getElementById('acts').style.visibility=q.length?'visible':'hidden';
  if(!q.length){deck.innerHTML=`<div class="done"><b>Tu as tout swipé !</b><span class="sub">${Object.keys(mine().films).length} film(s) te tentent.</span><a class="btn pri" href="#matchs">Voir nos matchs</a>${filtOn()?'<span class="sub">Des filtres sont actifs dans les Réglages : certains films sont cachés.</span>':''}</div>`;side.innerHTML='';return}
  deck.innerHTML=(q[1]?cardHtml(q[1],true):'')+cardHtml(q[0],false);side.innerHTML=sideHtml(q[0]);bindDrag(deck.querySelector('.c:not(.back)'))}
-function decide(like){const c=deck.querySelector('.c:not(.back)');if(!c)return;if(showHint){showHint=false;try{localStorage.setItem(HINT,'1')}catch(e){}}const id=+c.dataset.id;history.push(id);
+const weekStart=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()};
+function supUsed(){const st=mine(),w=weekStart();const e=Object.entries(st.supAt||{}).find(([id,t])=>t>=w&&st.films[id]===2);return e?byId[e[0]]:null}
+function toast(t){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),3800)}
+function supLeft(){const b=document.getElementById('bSup');if(b){const u=supUsed();b.classList.toggle('used',!!u);b.setAttribute('aria-label',u?'Super like déjà utilisé cette semaine':'Super like : je veux vraiment le voir')}}
+function decide(like){const c=deck.querySelector('.c:not(.back)');if(!c)return false;
+ if(like==='super'){const u=supUsed();if(u){toast(`⭐ Un seul super like par semaine : tu l'as mis sur « ${u.t} ». Nouveau super like lundi, ou annule-le pour le déplacer.`);return false}}if(showHint){showHint=false;try{localStorage.setItem(HINT,'1')}catch(e){}}const id=+c.dataset.id;history.push(id);
  c.classList.add('fly');if(like==='super'){const st=c.querySelector('.stamp.sup');if(st)st.style.opacity=1;c.style.transform='translateY(-130%) scale(.9)';try{S.vib&&navigator.vibrate&&navigator.vibrate([12,40,12])}catch(_){}}else c.style.transform=`translateX(${like?140:-140}%) rotate(${like?22:-22}deg)`;c.style.opacity='0';
  setVote(id,like);setTimeout(()=>{renderAll()},reduce?0:like==='super'?420:300)}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -708,7 +716,7 @@ function bindDrag(c){if(!c)return;
  function end(commit){if(id===null)return;id=null;dragging=false;
   const tap=Math.abs(dx)<8&&Math.abs(dy)<8&&performance.now()-t0<350;
   const fast=Math.abs(vx)>.4&&Math.abs(dx)>30&&Math.sign(vx)===Math.sign(dx);
-  if(commit&&-dy>H()*.18&&-dy>Math.abs(dx)*1.2){bS.style.transform='';decide('super');return}
+  if(commit&&-dy>H()*.18&&-dy>Math.abs(dx)*1.2){bS.style.transform='';if(decide('super')!==false)return}
   if(commit&&mode!=='v'&&(Math.abs(dx)>W()*.25||fast)){bY.style.transform='';bN.style.transform='';decide(dx>0);return}
   if(commit&&tap&&matchMedia('(max-width:820px)').matches){side.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
   reset()}
@@ -739,7 +747,7 @@ function mCard(f,label,day){return `<article class="m"><div class="pic" data-ope
 function renderMatchs(){const M=F.filter(f=>isMatch(f.id));
  {const nb=document.getElementById('nb');nb.textContent=M.length;nb.hidden=!M.length}
  document.getElementById('matchList').innerHTML=M.length?M.map(f=>mCard(f,supers(f.id).length?'⭐ Super match':'♥ Match')).join(''):`<div class="empty">Pas encore de match. Swipez chacun de votre côté : dès que vous aimez le même film, il apparaît ici.${others().length?'':'<br><br>Ta moitié n\'a pas encore swipé : envoie-lui le lien de cette page.'}</div>`;
- const H=F.filter(f=>!isMatch(f.id)&&likers(f.id).length===1);
+ const H=F.filter(f=>!isMatch(f.id)&&likers(f.id).length===1&&(likers(f.id)[0]===me||likers(f.id)[0]==='local'||supers(f.id).length));
  document.getElementById('halfList').innerHTML=H.length?H.sort((a,b)=>supers(b.id).length-supers(a.id).length).map(f=>mCard(f,(supers(f.id).length?'⭐ ':'♥ ')+nm(likers(f.id)[0]))).join(''):'<div class="empty">Rien pour l\'instant.</div>'}
 // programme
 let pday=days.find(k=>{const[d,m]=k.split('.').map(Number);const t=new Date();return m*100+d>=(t.getMonth()+1)*100+t.getDate()})||days[0];
@@ -747,7 +755,7 @@ function renderProg(){document.getElementById('days').innerHTML=days.map(k=>`<bu
  const n=new Date();
  const E=F.filter(pass).flatMap(f=>f.S.filter(s=>s.k===pday&&!(S.hidepast&&s.dt<new Date())).map(s=>({f,s}))).sort((a,b)=>a.s.dt-b.s.dt);
  document.getElementById('progList').innerHTML=E.map(({f,s})=>{const lk=likers(f.id).map(nm);return `<li class="srow${s.dt<n?' past':''}"><div class="hr">${s.h}</div><div class="th" data-open="${f.id}"><img src="p-${f.id}.jpg" alt="" onerror="this.remove()"></div>
-  <div data-open="${f.id}"><h4>${esc(f.t)}</h4><div class="sub">${dur(f.d)} · ${esc(f.v)} · ★ ${lbt(f)}${f.pr!=null?' · presse '+f.pr.toFixed(1):''}</div>${isMatch(f.id)?'<div class="lk">♥ Match</div>':lk.length?`<div class="lk">♥ ${esc(lk.join(', '))}</div>`:''}</div>
+  <div data-open="${f.id}"><h4>${esc(f.t)}</h4><div class="sub">${dur(f.d)} · ${esc(f.v)} · ★ ${lbt(f)}${f.pr!=null?' · presse '+f.pr.toFixed(1):''}</div>${isMatch(f.id)?'<div class="lk">♥ Match</div>':supers(f.id).some(u=>u!==me)?'<div class="lk">⭐ Super like de '+esc(nm(supers(f.id).find(u=>u!==me)))+'</div>':mine().films[f.id]?'<div class="lk">♥ toi</div>':''}</div>
   <div class="act"><a class="btn s" href="${yt(f)}">▶ Trailer</a><a class="btn s pri" href="${book(f)}">Réserver</a></div></li>`}).join('')||'<li class="empty">Aucune séance ce jour-là.</li>'}
 let asort='envie';const closedD=new Set();document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.dataset.fid){if(d.open)closedD.delete(d.dataset.fid);else closedD.add(d.dataset.fid)}},true);
 function renderAff(){const st=mine();const op=new Set([...document.querySelectorAll('#affList details[open]')].map(d=>d.closest('.fc').dataset.id));
@@ -823,7 +831,7 @@ function showMatch(id){const f=byId[id];if(!f)return;const o=document.getElement
 function closeMatch(){const o=document.getElementById('itsm');o.hidden=true;if(imQueue.length)setTimeout(()=>showMatch(imQueue.shift()),250)}
 document.getElementById('imLater').onclick=closeMatch;
 document.getElementById('imGo').onclick=()=>{const id=+document.getElementById('itsm').dataset.fid;closeMatch();openSheet(id)};
-function renderAll(){renderDeck();renderMatchs();renderProg();renderAff();renderEvents();checkMatches()}
+function renderAll(){supLeft();renderDeck();renderMatchs();renderProg();renderAff();renderEvents();checkMatches()}
 addEventListener('hashchange',route);route();renderAll();
 
 const NAMES={valentin:'Valentin',elisa:'Elisa'};let P='';
@@ -837,7 +845,7 @@ const NAMES={valentin:'Valentin',elisa:'Elisa'};let P='';
   document.getElementById('me').textContent=NAMES[who]||'';names={...NAMES};
   try{firebase.initializeApp(FBC)}catch(e){}
   dbRef=firebase.firestore();
-  dbRef.collection(P+'/votes').onSnapshot(q=>{const nv={};q.docs.forEach(d=>{const x=d.data();if(x&&typeof x==='object')nv[d.id]={films:x.films&&typeof x.films==='object'?x.films:{},nope:x.nope&&typeof x.nope==='object'?x.nope:{},ev:x.ev&&typeof x.ev==='object'?x.ev:{}}});
+  dbRef.collection(P+'/votes').onSnapshot(q=>{const nv={};q.docs.forEach(d=>{const x=d.data();if(x&&typeof x==='object')nv[d.id]={films:x.films&&typeof x.films==='object'?x.films:{},nope:x.nope&&typeof x.nope==='object'?x.nope:{},ev:x.ev&&typeof x.ev==='object'?x.ev:{},supAt:x.supAt&&typeof x.supAt==='object'?x.supAt:{}}});
    const firstMine=!all[me]&&!nv[me];all=nv;if(!matchInit){checkMatches();matchInit=true}
    if(firstMine&&(Object.keys(local.films).length||Object.keys(local.nope).length)){all[me]=local;save()}
    safeRender()},err=>{try{localStorage.removeItem('cm-code')}catch(e){}gate.hidden=false;document.getElementById('gCode').hidden=false;document.getElementById('gErr').textContent='Code incorrect. Vérifie le lien reçu.'})};
