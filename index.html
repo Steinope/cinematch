@@ -284,7 +284,7 @@ header{padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important}
 </style>
 </head>
 <body>
-<div id="gate" hidden><div class="gin"><div class="logo">Ciné<span>·</span>match<i class="lcat"></i></div><div class="gcat"></div><p class="sub">Votre appli ciné à deux pour le Caméo.</p>
+<div id="gate" hidden><div class="gin"><div class="logo">Ciné<span>·</span>match</div><div class="gcat"></div><p class="sub">Votre appli ciné à deux pour le Caméo.</p>
  <div id="gCode"><label class="sub" for="codeIn">Code du couple</label><input id="codeIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Code reçu par message"><p class="sub" id="gErr"></p></div>
  <p><b>Qui es-tu ?</b></p><div class="row"><button class="btn pri" data-who="valentin">Valentin</button><button class="btn pri" data-who="elisa">Elisa</button></div></div></div>
 <div id="itsm" hidden><div class="im-bg"></div><div class="im-fx" aria-hidden="true"></div><div class="im-in" role="dialog" aria-modal="true" aria-label="C'est un match">
@@ -293,7 +293,7 @@ header{padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important}
  <h3 id="imTitle"></h3><p class="im-n" id="imNext"></p>
  <div class="im-cat" id="imCat"></div><div class="im-act"><button class="btn pri" id="imGo">Voir les séances</button><button class="btn" id="imLater">Continuer à swiper</button></div></div></div>
 <header><div class="wrap">
- <div class="top"><div><div class="logo">Ciné<span>·</span>match<i class="lcat"></i></div><div class="sub" id="week">Au Caméo, Namur</div></div>
+ <div class="top"><div><div class="logo">Ciné<span>·</span>match</div><div class="sub" id="week">Au Caméo, Namur</div></div>
  <div class="topr"><span class="sub" id="me"></span><button class="btn s gear" id="gear" aria-label="Réglages">⚙ Réglages</button></div></div>
  <nav class="tabs" aria-label="Vues"><a href="#swiper"><i aria-hidden="true">♥</i><span>Swiper</span></a><a href="#matchs"><i aria-hidden="true">✦</i><span>Matchs</span><span class="badge" id="nb">0</span></a><a href="#programme"><i aria-hidden="true">◷</i><span>Horaires</span></a><a href="#affiche"><i aria-hidden="true">▦</i><span>À l'affiche</span></a><a href="#events"><i aria-hidden="true">✷</i><span>Événements</span></a></nav>
 </div></header>
@@ -637,7 +637,7 @@ const freshTag=f=>{const k=fresh(f);if(!k)return'';const r=relD(f);return k==='n
 const SPR={"cat": [".o............o.", ".oo..........oo.", ".opo........opo.", ".oppooooooooppo.", ".oggggggggggggo.", "oggggggggggggggo", "oggWeggggggeWggo", "oggeeggggggeeggo", "ogggwwwppwwwgggo", ".oggwwwwwwwwggo.", "..oowwwwwwwwoo..", "..oggwwwwwwggoo.", "..oggwwwwwwggoo.", ".ogggwwwwwwggggo", ".ogggwwwwwwggggo", ".owwoowwwwoowwo."], "sleep": [".o............o.", ".oo..........oo.", ".opo........opo.", ".oppooooooooppo.", ".oggggggggggggo.", "oggggggggggggggo", "oggggggggggggggo", "oggooggggggooggo", "ogggwwwppwwwgggo", ".oggwwwwwwwwggo.", "..oowwwwwwwwoo..", "..oggwwwwwwggoo.", "..oggwwwwwwggoo.", ".ogggwwwwwwggggo", ".ogggwwwwwwggggo", ".owwoowwwwoowwo."], "elisa": ["...yyyyyy...", "..yyyyyyyy..", ".yyyyyyyyyy.", ".yyssssssyy.", "yysessssesyy", "yysessssesyy", "yyspsssspsyy", "yyssmmmmssyy", "yyyssssssyyy", "yynnnnnnnnyy", "ynnnnnnnnnny", "nwnnnnnnnnwn"], "valentin": ["....hhhh....", "..hhhhhhhh..", ".hhhhhhhhhh.", ".hssssssssh.", ".shhsssshhs.", ".ssessssess.", ".ssssssssss.", ".bssbbbbssb.", ".bbbbbbbbbb.", "..bbbbbbbb..", "wwrwwwwwwwww", "nnrrnnnnnnnn"]};const PXP={"o": "#5a3a2a", "g": "#EDB277", "d": "#C98443", "w": "#FFF8EE", "p": "#F4A0A8", "e": "#2B1B14", "W": "#FFFFFF", "y": "#EBCB82", "s": "#F6D7C3", "m": "#D96B6B", "n": "#23305A", "h": "#5C3B26", "b": "#4A3324", "r": "#E0313B"};
 function px(n,sz,cls){if(n==='elisa'||n==='valentin')return `<img class="px pxa ${cls||''}" src="av-${n}.png" width="${sz}" height="${sz}" alt="">`;return px0(n,sz,cls)}
 function px0(n,sz,cls){const r=SPR[n];if(!r)return'';const h=r.length,w=r[0].length;let o='';for(let y=0;y<h;y++)for(let x=0;x<w;x++){const c=PXP[r[y][x]];if(c)o+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${c}"/>`}
- return `<svg class="px ${cls||''}" viewBox="0 0 ${w} ${h}" width="${sz}" height="${Math.round(sz*h/w)}" shape-rendering="crispEdges" aria-hidden="true">${o}</svg>`}
+ return `<svg class="px ${cls||''}" viewBox="0 0 ${w} ${h}" width="${sz}" height="${Math.round(sz*h/w)}" shape-rendering="crispEdges" aria-hidden="true">${n==='cat'||n==='sleep'?'<title>Spritz</title>':''}${o}</svg>`}
 const catNap=(t)=>`<div class="nap">${px('sleep',44)}<span class="zz">z<i>z</i></span>${t?`<span>${t}</span>`:''}</div>`;
 const lbt=f=>f.lb!=null?f.lb.toFixed(1):'–';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -857,7 +857,7 @@ document.getElementById('imGo').onclick=()=>{const id=+document.getElementById('
 function renderAll(){supLeft();renderDeck();renderMatchs();renderProg();renderAff();renderEvents();checkMatches()}
 addEventListener('hashchange',route);route();renderAll();
 
-document.querySelectorAll('.lcat').forEach(e=>e.innerHTML=px('cat',20));document.querySelector('.gcat').innerHTML=px('cat',72);document.querySelector('.fcat').innerHTML=px('sleep',26)+'<span>Le chat du Caméo veille sur vos soirées.</span>';
+document.querySelector('.gcat').innerHTML=px('cat',72);document.querySelector('.fcat').innerHTML=px('sleep',26)+'<span>Spritz veille sur vos soirées.</span>';
 const NAMES={valentin:'Valentin',elisa:'Elisa'};let P='';
 (function boot(){
  const gate=document.getElementById('gate');
