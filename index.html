@@ -224,6 +224,12 @@ footer{font-size:13px;color:var(--soft);padding:20px 0 40px;border-top:2px solid
 .sheet-in .acts2{display:flex;gap:10px;margin-top:16px}.sheet-in .acts2 .btn{flex:1;justify-content:center}
 @media(max-width:600px){.logo{font-size:26px}nav.tabs a{padding:0 12px;font-size:14px}.m{grid-template-columns:92px minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.c.fly{transition:transform .35s ease,opacity .35s}.c.snap{transition:transform .2s ease}}
+
+/* iOS plein écran : laisser la place à l'encoche / barre d'état */
+header{padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important}
+#gate{padding-top:calc(env(safe-area-inset-top,0px) + 24px)}
+.sheet-in{max-height:calc(100svh - env(safe-area-inset-top,0px) - 12px)!important}
+@media(max-width:820px){.deck{height:calc(100svh - 236px - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px))}.gear{min-height:40px}}
 </style>
 </head>
 <body>
