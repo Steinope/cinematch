@@ -74,6 +74,7 @@ section{display:none;padding:18px 0 48px}section.on{display:block}
 .c img{-webkit-user-drag:none}
 .round{transition:transform .12s}
 .evrow .th img{object-fit:cover}.evrow .evt{display:inline-block;margin-bottom:4px}
+.btn.vu.on{background:var(--ok,#2E9E6A);color:#fff;border-color:transparent}
 .sched{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .srow{display:grid;grid-template-columns:72px 58px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px 10px 16px}
 .srow.past{opacity:.45}
@@ -308,9 +309,15 @@ header{padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important}
  <div class="list" id="matchList"></div>
  <div id="evMatchWrap"><h2 class="sec" style="font-size:26px;margin-top:34px">Événements en commun</h2>
  <div class="evlist" id="evMatchList"></div></div>
+ <div id="laterWrap"><h2 class="sec" style="font-size:26px;margin-top:34px">À voir plus tard</h2>
+ <p class="lede">Vos matchs qui ne passent plus au Caméo : on les garde ici pour les rattraper en streaming.</p>
+ <div class="list" id="laterList"></div></div>
  <h2 class="sec" style="font-size:26px;margin-top:34px">Presque…</h2>
  <p class="lede">Tes envies en attente, et les super likes de ta moitié. Ses likes simples restent secrets pour ne pas t'influencer.</p>
  <div class="list" id="halfList"></div>
+ <div id="vuWrap"><h2 class="sec" style="font-size:26px;margin-top:34px">Films vus</h2>
+ <p class="lede">Tout ce que vous avez coché « On l'a vu ». Ces films ne reviennent plus dans le swipe, même après une remise à zéro.</p>
+ <div class="list" id="vuList"></div></div>
 </section>
 <section id="v-programme">
  <h2 class="sec">Les horaires</h2>
@@ -575,7 +582,55 @@ w:"Pour une sortie de Noël avec des tout-petits.",
 s:"Un programme de courts métrages aux couleurs vives qui aborde, dans un univers plein de magie, des questions d'enfants : quelle place faire à un petit frère ou une petite sœur ? Ce qu'on demande au Père Noël peut-il vraiment se réaliser ?",
 x:"28.11-1400,29.11-1345,2.12-1400,5.12-1400,6.12-1345"}
 );
+F.push(
+{id:3372,eo:3215,yr:2026,t:"You Can See Everything",o:"Nathan Fielder, Lance Oppenheim",c:"Elizabeth Holmes, Nathan Fielder, Billy Evans",d:174,v:"VO s.-t.",g:"Documentaire",lb:4.63,lbn:"1 124 000",pr:null,prn:0,yt:"kfdFiYDtnBo",lbs:"you-can-see-everything",
+h:"Nathan Fielder s'installe chez Elizabeth Holmes juste avant sa prison : trois heures vertigineuses sur le vrai et le faux.",
+m:["Vertigineux","Drôle et malaisant","On en parle après"],plus:"l'audace du dispositif et un portrait aussi fascinant que dérangeant, salué aux États-Unis comme l'un des films de l'année",moins:"la durée (2 h 54) et un malaise assumé qui ne plaît pas à tout le monde",
+w:"Un soir où vous êtes bien reposés, avec un long débrief en rentrant.",
+s:"Le créateur de Nathan for You et The Rehearsal et le réalisateur de Primetime s'invitent chez Elizabeth Holmes, la fondatrice déchue de Theranos condamnée pour escroquerie, dans les semaines qui précèdent son entrée en prison. Entre documentaire et expérience, le film cherche ce qu'il reste de vrai derrière le personnage, et finit par interroger ce qu'on croit voir à l'écran.",x:""},
+{id:3375,eo:3228,yr:2015,t:"Mustang",o:"Deniz Gamze Ergüven",c:"Güneş Şensoy, Doğa Doğuşlu, Elit İşcan, Tuğba Sunguroğlu, İlayda Akdoğan",d:97,v:"VO s.-t.",g:"Drame",lb:4.16,lbn:"158 500",pr:4.0,prn:22,yt:"eS1Zd2RMGe0",lbs:"mustang-2015",
+h:"Cinq sœurs enfermées par leur famille, et un désir de liberté qui déborde de partout.",
+m:["Lumineux","Révolte","Sororité"],plus:"l'énergie solaire des cinq actrices et la colère du film, couronné de quatre César dont celui du meilleur premier film",moins:"un regard parfois jugé un peu schématique sur la société turque",
+w:"Un soir à deux ou entre amies, pour la séance présentée par Paloma Sermon-Daï.",
+s:"C'est le début de l'été dans un village reculé de Turquie. Lale et ses quatre sœurs rentrent de l'école en jouant avec des garçons, et déclenchent un scandale. La maison familiale devient peu à peu une prison, les cours de tâches ménagères remplacent l'école et les mariages s'arrangent. Animées par le même désir de liberté, les cinq sœurs contournent les limites qu'on leur impose.",x:""},
+{id:3352,eo:3209,yr:2026,t:"La bola negra",o:"Javier Ambrossi, Javier Calvo",c:"Guitarricadelafuente, Carlos González, Miguel Bernardeau, Penélope Cruz, Glenn Close",d:155,v:"VO s.-t.",g:"Drame historique",lb:4.46,lbn:"393 700",pr:null,prn:0,yt:"geKSOCjeoCo",lbs:"la-bola-negra",
+h:"Trois époques, trois hommes et une pièce inachevée de Lorca : la fresque queer primée à Cannes.",
+m:["Fresque","Bouleversant","Flamboyant"],plus:"l'ampleur romanesque et l'émotion, avec le Prix de la mise en scène à Cannes et une ovation de près de 20 minutes",moins:"les excès et la longueur (2 h 35), trop grandiloquents pour une partie de la presse espagnole",
+w:"Un dimanche en fin d'après-midi, prêts à être émus, avec un verre après pour en parler.",
+s:"Les Javis (créateurs des séries Veneno et La Mesías) prolongent une pièce que Federico García Lorca n'a jamais terminée et dont il ne reste que quelques pages. Le film relie trois hommes à trois époques, 1932, 1937 et 2017, autour d'amours cachées et d'un mystérieux héritage. Produit par les frères Almodóvar.",x:""},
+{id:3266,eo:3213,yr:2026,t:"Dune : Troisième partie",o:"Denis Villeneuve",c:"Timothée Chalamet, Zendaya, Jason Momoa",d:150,v:"VO s.-t.",g:"Science-fiction",lb:null,lbn:"",pr:null,prn:0,yt:"9JEN4lN1wH8",lbs:"dune-part-three",
+h:"Dix-sept ans plus tard, Paul est empereur et le messie devient tyran : le grand final de la saga.",
+m:["Grand spectacle","Épique","Écran géant"],plus:"pour l'instant, seulement les premières projections privées, décrites comme très positives",moins:"rien de connu : les vraies critiques ne tombent qu'à la mi-décembre",
+w:"Dans la plus grande salle, au milieu du rang, après avoir revu Dune : Deuxième partie.",
+s:"Adapté du Messie de Dune, le deuxième roman de Frank Herbert, avec plus de liberté que les films précédents. Devenu l'empereur Muad'Dib, Paul Atréides a accompli sa destinée de messie, mais la guerre sainte menée en son nom ravage l'univers et les complots se resserrent autour de lui et de Chani. Avant-première la veille de la sortie.",x:""},
+{id:3343,eo:3202,yr:2026,t:"Changer l'eau des fleurs",o:"Jean-Pierre Jeunet",c:"Leïla Bekhti, Matthias Schoenaerts, Melvil Poupaud",d:139,v:"VF",g:"Drame",lb:3.45,lbn:"1 360",pr:null,prn:0,yt:"aBvk9MSdED0",lbs:"violette-2026",
+h:"Une garde-cimetière, un policier et des secrets enfouis : Jeunet adapte le best-seller de Valérie Perrin.",
+m:["Émouvant","Romanesque","Doux-amer"],plus:"le retour de Jeunet au cinéma après treize ans, avec Leïla Bekhti en Violette",moins:"pas encore de critiques presse, et des premiers avis Letterboxd mitigés",
+w:"Un dimanche de pluie, avec quelqu'un qui a aimé le livre.",
+s:"Violette, la quarantaine, est garde-cimetière dans une petite ville de Bourgogne. Ses journées sont rythmées par les confidences des visiteurs qui viennent chercher un peu de réconfort dans sa loge. Un jour, Julien Seul, un policier, vient déposer les cendres de sa mère sur la tombe d'un homme qu'elle aimait. Intrigué par Violette, dont le mari a disparu peu après leur arrivée, il mène l'enquête et fait ressurgir un passé douloureux.",x:""},
+{id:1453,eo:3205,yr:2001,t:"Le Fabuleux Destin d'Amélie Poulain",o:"Jean-Pierre Jeunet",c:"Audrey Tautou, Mathieu Kassovitz, Rufus, Isabelle Nanty",d:122,v:"VF",g:"Comédie romantique",lb:4.20,lbn:"1 510 000",pr:4.4,prn:23,yt:"FBh0Bt5fmEo",lbs:"amelie",
+h:"Montmartre, une serveuse rêveuse et une vieille boîte à souvenirs : le feel-good qui a fait aimer Paris au monde entier.",
+m:["Feel-good","Romantique","Culte"],plus:"la fantaisie visuelle, la musique de Yann Tiersen et une Audrey Tautou irrésistible",moins:"un Paris de carte postale que certains trouvent trop lisse",
+w:"Un soir d'hiver en amoureux, avec une crème brûlée en rentrant.",
+s:"Amélie, jeune serveuse dans un café de Montmartre, passe son temps à observer les gens et à laisser filer son imagination. Le jour où elle retrouve une boîte à trésors cachée dans son appartement, elle se donne une mission : faire discrètement le bien autour d'elle. Jusqu'à ce qu'il faille s'occuper de son propre bonheur. Ressorti en salle à l'occasion de Changer l'eau des fleurs.",x:""},
+{id:3342,eo:3217,yr:2026,t:"Carmen, l'oiseau rebelle",o:"Sébastien Laudenbach",c:"Camélia Jordana, Milo Machado-Graner (voix)",d:90,v:"VF",g:"Animation",lb:null,lbn:"",pr:null,prn:0,yt:"ESeCaB0FtT0",lbs:"",
+h:"L'opéra de Bizet vu par une bande de gamins de Séville, dans un tourbillon de couleurs peintes.",
+m:["En famille","Coloré","Musical"],plus:"l'animation peinte, toujours en mouvement, et le regard d'enfant sur l'opéra (Quinzaine des cinéastes à Cannes, compétition à Annecy)",moins:"une histoire qui garde la part tragique de Carmen, à savoir pour les plus petits",
+w:"Un samedi après-midi, avec des enfants ou un bon goûter.",
+s:"Dans les ruelles de Séville, Salva, Belén et leur bande de gamins des rues affrontent tous les dangers pour éloigner la menace qui plane sur Carmen, jeune femme libre et flamboyante. Par le réalisateur de Linda veut du poulet !, une Carmen revisitée à hauteur d'enfants, drôle et sensible, sur l'éveil au sentiment amoureux.",x:""},
+{id:3364,eo:3212,yr:2025,t:"Out of the Picture",o:"An. Ash Smolar",c:"",d:90,v:"VO s.-t.",g:"Documentaire",lb:null,lbn:"",pr:null,prn:0,yt:"",lbs:"",
+h:"Où sont passées les femmes architectes ? Une enquête belge sur celles que l'histoire a effacées.",
+m:["Documentaire","Engagé","Architecture"],plus:null,moins:null,
+w:"En ouverture de l'expo « Quand l'architecture s'engage », au Delta à Namur jusqu'au 3 janvier.",
+s:"Le film part à la recherche des femmes architectes et de leur histoire : pourquoi et comment ont-elles été tenues à l'écart, et comment reconquièrent-elles leur visibilité ? Projeté en ouverture de l'exposition « Quand l'architecture s'engage », au Delta à Namur.",x:""},
+{id:3361,eo:3214,yr:2026,t:"Marcinelle, le 56 minutes",o:"SONUMA et le Bois du Cazier",c:"",d:56,v:"VF",g:"Documentaire d'archives",lb:null,lbn:"",pr:null,prn:0,yt:"",lbs:"",
+h:"8 août 1956, 262 mineurs meurent au Bois du Cazier : la catastrophe racontée par les images d'archives.",
+m:["Histoire belge","Archives","Mémoire"],plus:null,moins:null,
+w:"Un soir de semaine, avant ou après une visite du Bois du Cazier à Charleroi.",
+s:"Un film d'archives de la SONUMA et du Bois du Cazier sur la catastrophe minière de Marcinelle et sur l'immigration qui a façonné le Pays noir. Actualités d'époque et sujets de société mêlent passé et présent, avec émotion et parfois de l'humour, pour donner un visage humain à une histoire qu'on croit connaître.",x:""}
+);
 const CAST={
+3372:[["Elizabeth Holmes","fondatrice de Theranos"],["Nathan Fielder","The Rehearsal"]],3375:[["Güneş Şensoy",""],["Doğa Doğuşlu",""],["Elit İşcan",""]],3352:[["Guitarricadelafuente","chanteur espagnol"],["Penélope Cruz","Volver"],["Glenn Close","Les Liaisons dangereuses"]],3266:[["Timothée Chalamet","Un parfait inconnu"],["Zendaya","Challengers"],["Jason Momoa","Aquaman"]],3343:[["Leïla Bekhti","Les Intranquilles"],["Matthias Schoenaerts","De rouille et d'os"],["Melvil Poupaud","Laurence Anyways"]],1453:[["Audrey Tautou","Coco avant Chanel"],["Mathieu Kassovitz","réalisateur de La Haine"],["Isabelle Nanty","Les Visiteurs"]],3342:[["Camélia Jordana","Le Brio"],["Milo Machado-Graner","Anatomie d'une chute"]],
 3282:[["Jordan Firstman","aussi réalisateur du film"],["Cara Delevingne","Paper Towns"],["Diego Calva","Babylon"]],
 3300:[["Antonia Buresi",""],["Colas Quignard",""],["Suzanne Gerin",""]],
 3284:[["Emmanuel Macchia",""],["Valentin Campagne",""]],
@@ -606,6 +661,7 @@ const HUES=['#6C4CF1','#FF6B4A','#2BA38C','#E0A100','#D94F9B','#3B7DD8'];
 const castHtml=f=>{if(!f.a||!f.a.length)return'';return `<div class="cast">${f.a.map(([n,k])=>{const ini=n.split(/[\s-]+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();let h=0;for(const ch of n)h=(h*31+ch.charCodeAt(0))>>>0;
  return `<a class="actor" href="https://fr.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(n)}"><span class="av" style="background:${HUES[h%HUES.length]}">${esc(ini)}</span><span class="an"><b>${esc(n)}</b>${k?`<i>${esc(/^[a-zà-ÿ]/.test(k)?k:'vu dans '+k)}</i>`:''}</span></a>`}).join('')}</div>`};
 const ORIGIN={
+3372:[["US"],"anglais"],3375:[["FR","DE","TR","QA"],"turc"],3352:[["ES","FR"],"espagnol"],3266:[["US"],"anglais"],3343:[["FR","IT"],"français"],1453:[["FR"],"français"],3342:[["FR"],"français"],3364:[["BE"],"français, anglais"],3361:[["BE"],"français"],
 3282:[["US"],"anglais"],3300:[["FR","IT"],"français, italien"],3269:[["FR","BE"],"français"],3262:[["FR"],"français"],3284:[["BE"],"français, flamand"],
 3346:[["FR"],"français, polonais, anglais"],3309:[["FR"],"français"],3345:[["CF","FR"],"sango, lingala, français"],3303:[["FR"],"français"],3328:[["BE","FR"],"français"],
 3307:[["FR"],"français"],3283:[["KR"],"coréen"],3344:[["FR"],"français"],3339:[["FR"],"français"],3268:[["GB"],"anglais"],41:[["LV"],"letton"],
@@ -614,34 +670,34 @@ const ORIGIN={
 3275:[["FR"],"français"],3297:[["FR"],"français"],3295:[["FR"],"français, polonais"],3280:[["FR"],"français"],
 3329:[["FR","BE"],"français"],3360:[["FR"],"français"],3341:[["US"],"anglais"],3294:[["FR"],"français"]};
 F.forEach(f=>{if(!f.co&&ORIGIN[f.id]){f.co=ORIGIN[f.id][0];f.lg=ORIGIN[f.id][1]}});
-const PAYS={FR:"France",JP:"Japon",DE:"Allemagne",BE:"Belgique",GB:"Royaume-Uni",US:"États-Unis",CL:"Chili",LV:"Lettonie",AF:"Afghanistan",CF:"Centrafrique",CG:"Congo",DK:"Danemark",NL:"Pays-Bas",IT:"Italie",ES:"Espagne",CH:"Suisse",CA:"Canada",KR:"Corée du Sud",CN:"Chine",IR:"Iran",PL:"Pologne",RO:"Roumanie",SE:"Suède",NO:"Norvège",PT:"Portugal",AT:"Autriche",IE:"Irlande",LU:"Luxembourg",IN:"Inde",BR:"Brésil",MX:"Mexique",AR:"Argentine",TR:"Turquie",RU:"Russie",UA:"Ukraine",GR:"Grèce",DZ:"Algérie",MA:"Maroc",TN:"Tunisie",SN:"Sénégal",AU:"Australie"};
+const PAYS={QA:"Qatar",FR:"France",JP:"Japon",DE:"Allemagne",BE:"Belgique",GB:"Royaume-Uni",US:"États-Unis",CL:"Chili",LV:"Lettonie",AF:"Afghanistan",CF:"Centrafrique",CG:"Congo",DK:"Danemark",NL:"Pays-Bas",IT:"Italie",ES:"Espagne",CH:"Suisse",CA:"Canada",KR:"Corée du Sud",CN:"Chine",IR:"Iran",PL:"Pologne",RO:"Roumanie",SE:"Suède",NO:"Norvège",PT:"Portugal",AT:"Autriche",IE:"Irlande",LU:"Luxembourg",IN:"Inde",BR:"Brésil",MX:"Mexique",AR:"Argentine",TR:"Turquie",RU:"Russie",UA:"Ukraine",GR:"Grèce",DZ:"Algérie",MA:"Maroc",TN:"Tunisie",SN:"Sénégal",AU:"Australie"};
 const flag=cc=>/^[A-Z]{2}$/.test(cc)?String.fromCodePoint(...[...cc].map(c=>0x1F1E6+c.charCodeAt(0)-65)):'';
 const orHtml=f=>{if(!f.co)return'';const names=f.co.map(c=>PAYS[c]||c).join(', ');return `<span class="orig" title="${esc(names)}"><span class="flags">${f.co.slice(0,3).map(flag).join('')}${f.co.length>3?'<small>+'+(f.co.length-3)+'</small>':''}</span>${f.lg?`<span class="lg">VO ${esc(f.lg)}</span>`:''}</span>`};
 const EV=[
 {id:3200,d:"27.11",h:"09:30",t:"CinéCocoon : Camembert",ty:"CinéCocoon",k:"famille",pl:"Caméo",film:3280,b:"Une séance CinéCocoon de la comédie Camembert, où la belle-famille règle ses comptes autour d'un Trivial Pursuit."},
 {id:3224,d:"27.11",h:"21:00",t:"Orion",ty:"Concert",k:"concert",pl:"Caféo",b:"Un trio violon, trompette et contrebasse qui navigue entre musique brésilienne, swing, bop et compos maison, avec quelques standards."},
-{id:3215,d:"01.12",h:"19:30",t:"You Can See Everything",ty:"Séance anticipée",k:"avp",pl:"Caméo",b:"Le documentaire-phénomène de près de 3 h signé Nathan Fielder et Lance Oppenheim, qui joue avec la frontière entre réel et fiction. Avant sa sortie."},
-{id:3229,d:"02.12",h:"19:30",t:"Le Faux Soir",ty:"Projection spéciale",k:"unique",pl:"Caméo",b:"1943 : des résistants belges impriment un faux numéro du Soir pour ridiculiser l'occupant. Le film de Michaël R. Roskam, avec Rouli Lanners."},
-{id:3214,d:"03.12",h:"18:00",t:"Marcinelle, le 56 minutes",ty:"Projection unique",k:"unique",pl:"Caméo",b:"Un film d'archives de la SONUMA et du Bois du Cazier sur la catastrophe minière de 1956 et l'immigration qui a fait le Pays noir."},
-{id:3228,d:"03.12",h:"20:00",t:"Mustang",ty:"Séance spéciale",k:"classique",pl:"Caméo",b:"Le beau film de Deniz Gamze Ergüven (2015) sur cinq sœurs qui refusent qu'on les enferme, choisi et présenté par la cinéaste andennaise Paloma Sermon-Daï."},
-{id:3212,d:"10.12",h:"19:30",t:"Out of the Picture",ty:"Projection unique",k:"unique",pl:"Caméo",b:"Où sont passées les femmes architectes ? Un documentaire qui part à la recherche de créatrices effacées de l'histoire."},
-{id:3209,d:"13.12",h:"17:00",t:"La bola negra",ty:"Séance anticipée",k:"avp",pl:"Caméo",b:"La grande fresque flamboyante de Los Javis sur une identité queer refoulée, primée à Cannes pour sa mise en scène. Avant sa sortie."},
-{id:3213,d:"15.12",h:"19:45",t:"Dune : Troisième partie",ty:"Avant-première",k:"avp",pl:"Caméo",b:"Le dernier volet de la saga de Denis Villeneuve, la veille de sa sortie. À voir sur le plus grand écran possible."},
+{id:3215,film:3372,d:"01.12",h:"19:30",t:"You Can See Everything",ty:"Séance anticipée",k:"avp",pl:"Caméo",b:"Le documentaire-phénomène de près de 3 h signé Nathan Fielder et Lance Oppenheim, qui joue avec la frontière entre réel et fiction. Avant sa sortie."},
+{id:3229,film:3328,d:"02.12",h:"19:30",t:"Le Faux Soir",ty:"Projection spéciale",k:"unique",pl:"Caméo",b:"1943 : des résistants belges impriment un faux numéro du Soir pour ridiculiser l'occupant. Le film de Michaël R. Roskam, avec Rouli Lanners."},
+{id:3214,film:3361,d:"03.12",h:"18:00",t:"Marcinelle, le 56 minutes",ty:"Projection unique",k:"unique",pl:"Caméo",b:"Un film d'archives de la SONUMA et du Bois du Cazier sur la catastrophe minière de 1956 et l'immigration qui a fait le Pays noir."},
+{id:3228,film:3375,d:"03.12",h:"20:00",t:"Mustang",ty:"Séance spéciale",k:"classique",pl:"Caméo",b:"Le beau film de Deniz Gamze Ergüven (2015) sur cinq sœurs qui refusent qu'on les enferme, choisi et présenté par la cinéaste andennaise Paloma Sermon-Daï."},
+{id:3212,film:3364,d:"10.12",h:"19:30",t:"Out of the Picture",ty:"Projection unique",k:"unique",pl:"Caméo",b:"Où sont passées les femmes architectes ? Un documentaire qui part à la recherche de créatrices effacées de l'histoire."},
+{id:3209,film:3352,d:"13.12",h:"17:00",t:"La bola negra",ty:"Séance anticipée",k:"avp",pl:"Caméo",b:"La grande fresque flamboyante de Los Javis sur une identité queer refoulée, primée à Cannes pour sa mise en scène. Avant sa sortie."},
+{id:3213,film:3266,d:"15.12",h:"19:45",t:"Dune : Troisième partie",ty:"Avant-première",k:"avp",pl:"Caméo",b:"Le dernier volet de la saga de Denis Villeneuve, la veille de sa sortie. À voir sur le plus grand écran possible."},
 {id:3227,d:"16.12",h:"21:00",t:"Mercredi Swing au Caféo",ty:"Concert",k:"concert",pl:"Caféo",b:"Soirée swing : on vient danser le lindy hop ou le shag, ou juste écouter la musique un verre à la main."},
-{id:3205,d:"17.12",h:"20:00",t:"Le Fabuleux Destin d'Amélie Poulain",ty:"Ciné Jack",k:"classique",pl:"Caméo",b:"Retour sur grand écran de la fable pétillante de Jean-Pierre Jeunet avec Audrey Tautou, 25 ans après le phénomène."},
-{id:3217,d:"19.12",h:"14:00",t:"Carmen, l'oiseau rebelle",ty:"Avant-première",k:"avp",pl:"Caméo",b:"Une merveille d'animation de Sébastien Laudenbach, librement inspirée de l'opéra de Bizet, avec une bande de gamins de Séville. Parfait en famille."},
+{id:3205,film:1453,d:"17.12",h:"20:00",t:"Le Fabuleux Destin d'Amélie Poulain",ty:"Ciné Jack",k:"classique",pl:"Caméo",b:"Retour sur grand écran de la fable pétillante de Jean-Pierre Jeunet avec Audrey Tautou, 25 ans après le phénomène."},
+{id:3217,film:3342,d:"19.12",h:"14:00",t:"Carmen, l'oiseau rebelle",ty:"Avant-première",k:"avp",pl:"Caméo",b:"Une merveille d'animation de Sébastien Laudenbach, librement inspirée de l'opéra de Bizet, avec une bande de gamins de Séville. Parfait en famille."},
 {id:3223,d:"20.12",h:"09:00",t:"Ciné P'tit Dej",ty:"Ciné p'tit dej",k:"famille",pl:"Caféo + Caméo",b:"Le rendez-vous du dimanche : petit-déjeuner au Caféo, puis une séance au choix pour tous les âges."},
-{id:3202,d:"20.12",h:"11:00",t:"Changer l'eau des fleurs",ty:"CinéMailles",k:"avp",pl:"Caméo",b:"Jean-Pierre Jeunet adapte le best-seller de Valérie Perrin, avec Leïla Bekhti. Une séance CinéMailles avant la sortie du 9 décembre."}
+{id:3202,film:3343,d:"20.12",h:"11:00",t:"Changer l'eau des fleurs",ty:"CinéMailles",k:"avp",pl:"Caméo",b:"Jean-Pierre Jeunet adapte le best-seller de Valérie Perrin, avec Leïla Bekhti. Une séance CinéMailles avant la sortie du 9 décembre."}
 ];
 const EVK={avp:["Avant-premières","#FF6B4A"],classique:["Classiques","#D9A21B"],concert:["Concerts","#6C4CF1"],famille:["En famille","#D94F9B"],unique:["Séances uniques","#2BA38C"]};
-const REL={3297:"2026-11-04",3294:"2026-11-11",3292:"2026-11-18",3323:"2026-11-04",3313:"2026-11-18",3329:"2026-11-25",3365:"2026-11-25",3275:"2026-11-18",3306:"2026-11-11",3341:"2026-11-25",3295:"2026-11-18",3363:"2026-11-25",3377:"2026-11-25",3280:"2026-11-18",3360:"2026-11-25",3339:"2026-12-02",3344:"2026-12-02",3282:"2026-11-11",3283:"2026-11-18",3345:"2026-11-25",3284:"2026-10-21",3346:"2026-12-02",3268:"2026-10-14",3300:"2026-10-28",3269:"2026-10-14",3328:"2026-12-02",3262:"2026-10-28",3303:"2026-10-14",3307:"2026-10-28",41:"2026-11-25",3309:"2026-11-04"};
+const REL={3372:"2026-12-30",3352:"2026-12-16",3266:"2026-12-16",3343:"2026-12-09",1453:"2001-04-25",3342:"2026-12-23",3297:"2026-11-04",3294:"2026-11-11",3292:"2026-11-18",3323:"2026-11-04",3313:"2026-11-18",3329:"2026-11-25",3365:"2026-11-25",3275:"2026-11-18",3306:"2026-11-11",3341:"2026-11-25",3295:"2026-11-18",3363:"2026-11-25",3377:"2026-11-25",3280:"2026-11-18",3360:"2026-11-25",3339:"2026-12-02",3344:"2026-12-02",3282:"2026-11-11",3283:"2026-11-18",3345:"2026-11-25",3284:"2026-10-21",3346:"2026-12-02",3268:"2026-10-14",3300:"2026-10-28",3269:"2026-10-14",3328:"2026-12-02",3262:"2026-10-28",3303:"2026-10-14",3307:"2026-10-28",41:"2026-11-25",3309:"2026-11-04"};
 const relD=f=>{const r=REL[f.id];if(!r)return null;const[y,m,d]=r.split('-').map(Number);return new Date(y,m-1,d)};
 const fresh=f=>{const r=relD(f);if(!r)return null;const n=new Date(),days=(n-r)/864e5;if(days<0)return 'soon';if(days<=8)return 'new';return null};
 const freshTag=f=>{const k=fresh(f);if(!k)return'';const r=relD(f);return k==='new'?'<span class="nw">✨ Nouveau</span>':`<span class="nw soon">Sort le ${J[r.getDay()]} ${r.getDate()}</span>`};
 const lbt=f=>f.lb!=null?f.lb.toFixed(1):'–';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const J=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'],MO=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],Y=2026;
-F.forEach(f=>{f.S=f.x.split(',').map(s=>{const[a,b]=s.split('-');const[d,m]=a.split('.').map(Number);return{k:a,dt:new Date(Y,m-1,d,+b.slice(0,2),+b.slice(2)),h:b.slice(0,2)+':'+b.slice(2)}});f.envie=((f.lb??f.pr??3)+(f.pr??f.lb??3))/2});
+F.forEach(f=>{f.S=(f.x?f.x.split(','):[]).map(s=>{const[a,b]=s.split('-');const[d,m]=a.split('.').map(Number);return{k:a,dt:new Date(Y,m-1,d,+b.slice(0,2),+b.slice(2)),h:b.slice(0,2)+':'+b.slice(2)}});f.envie=((f.lb??f.pr??3)+(f.pr??f.lb??3))/2});
 F.sort((a,b)=>b.envie-a.envie);
 const byId=Object.fromEntries(F.map(f=>[f.id,f]));
 const keyNum=k=>{const[d,m]=k.split('.').map(Number);return m*100+d};
@@ -652,15 +708,20 @@ document.getElementById('week').textContent='Au Caméo du '+fd(fdays[0])+' au '+
 document.getElementById('upd').textContent=UPDATED;
 const dur=m=>Math.floor(m/60)+' h '+String(m%60).padStart(2,'0');
 const yt=f=>f.yt?'https://www.youtube.com/watch?v='+f.yt:'https://www.youtube.com/results?search_query='+encodeURIComponent(f.t+' bande annonce');
-const book=f=>'https://www.grignoux.be/fr/film/'+f.id+'/x';
+const book=f=>f.eo?'https://www.grignoux.be/fr/evenement/'+f.eo+'/x':'https://www.grignoux.be/fr/film/'+f.id+'/x';
+const onAir=f=>!f.eo&&f.S.length>0;
+const lbUrl=f=>f.lbs?'https://letterboxd.com/film/'+f.lbs+'/':'https://letterboxd.com/search/'+encodeURIComponent(f.t)+'/';
+const jw=f=>'https://www.justwatch.com/be/fr/recherche?q='+encodeURIComponent(f.t);
+function streamTxt(f){if(f.sv)return f.sv;if(f.yr&&f.yr<new Date().getFullYear()-1)return 'Sorti en '+f.yr+' : sans doute déjà dispo en streaming ou VOD.';const r=relD(f);if(!r)return 'Date de sortie en streaming pas encore connue.';const d=new Date(r);d.setMonth(d.getMonth()+4);return d<new Date()?'Sans doute déjà dispo en streaming ou VOD.':'En streaming ou VOD vers '+MO[d.getMonth()]+' '+d.getFullYear()+' (estimation : environ 4 mois après la sortie en salle).'}
+const evOf=f=>f.eo?EV.find(e=>e.id===f.eo):null;
 const img=f=>`<img src="p-${f.id}.jpg" alt="Affiche de ${esc(f.t)}" onerror="this.remove()">`;
-const timesHtml=(f,only)=>{const n=new Date();return f.S.filter(s=>!only||s.k===only).filter(s=>s.dt>n||(only&&!S.hidepast)).map(s=>`<a class="t${s.dt<n?' past':''}" href="${book(f)}">${only?'':`<i>${dl(s.k)}</i>`}${s.h}</a>`).join('')||'<span class="sub">Plus de séance prévue.</span>'};
+const timesHtml=(f,only)=>{const n=new Date();if(f.eo){const e=evOf(f);if(!e)return '<span class="sub">Séance unique passée.</span>';const[d,m]=e.d.split('.').map(Number);const dt=new Date(Y,m-1,d);return `<a class="t" href="${book(f)}"><i>${J[dt.getDay()]} ${d} ${MO[m-1]}</i>${e.h}</a><span class="sub" style="align-self:center">séance unique · ${esc(e.ty)}</span>`}return f.S.filter(s=>!only||s.k===only).filter(s=>s.dt>n||(only&&!S.hidepast)).map(s=>`<a class="t${s.dt<n?' past':''}" href="${book(f)}">${only?'':`<i>${dl(s.k)}</i>`}${s.h}</a>`).join('')||'<span class="sub">Plus de séance prévue.</span>'};
 
 // état
 let me=null,dbRef=null,userRef=null,names={};let ownerRes;const isOwnerV=new Promise(r=>ownerRes=r);setTimeout(()=>ownerRes(false),12000);
 let all={};          // userId -> {films:{id:true}, nope:{id:true}}
 const LS='cinematch-local';
-let local={films:{},nope:{},ev:{}};try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v&&v.films)local={films:v.films||{},nope:v.nope||{},ev:v.ev||{}}}catch(e){}
+let local={films:{},nope:{},ev:{},vu:{}};try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v&&v.films)local={films:v.films||{},nope:v.nope||{},ev:v.ev||{},supAt:v.supAt||{},vu:v.vu||{}}}catch(e){}
 const mine=()=>me&&all[me]?all[me]:local;
 const others=()=>Object.entries(all).filter(([u])=>u!==me);
 const supers=id=>Object.entries(all).filter(([u,v])=>v.films&&v.films[id]===2).map(([u])=>u).concat(!me&&local.films[id]===2?['local']:[]);
@@ -678,14 +739,20 @@ const isVO=f=>!/^VF|Français/.test(f.v)&&!(f.lg&&/^français$/.test(f.lg));
 const pass=f=>(S.vo==='all'||(S.vo==='vo'?isVO(f):!isVO(f)))&&(S.maxd==='0'||f.d<=+S.maxd);
 const filtOn=()=>S.vo!=='all'||S.maxd!=='0';
 
-async function save(){const st=mine();if(dbRef&&me){try{await dbRef.doc(P+'/votes/'+me).set({films:st.films,nope:st.nope,ev:st.ev||{},supAt:st.supAt||{}})}catch(e){console.warn(e)}}else{try{localStorage.setItem(LS,JSON.stringify(local))}catch(e){}}}
-function setEv(id,v){const st=mine();const s={...st,films:{...st.films},nope:{...st.nope},ev:{...(st.ev||{})},supAt:{...(st.supAt||{})}};delete s.ev[id];if(v===true)s.ev[id]=true;if(v===false)s.ev[id]=0;if(me){all[me]=s}else local=s;save()}
+const cp=st=>({films:{...(st.films||{})},nope:{...(st.nope||{})},ev:{...(st.ev||{})},supAt:{...(st.supAt||{})},vu:{...(st.vu||{})}});
+async function save(){const st=mine();if(dbRef&&me){try{await dbRef.doc(P+'/votes/'+me).set({films:st.films,nope:st.nope,ev:st.ev||{},supAt:st.supAt||{},vu:st.vu||{}})}catch(e){console.warn(e)}}else{try{localStorage.setItem(LS,JSON.stringify(local))}catch(e){}}}
+const vuBy=id=>Object.entries(all).filter(([u,v])=>v.vu&&v.vu[id]).map(([u])=>u).concat(!me&&local.vu&&local.vu[id]?['local']:[]);
+const isVu=id=>vuBy(id).length>0;
+const vuTs=id=>Math.max(0,...Object.values(all).map(v=>(v.vu&&v.vu[id])||0),(local.vu&&local.vu[id])||0);
+const vuLbl=id=>{const w=[...new Set(vuBy(id))];return w.length>1?'Vu à deux':'Vu par '+nm(w[0])};
+async function toggleVu(id){const st=mine();const s=cp(st);if(isVu(id)){delete s.vu[id];if(dbRef){for(const u of Object.keys(all)){if(u!==me&&all[u].vu&&all[u].vu[id]){try{await dbRef.doc(P+'/votes/'+u).update({['vu.'+id]:firebase.firestore.FieldValue.delete()})}catch(e){console.warn(e)}}}}}else s.vu[id]=Date.now();if(me){all[me]=s}else local=s;await save();renderAll();if(!sheet.hidden&&sheet.dataset.fid==String(id))openSheet(id);toast(isVu(id)?'✓ Rangé dans vos films vus.':'Retiré des films vus.')}
+function setEv(id,v){const st=mine();const s=cp(st);delete s.ev[id];if(v===true)s.ev[id]=true;if(v===false)s.ev[id]=0;if(me){all[me]=s}else local=s;save()}
 const evOn=(v,id)=>!!(v&&v.ev&&v.ev[id]);
 const evLikers=id=>Object.entries(all).filter(([u,v])=>evOn(v,id)).map(([u])=>u).concat(!me&&evOn(local,id)?['local']:[]);
 const evMatch=id=>new Set(evLikers(id)).size>=2;
 function evUp(){const n=new Date();return EV.map(e=>{const[d,m]=e.d.split('.').map(Number);const[hh,mm]=e.h.split(':').map(Number);return{...e,dt:new Date(Y,m-1,d,hh,mm)}}).filter(e=>e.dt>n-3*3600e3).sort((a,b)=>a.dt-b.dt)}
-function setVote(id,like){const st=mine();const s={films:{...st.films},nope:{...st.nope},ev:{...(st.ev||{})},supAt:{...(st.supAt||{})}};delete s.films[id];delete s.nope[id];delete s.supAt[id];if(like===true)s.films[id]=true;if(like==='super'){s.films[id]=2;s.supAt[id]=Date.now()}if(like===false)s.nope[id]=true;if(me){all[me]=s}else local=s;save()}
-const queue=()=>{const st=mine();let q=F.filter(f=>!st.films[f.id]&&!st.nope[f.id]&&pass(f));q=S.order==='court'?q.sort((a,b)=>a.d-b.d):S.order==='hasard'?q.sort((a,b)=>rnd[a.id]-rnd[b.id]):q;
+function setVote(id,like){const st=mine();const s=cp(st);delete s.films[id];delete s.nope[id];delete s.supAt[id];if(like===true)s.films[id]=true;if(like==='super'){s.films[id]=2;s.supAt[id]=Date.now()}if(like===false)s.nope[id]=true;if(me){all[me]=s}else local=s;save()}
+const queue=()=>{const st=mine();let q=F.filter(f=>onAir(f)&&!isVu(f.id)&&!st.films[f.id]&&!st.nope[f.id]&&pass(f));q=S.order==='court'?q.sort((a,b)=>a.d-b.d):S.order==='hasard'?q.sort((a,b)=>rnd[a.id]-rnd[b.id]):q;
  const osup=f=>others().some(([u,v])=>v.films&&v.films[f.id]===2)?1:0,fr=f=>S.newfirst&&fresh(f)?1:0;
  return q.map((f,i)=>[f,i]).sort((a,b)=>(osup(b[0])-osup(a[0]))||(fr(b[0])-fr(a[0]))||(a[1]-b[1])).map(x=>x[0])};
 
@@ -697,14 +764,15 @@ function cardHtml(f,back){const lk=others().filter(([u,v])=>v.films&&v.films[f.i
  <h2>${esc(f.t)}</h2>${orHtml(f)}<p>${esc(f.h)}</p></div></div>
  </div>`}
 function sideHtml(f){return `<h3>${esc(f.t)} ${freshTag(f)}</h3>${orHtml(f)}<p class="hook">${esc(f.h)}</p>
- <div class="scores"><a class="sc" href="https://letterboxd.com/film/${f.lbs}/"><b>${lbt(f)}</b><span>${f.lb!=null?'Letterboxd · '+esc(f.lbn)+' notes':'Pas encore noté sur Letterboxd'}</span></a>${f.pr!=null?`<div class="sc"><b>${f.pr.toFixed(1)}</b><span>Presse · ${f.prn} critiques</span></div>`:`<div class="sc"><b>–</b><span>Pas encore de note presse</span></div>`}</div>
+ <div class="scores"><a class="sc" href="${lbUrl(f)}"><b>${lbt(f)}</b><span>${f.lb!=null?'Letterboxd · '+esc(f.lbn)+' notes':'Pas encore noté sur Letterboxd'}</span></a>${f.pr!=null?`<div class="sc"><b>${f.pr.toFixed(1)}</b><span>Presse · ${f.prn} critiques</span></div>`:`<div class="sc"><b>–</b><span>Pas encore de note presse</span></div>`}</div>
  <div class="tags">${f.m.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>${castHtml(f)}
- <p class="crit"><em>La critique adore</em> ${esc(f.plus)}. <em>Ça divise sur</em> ${esc(f.moins)}.</p>
+ ${f.plus?`<p class="crit"><em>${f.pr!=null||!f.eo||f.yr<2026?'La critique adore':'Ce qu\'on en dit'}</em> ${esc(f.plus)}. <em>${f.pr!=null||!f.eo||f.yr<2026?'Ça divise sur':'Bémol'}</em> ${esc(f.moins)}.</p>`:''}
+ ${onAir(f)&&!f.eo?'':`<p class="moment"><b>${f.eo&&evOf(f)?'Après la séance unique':'Plus au Caméo'}</b>${esc(streamTxt(f))} <a href="${jw(f)}">Où le voir (JustWatch)</a></p>`}
  <p class="moment"><b>Le moment idéal</b>${esc(f.w)}</p>
- <div class="row" style="margin-bottom:12px"><a class="btn pri" href="${yt(f)}">▶ Bande-annonce</a><a class="btn" href="${book(f)}">Réserver</a></div>
- <details open><summary>Synopsis et séances</summary><p>${esc(f.s)}</p><p class="sub">Avec ${esc(f.c)}</p><div class="times">${timesHtml(f)}</div></details>`}
+ <div class="row" style="margin-bottom:12px"><a class="btn pri" href="${yt(f)}">▶ Bande-annonce</a>${onAir(f)||evOf(f)?`<a class="btn" href="${book(f)}">Réserver</a>`:`<a class="btn" href="${jw(f)}">Streaming</a>`}<button class="btn vu${isVu(f.id)?' on':''}" data-vu="${f.id}">${isVu(f.id)?'✓ '+esc(vuLbl(f.id)):'👁 On l\'a vu'}</button></div>
+ <details open><summary>${f.eo?'Synopsis et séance':'Synopsis et séances'}</summary><p>${esc(f.s)}</p><p class="sub">Avec ${esc(f.c)}</p><div class="times">${timesHtml(f)}</div></details>`}
 function renderDeck(){const q=queue();
- {const tt=F.filter(pass).length,done=tt-q.length;const nn=q.filter(f=>fresh(f)).length;document.getElementById('count').innerHTML=q.length?`${nn?`<span class="nwc">✨ ${nn} nouveauté${nn>1?'s':''} à swiper</span> `:''}${done+1} / ${tt} · ← bof · ↑ waouh · envie →${filtOn()?'<span class="filt">· filtres actifs</span>':''}`:''}
+ {const tt=F.filter(f=>onAir(f)&&!isVu(f.id)&&pass(f)).length,done=tt-q.length;const nn=q.filter(f=>fresh(f)).length;document.getElementById('count').innerHTML=q.length?`${nn?`<span class="nwc">✨ ${nn} nouveauté${nn>1?'s':''} à swiper</span> `:''}${done+1} / ${tt} · ← bof · ↑ waouh · envie →${filtOn()?'<span class="filt">· filtres actifs</span>':''}`:''}
  document.getElementById('acts').style.visibility=q.length?'visible':'hidden';
  if(!q.length){deck.innerHTML=`<div class="done"><b>Tu as tout swipé !</b><span class="sub">${Object.keys(mine().films).length} film(s) te tentent.</span><a class="btn pri" href="#matchs">Voir nos matchs</a>${filtOn()?'<span class="sub">Des filtres sont actifs dans les Réglages : certains films sont cachés.</span>':''}</div>`;side.innerHTML='';return}
  deck.innerHTML=(q[1]?cardHtml(q[1],true):'')+cardHtml(q[0],false);side.innerHTML=sideHtml(q[0]);bindDrag(deck.querySelector('.c:not(.back)'))}
@@ -761,6 +829,7 @@ const sheet=document.getElementById('sheet');
 function openSheet(fid){const f=fid?byId[fid]:queue()[0];if(!f)return;sheet.dataset.fid=fid?String(fid):'';document.getElementById('sheetBody').innerHTML=sideHtml(f);sheet.hidden=false;document.body.style.overflow='hidden';sheet.querySelector('.close').focus()}
 function closeSheet(){sheet.hidden=true;document.body.style.overflow=''}
 document.getElementById('bInfo').onclick=()=>openSheet();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vu]');if(!b)return;e.preventDefault();e.stopPropagation();toggleVu(+b.dataset.vu)},true);
 document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(!o||e.target.closest('a,button'))return;openSheet(+o.dataset.open)});
 sheet.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeSheet();const b=e.target.closest('[data-sheet]');if(b){const fid=sheet.dataset.fid;closeSheet();if(fid){setVote(+fid,b.dataset.sheet==='yes');renderAll()}else decide(b.dataset.sheet==='yes')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)closeSheet()});
@@ -772,17 +841,26 @@ function mCard(f,label,day){return `<article class="m"><div class="pic" data-ope
  <h4 data-open="${f.id}">${esc(f.t)}</h4><div class="sub">★ ${lbt(f)}${f.pr!=null?' · presse '+f.pr.toFixed(1):''} · ${dur(f.d)} · ${esc(f.v)}</div>
  ${day?'':`<div class="who">${esc(f.h)}</div>`}
  <div class="times">${timesHtml(f,day)}</div>
- <div class="row"><a class="btn pri" href="${yt(f)}">▶ Trailer</a><a class="btn" href="${book(f)}">Réserver</a></div></div></article>`}
+ <div class="row"><a class="btn pri" href="${yt(f)}">▶ Trailer</a><a class="btn" href="${book(f)}">Réserver</a><button class="btn s vu" data-vu="${f.id}">👁 Vu</button></div></div></article>`}
+function lCard(f,label){const vu=isVu(f.id);return `<article class="m"><div class="pic" data-open="${f.id}">${img(f)}${label?`<span class="heart">${esc(label)}</span>`:''}</div><div class="bd">
+ <h4 data-open="${f.id}">${esc(f.t)}</h4><div class="sub">★ ${lbt(f)}${f.pr!=null?' · presse '+f.pr.toFixed(1):''} · ${dur(f.d)} · ${esc(f.o||'')}</div>
+ <div class="who">${vu?(isMatch(f.id)?'♥ C\'était un match. ':'')+esc(f.h):esc(streamTxt(f))}</div>
+ <div class="row"><a class="btn${vu?'':' pri'}" href="${jw(f)}">Où le voir</a><button class="btn${vu?' on':''} vu" data-vu="${f.id}">${vu?'Retirer des vus':'👁 On l\'a vu'}</button></div></div></article>`}
 function evMCard(e){const col=EVK[e.k]?.[1]||'#6C4CF1';return `<article class="ev both"><div class="evd"><b>${e.dt.getDate()}</b><span>${MO[e.dt.getMonth()]}</span><i>${J[e.dt.getDay()]}</i></div>
   <div class="evp"><img src="e-${e.id}.jpg" alt=""></div>
   <div class="evb"><span class="evt" style="background:${col}">${esc(e.ty)}</span><span class="evt" style="background:var(--coral)">♥ Match</span>
    <h4>${esc(e.t)}</h4><div class="sub">${e.h} · ${esc(e.pl)}</div>
    <div class="row"><a class="btn s cal" href="cal-${e.id}.ics">📅 Au calendrier</a><a class="btn s pri" href="https://www.grignoux.be/fr/evenement/${e.id}/x">Infos & réservation</a></div></div></article>`}
-function renderMatchs(){const M=F.filter(f=>isMatch(f.id));const EM=evUp().filter(e=>evMatch(e.id));
+function renderMatchs(){const M=F.filter(f=>onAir(f)&&!isVu(f.id)&&isMatch(f.id));
+ const evPast=f=>{const e=evOf(f);if(!e)return true;const[d,m]=e.d.split('.').map(Number);return new Date(Y,m-1,d,23,59)<new Date()};
+ const LT=F.filter(f=>!isVu(f.id)&&!onAir(f)&&(isMatch(f.id)||(f.eo&&evMatch(f.eo)&&evPast(f))));
+ const V=F.filter(f=>isVu(f.id)).sort((a,b)=>vuTs(b.id)-vuTs(a.id));
+ document.getElementById('laterWrap').hidden=!LT.length;document.getElementById('laterList').innerHTML=LT.map(f=>lCard(f,'♥ À rattraper')).join('');
+ document.getElementById('vuWrap').hidden=!V.length;document.getElementById('vuList').innerHTML=V.map(f=>lCard(f,'✓ '+vuLbl(f.id))).join('');const EM=evUp().filter(e=>evMatch(e.id));
  {const nb=document.getElementById('nb');nb.textContent=M.length+EM.length;nb.hidden=!(M.length+EM.length)}
  document.getElementById('evMatchWrap').hidden=!EM.length;document.getElementById('evMatchList').innerHTML=EM.map(evMCard).join('');
  document.getElementById('matchList').innerHTML=M.length?M.map(f=>mCard(f,supers(f.id).length?'⭐ Super match':'♥ Match')).join(''):`<div class="empty">Pas encore de match. Swipez chacun de votre côté : dès que vous aimez le même film, il apparaît ici.${others().length?'':'<br><br>Ta moitié n\'a pas encore swipé : envoie-lui le lien de cette page.'}</div>`;
- const H=F.filter(f=>!isMatch(f.id)&&likers(f.id).length===1&&(likers(f.id)[0]===me||likers(f.id)[0]==='local'||supers(f.id).length));
+ const H=F.filter(f=>onAir(f)&&!isVu(f.id)&&!isMatch(f.id)&&likers(f.id).length===1&&(likers(f.id)[0]===me||likers(f.id)[0]==='local'||supers(f.id).length));
  document.getElementById('halfList').innerHTML=H.length?H.sort((a,b)=>supers(b.id).length-supers(a.id).length).map(f=>mCard(f,(supers(f.id).length?'⭐ ':'♥ ')+nm(likers(f.id)[0]))).join(''):`<div class="empty">Rien pour l'instant.</div>`}
 // programme
 let pday=days.find(k=>{const[d,m]=k.split('.').map(Number);const t=new Date();return m*100+d>=(t.getMonth()+1)*100+t.getDate()})||days[0];
@@ -796,7 +874,7 @@ function renderProg(){document.getElementById('days').innerHTML=days.map(k=>`<bu
   <div class="act"><a class="btn s" href="${yt(f)}">▶ Trailer</a><a class="btn s pri" href="${book(f)}">Réserver</a></div></li>`}).join('')||`<li class="empty">Aucune séance ce jour-là.</li>`}
 let asort='envie';const closedD=new Set();document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.dataset.fid){if(d.open)closedD.delete(d.dataset.fid);else closedD.add(d.dataset.fid)}},true);
 function renderAff(){const st=mine();const op=new Set([...document.querySelectorAll('#affList details[open]')].map(d=>d.closest('.fc').dataset.id));
- const L=F.filter(pass).filter(f=>asort!=='new'||fresh(f)).sort({new:(a,b)=>(relD(b)||0)-(relD(a)||0),envie:(a,b)=>b.envie-a.envie,court:(a,b)=>a.d-b.d,az:(a,b)=>a.t.localeCompare(b.t,'fr')}[asort]);
+ const L=F.filter(f=>onAir(f)&&pass(f)).filter(f=>asort!=='new'||fresh(f)).sort({new:(a,b)=>(relD(b)||0)-(relD(a)||0),envie:(a,b)=>b.envie-a.envie,court:(a,b)=>a.d-b.d,az:(a,b)=>a.t.localeCompare(b.t,'fr')}[asort]);
  document.querySelectorAll('#sortA .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.sort===asort));
  document.getElementById('affList').innerHTML=L.map(f=>{const y=!!st.films[f.id],no=!!st.nope[f.id];return `<article class="fc" data-id="${f.id}" data-open="${f.id}"><div class="pic">${img(f)}${isMatch(f.id)?'<span class="heart">♥ Match</span>':''}</div><div class="bd">
   <h4>${esc(f.t)}</h4>${freshTag(f)}${orHtml(f)}<div class="sub">★ ${lbt(f)}${f.pr!=null?' · presse '+f.pr.toFixed(1):''} · ${dur(f.d)}</div>
@@ -821,11 +899,11 @@ setEl.addEventListener('change',e=>{const i=e.target.closest('input[data-k]');if
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!setEl.hidden)closeSet()});
 function twoStep(btn,label,fn){btn.onclick=async()=>{if(!btn.classList.contains('sure')){btn.classList.add('sure');btn.dataset.l=btn.textContent;btn.textContent=label;setTimeout(()=>{if(btn.classList.contains('sure')){btn.classList.remove('sure');btn.textContent=btn.dataset.l}},4000);return}
  btn.classList.remove('sure');btn.textContent=btn.dataset.l;await fn()}}
-twoStep(document.getElementById('resetMine'),'Sûr ? Touche encore',async()=>{const st=mine();const s={...st,films:{},nope:{},supAt:{},ev:{...(st.ev||{})}};if(me){all[me]=s}else local=s;history=[];await save();renderAll();paintSettings();document.getElementById('resetMsg').textContent='Tes likes de films sont effacés (tes événements sont gardés).'});
-twoStep(document.getElementById('resetMineEv'),'Sûr ? Touche encore',async()=>{const st=mine();const s={...st,films:{...st.films},nope:{...st.nope},supAt:{...(st.supAt||{})},ev:{}};if(me){all[me]=s}else local=s;evHist=[];await save();renderAll();paintSettings();document.getElementById('resetMsg').textContent='Tes choix d\'événements sont effacés (tes films sont gardés).'});
-twoStep(document.getElementById('resetAllEv'),'Sûr ? Ça efface aussi les siens',async()=>{if(!dbRef)return;for(const u of Object.keys(all)){const v=all[u]||{};const s={films:v.films||{},nope:v.nope||{},supAt:v.supAt||{},ev:{}};try{await dbRef.doc(P+'/votes/'+u).set(s)}catch(e){console.warn(e)}all[u]=s}
+twoStep(document.getElementById('resetMine'),'Sûr ? Touche encore',async()=>{const st=mine();const s={...cp(st),films:{},nope:{},supAt:{}};if(me){all[me]=s}else local=s;history=[];await save();renderAll();paintSettings();document.getElementById('resetMsg').textContent='Tes likes de films sont effacés (tes événements sont gardés).'});
+twoStep(document.getElementById('resetMineEv'),'Sûr ? Touche encore',async()=>{const st=mine();const s={...cp(st),ev:{}};if(me){all[me]=s}else local=s;evHist=[];await save();renderAll();paintSettings();document.getElementById('resetMsg').textContent='Tes choix d\'événements sont effacés (tes films sont gardés).'});
+twoStep(document.getElementById('resetAllEv'),'Sûr ? Ça efface aussi les siens',async()=>{if(!dbRef)return;for(const u of Object.keys(all)){const v=all[u]||{};const s={...cp(v),ev:{}};try{await dbRef.doc(P+'/votes/'+u).set(s)}catch(e){console.warn(e)}all[u]=s}
  local={...local,ev:{}};evHist=[];renderAll();paintSettings();document.getElementById('resetMsg').textContent='Les choix d\'événements sont effacés pour vous deux (les films sont gardés).'});
-twoStep(document.getElementById('resetAll'),'Sûr ? Ça efface aussi les siens',async()=>{if(!dbRef)return;const ids=Object.keys(all);for(const u of ids){const s={films:{},nope:{},supAt:{},ev:(all[u]&&all[u].ev)||{}};try{await dbRef.doc(P+'/votes/'+u).set(s)}catch(e){console.warn(e)}all[u]=s}
+twoStep(document.getElementById('resetAll'),'Sûr ? Ça efface aussi les siens',async()=>{if(!dbRef)return;const ids=Object.keys(all);for(const u of ids){const s={...cp(all[u]||{}),films:{},nope:{},supAt:{}};try{await dbRef.doc(P+'/votes/'+u).set(s)}catch(e){console.warn(e)}all[u]=s}
  local={...local,films:{},nope:{},supAt:{}};history=[];renderAll();paintSettings();document.getElementById('resetMsg').textContent='Tous les likes de films sont effacés pour vous deux (les événements sont gardés).'});
 
 
@@ -834,11 +912,11 @@ const evDeck=document.getElementById('evDeck'),evSide=document.getElementById('e
 const EVCTX={decide:evDecide,side:evSide,yes:'eYes',no:'eNo',sup:null};
 const evQueue=()=>{const st=mine();return evUp().filter(e=>!(st.ev&&e.id in st.ev))};
 const evWhen=e=>`${J[e.dt.getDay()]} ${e.dt.getDate()} ${MO[e.dt.getMonth()]} · ${e.h}`;
-function evCardHtml(e,back){const col=EVK[e.k]?.[1]||'#6C4CF1';
+function evCardHtml(e,back){const col=EVK[e.k]?.[1]||'#6C4CF1';const fm=e.film&&byId[e.film];
  return `<div class="c${back?' back':''}" data-id="${e.id}"><div class="pic"><img class="bgp" src="e-${e.id}.jpg" alt="" onerror="this.remove()"><img src="e-${e.id}.jpg" alt="${esc(e.t)}" onerror="this.remove()"><div class="tintov"></div>${!back&&showHint&&S.hint?'<div class="hint"><span>← Bof</span><span>Ça me tente →</span></div>':''}<div class="stamp yes">PARTANT</div><div class="stamp no">BOF</div>
- <div class="ov"><div class="pill"><span style="background:${col};color:#fff">${esc(e.ty)}</span><span>${evWhen(e)}</span></div>
- <h2>${esc(e.t)}</h2><p>${esc(e.b)}</p></div></div></div>`}
-function evSideHtml(e){const col=EVK[e.k]?.[1]||'#6C4CF1';return `<h3>${esc(e.t)}</h3><p class="hook"><span class="evt" style="background:${col}">${esc(e.ty)}</span> ${evWhen(e)} · ${esc(e.pl)}</p><p>${esc(e.b)}</p>
+ <div class="ov"><div class="pill"><span style="background:${col};color:#fff">${esc(e.ty)}</span><span>${evWhen(e)}</span>${fm?`<span>★ ${lbt(fm)}</span>${fm.pr!=null?`<span>Presse ${fm.pr.toFixed(1)}</span>`:''}<span>${dur(fm.d)}</span>`:''}</div>
+ <h2>${esc(e.t)}</h2>${fm?orHtml(fm):''}<p>${esc(fm?fm.h:e.b)}</p></div></div></div>`}
+function evSideHtml(e){const col=EVK[e.k]?.[1]||'#6C4CF1';const fm=e.film&&byId[e.film];if(fm)return `<p class="hook" style="margin-bottom:6px"><span class="evt" style="background:${col}">${esc(e.ty)}</span> ${evWhen(e)} · ${esc(e.pl)}</p><p class="sub" style="margin:0 0 10px">${esc(e.b)}</p><div class="row" style="margin-bottom:14px"><a class="btn" href="cal-${e.id}.ics">📅 Au calendrier</a></div>`+sideHtml(fm);return `<h3>${esc(e.t)}</h3><p class="hook"><span class="evt" style="background:${col}">${esc(e.ty)}</span> ${evWhen(e)} · ${esc(e.pl)}</p><p>${esc(e.b)}</p>
  <div class="row" style="margin-bottom:12px"><a class="btn pri" href="https://www.grignoux.be/fr/evenement/${e.id}/x">Infos & réservation</a><a class="btn" href="cal-${e.id}.ics">📅 Au calendrier</a>${e.film&&byId[e.film]?`<button class="btn" data-open="${e.film}">Voir la fiche du film</button>`:''}</div>`}
 function renderEvDeck(){const q=evQueue(),tt=evUp().length;
  document.getElementById('evCount').innerHTML=q.length?`${tt-q.length+1} / ${tt} · ← bof · ça me tente →`:'';
@@ -874,9 +952,9 @@ function route(){const h=(location.hash||'#swiper').slice(1);const v=['swiper','
 // ---- It's a match !
 let matchInit=false,imQueue=[];const SEEN='cm-seen';let seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem(SEEN)||'[]'))}catch(e){}
 const saveSeen=()=>{try{localStorage.setItem(SEEN,JSON.stringify([...seen]))}catch(e){}};
-function checkMatches(){const M=F.filter(f=>isMatch(f.id)).map(f=>f.id).concat(evUp().filter(e=>evMatch(e.id)).map(e=>'e'+e.id));
+function checkMatches(){const M=F.filter(f=>onAir(f)&&isMatch(f.id)).map(f=>f.id).concat(evUp().filter(e=>evMatch(e.id)).map(e=>'e'+e.id));
  if(!matchInit){M.forEach(id=>seen.add(id));saveSeen();return}
- M.forEach(id=>{if(!seen.has(id)){seen.add(id);imQueue.push(id)}});saveSeen();
+ [...seen].forEach(id=>{if(!M.includes(id)&&(typeof id!=='string'||evUp().some(e=>'e'+e.id===id)))seen.delete(id)});M.forEach(id=>{if(!seen.has(id)){seen.add(id);imQueue.push(id)}});saveSeen();
  if(imQueue.length&&document.getElementById('itsm').hidden)showMatch(imQueue.shift())}
 function showMatch(id){const o=document.getElementById('itsm');
  if(typeof id==='string'&&id[0]==='e'){const e=evUp().find(x=>x.id===+id.slice(1));if(!e)return;const other=Object.keys(all).find(u=>u!==me);
@@ -914,7 +992,7 @@ const NAMES={valentin:'Valentin',elisa:'Elisa'};let P='';
   document.getElementById('me').innerHTML='<span class="mechip">'+(NAMES[who]||'')+'</span>';names={...NAMES};
   try{firebase.initializeApp(FBC)}catch(e){}
   dbRef=firebase.firestore();
-  dbRef.collection(P+'/votes').onSnapshot(q=>{const nv={};q.docs.forEach(d=>{const x=d.data();if(x&&typeof x==='object')nv[d.id]={films:x.films&&typeof x.films==='object'?x.films:{},nope:x.nope&&typeof x.nope==='object'?x.nope:{},ev:x.ev&&typeof x.ev==='object'?x.ev:{},supAt:x.supAt&&typeof x.supAt==='object'?x.supAt:{}}});
+  dbRef.collection(P+'/votes').onSnapshot(q=>{const nv={};q.docs.forEach(d=>{const x=d.data();if(x&&typeof x==='object')nv[d.id]={films:x.films&&typeof x.films==='object'?x.films:{},nope:x.nope&&typeof x.nope==='object'?x.nope:{},ev:x.ev&&typeof x.ev==='object'?x.ev:{},supAt:x.supAt&&typeof x.supAt==='object'?x.supAt:{},vu:x.vu&&typeof x.vu==='object'?x.vu:{}}});
    const firstMine=!all[me]&&!nv[me];all=nv;if(!matchInit){checkMatches();matchInit=true}
    if(firstMine&&(Object.keys(local.films).length||Object.keys(local.nope).length)){all[me]=local;save()}
    safeRender()},err=>{try{localStorage.removeItem('cm-code')}catch(e){}gate.hidden=false;document.getElementById('gCode').hidden=false;document.getElementById('gErr').textContent='Code incorrect. Vérifie le lien reçu.'})};
