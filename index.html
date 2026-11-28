@@ -325,6 +325,9 @@ header{padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important}
  <div id="laterWrap"><h2 class="sec" style="font-size:26px;margin-top:34px">À voir plus tard</h2>
  <p class="lede">Vos matchs qui ne passent plus au Caméo : on les garde ici pour les rattraper en streaming.</p>
  <div class="list" id="laterList"></div></div>
+ <div id="mineWrap"><h2 class="sec" style="font-size:26px;margin-top:34px">Mes envies à rattraper</h2>
+ <p class="lede">Les films que tu avais likés (sans match) et qui ne passent plus au Caméo. 🔒 Visible par toi seul·e.</p>
+ <div class="list" id="mineList"></div></div>
  <h2 class="sec" style="font-size:26px;margin-top:34px">Presque…</h2>
  <p class="lede">Tes envies en attente, et les super likes de ta moitié. Ses likes simples restent secrets pour ne pas t'influencer.</p>
  <div class="list" id="halfList"></div>
@@ -958,6 +961,8 @@ function renderMatchs(){const M=F.filter(f=>onAir(f)&&!isVu(f.id)&&isMatch(f.id)
  const evPast=f=>{const e=evOf(f);if(!e)return true;const[d,m]=e.d.split('.').map(Number);return new Date(Y,m-1,d,23,59)<new Date()};
  const LT=F.filter(f=>!isVu(f.id)&&!onAir(f)&&(isMatch(f.id)||(f.eo&&evMatch(f.eo)&&evPast(f))));
  const V=F.filter(f=>isVu(f.id)).sort((a,b)=>vuTs(b.id)-vuTs(a.id));
+ const st0=mine(),MY=F.filter(f=>!onAir(f)&&!isVu(f.id)&&!isMatch(f.id)&&st0.films[f.id]&&!(f.eo&&evOf(f))).sort((a,b)=>(st0.films[b.id]===2)-(st0.films[a.id]===2));
+ document.getElementById('mineWrap').hidden=!MY.length;document.getElementById('mineList').innerHTML=MY.map(f=>lCard(f,st0.films[f.id]===2?'⭐ Mon coup de cœur':'♥ Mon envie')).join('');
  document.getElementById('laterWrap').hidden=!LT.length;document.getElementById('laterList').innerHTML=LT.map(f=>lCard(f,'♥ À rattraper')).join('');
  document.getElementById('vuWrap').hidden=!V.length;document.getElementById('vuList').innerHTML=V.map(f=>lCard(f,'✓ '+vuLbl(f.id))).join('');const EM=evUp().filter(e=>evMatch(e.id));
  {const nb=document.getElementById('nb');nb.textContent=M.length+EM.length;nb.hidden=!(M.length+EM.length)}
