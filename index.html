@@ -852,6 +852,7 @@ const sheet=document.getElementById('sheet');
 function openSheet(fid){const f=fid?byId[fid]:queue()[0];if(!f)return;sheet.dataset.fid=fid?String(fid):'';document.getElementById('sheetBody').innerHTML=sideHtml(f);sheet.hidden=false;document.body.style.overflow='hidden';sheet.querySelector('.close').focus()}
 function closeSheet(){sheet.hidden=true;document.body.style.overflow=''}
 document.getElementById('bInfo').onclick=()=>openSheet();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fiche]');if(!b)return;e.preventDefault();e.stopPropagation();openSheet(+b.dataset.fiche)},true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vu]');if(!b)return;e.preventDefault();e.stopPropagation();askVu(+b.dataset.vu)},true);
 document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(!o||e.target.closest('a,button'))return;openSheet(+o.dataset.open)});
 sheet.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeSheet();const b=e.target.closest('[data-sheet]');if(b){const fid=sheet.dataset.fid;closeSheet();if(fid){setVote(+fid,b.dataset.sheet==='yes');renderAll()}else decide(b.dataset.sheet==='yes')}});
@@ -870,10 +871,10 @@ function lCard(f,label){const vu=isVu(f.id);return `<article class="m"><div clas
  <div class="who">${vu?(isMatch(f.id)?'♥ C\'était un match. ':'')+esc(f.h):esc(streamTxt(f))}</div>
  <div class="row"><a class="btn${vu?'':' pri'}" href="${jw(f)}">Où le voir</a><button class="btn${vu?' on':''} vu" data-vu="${f.id}">${vu?'Retirer des vus':'👁 On l\'a vu'}</button></div></div></article>`}
 function evMCard(e){const col=EVK[e.k]?.[1]||'#6C4CF1';return `<article class="ev both"><div class="evd"><b>${e.dt.getDate()}</b><span>${MO[e.dt.getMonth()]}</span><i>${J[e.dt.getDay()]}</i></div>
-  <div class="evp"><img src="e-${e.id}.jpg" alt=""></div>
+  <div class="evp"${e.film&&byId[e.film]?` data-open="${e.film}"`:''}><img src="e-${e.id}.jpg" alt=""></div>
   <div class="evb"><span class="evt" style="background:${col}">${esc(e.ty)}</span><span class="evt" style="background:var(--coral)">♥ Match</span>
    <h4>${esc(e.t)}</h4><div class="sub">${e.h} · ${esc(e.pl)}</div>
-   <div class="row"><a class="btn s cal" href="cal-${e.id}.ics">📅 Au calendrier</a><a class="btn s pri" href="https://www.grignoux.be/fr/evenement/${e.id}/x">Infos & réservation</a></div></div></article>`}
+   <div class="row"><a class="btn s cal" href="cal-${e.id}.ics">📅 Au calendrier</a><a class="btn s pri" href="https://www.grignoux.be/fr/evenement/${e.id}/x">Infos & réservation</a>${e.film&&byId[e.film]?`<button class="btn s" data-fiche="${e.film}">🎬 Fiche du film</button>`:''}</div></div></article>`}
 function renderMatchs(){const M=F.filter(f=>onAir(f)&&!isVu(f.id)&&isMatch(f.id));
  const evPast=f=>{const e=evOf(f);if(!e)return true;const[d,m]=e.d.split('.').map(Number);return new Date(Y,m-1,d,23,59)<new Date()};
  const LT=F.filter(f=>!isVu(f.id)&&!onAir(f)&&(isMatch(f.id)||(f.eo&&evMatch(f.eo)&&evPast(f))));
@@ -890,9 +891,9 @@ let pday=days.find(k=>{const[d,m]=k.split('.').map(Number);const t=new Date();re
 function renderProg(){document.getElementById('days').innerHTML=days.map(k=>`<button class="chip" data-day="${k}" aria-pressed="${k===pday}">${dl(k)}</button>`).join('');
  const n=new Date();
  const E=F.filter(pass).flatMap(f=>f.S.filter(s=>s.k===pday&&!(S.hidepast&&s.dt<new Date())).map(s=>({f,s}))).concat(evUp().filter(e=>evKey(e.d)===pday&&!(S.hidepast&&e.dt<n)).map(e=>({e,s:{dt:e.dt,h:e.h}}))).sort((a,b)=>a.s.dt-b.s.dt);
- document.getElementById('progList').innerHTML=E.map(({f,s,e})=>{if(e){const col=EVK[e.k]?.[1]||'#6C4CF1';return `<li class="srow evrow${s.dt<n?' past':''}"><div class="hr">${s.h}</div><div class="th"><img src="e-${e.id}.jpg" alt="" onerror="this.remove()"></div>
+ document.getElementById('progList').innerHTML=E.map(({f,s,e})=>{if(e){const col=EVK[e.k]?.[1]||'#6C4CF1';return `<li class="srow evrow${s.dt<n?' past':''}"><div class="hr">${s.h}</div><div class="th"${e.film&&byId[e.film]?` data-open="${e.film}"`:''}><img src="e-${e.id}.jpg" alt="" onerror="this.remove()"></div>
   <div><span class="evt" style="background:${col}">✷ ${esc(e.ty)}</span><h4>${esc(e.t)}</h4><div class="sub">${esc(e.pl)}</div>${evMatch(e.id)?'<div class="lk">♥ Match</div>':evOn(mine(),e.id)?'<div class="lk">♥ toi</div>':''}</div>
-  <div class="act"><a class="btn s" href="cal-${e.id}.ics">📅 Calendrier</a><a class="btn s pri" href="https://www.grignoux.be/fr/evenement/${e.id}/x">Réserver</a></div></li>`}const lk=likers(f.id).map(nm);return `<li class="srow${s.dt<n?' past':''}"><div class="hr">${s.h}</div><div class="th" data-open="${f.id}"><img src="p-${f.id}.jpg" alt="" onerror="this.remove()"></div>
+  <div class="act">${e.film&&byId[e.film]?`<button class="btn s" data-fiche="${e.film}">🎬 Fiche</button>`:''}<a class="btn s" href="cal-${e.id}.ics">📅 Calendrier</a><a class="btn s pri" href="https://www.grignoux.be/fr/evenement/${e.id}/x">Réserver</a></div></li>`}const lk=likers(f.id).map(nm);return `<li class="srow${s.dt<n?' past':''}"><div class="hr">${s.h}</div><div class="th" data-open="${f.id}"><img src="p-${f.id}.jpg" alt="" onerror="this.remove()"></div>
   <div data-open="${f.id}"><h4>${esc(f.t)}</h4><div class="sub">${dur(f.d)} · ${esc(f.v)} · ★ ${lbt(f)}${f.pr!=null?' · presse '+f.pr.toFixed(1):''}</div>${isMatch(f.id)?'<div class="lk">♥ Match</div>':supers(f.id).some(u=>u!==me)?'<div class="lk">⭐ Super like de '+esc(nm(supers(f.id).find(u=>u!==me)))+'</div>':mine().films[f.id]?'<div class="lk">♥ toi</div>':''}</div>
   <div class="act"><a class="btn s" href="${yt(f)}">▶ Trailer</a><a class="btn s pri" href="${book(f)}">Réserver</a></div></li>`}).join('')||`<li class="empty">Aucune séance ce jour-là.</li>`}
 let asort='envie';const closedD=new Set();document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.dataset.fid){if(d.open)closedD.delete(d.dataset.fid);else closedD.add(d.dataset.fid)}},true);
@@ -961,11 +962,11 @@ function renderEvents(){const n=new Date(),st=mine();renderEvDeck();
  document.getElementById('evList').innerHTML=V.map(e=>{const who=evLikers(e.id);
   const both=new Set(who).size>=2,mineOn=!!(st.ev&&st.ev[e.id]);const col=EVK[e.k]?.[1]||'#6C4CF1';
   return `<article class="ev${both?' both':''}"><div class="evd"><b>${e.dt.getDate()}</b><span>${MO[e.dt.getMonth()]}</span><i>${J[e.dt.getDay()]}</i></div>
-  <div class="evp"><img src="e-${e.id}.jpg" alt=""></div>
+  <div class="evp"${e.film&&byId[e.film]?` data-open="${e.film}"`:''}><img src="e-${e.id}.jpg" alt=""></div>
   <div class="evb"><span class="evt" style="background:${col}">${esc(e.ty)}</span>${both?'<span class="evt" style="background:var(--coral)">♥ Partants tous les deux</span>':''}
    <h4>${esc(e.t)}</h4><div class="sub">${e.h} · ${esc(e.pl)}</div><p>${esc(e.b)}</p>
-   ${who.length&&!both?`<div class="who">♥ ${esc(who.map(nm).join(', '))} ${who.length>1?'sont':'est'} partant${who.length>1?'s':''}</div>`:''}
-   <div class="row"><button class="btn s evgo${mineOn?' on':''}" data-ev="${e.id}" aria-pressed="${mineOn}">${mineOn?'♥ Partant·e':'♡ Ça me tente'}</button><a class="btn s cal" href="cal-${e.id}.ics">📅 Au calendrier</a><a class="btn s pri" href="https://www.grignoux.be/fr/evenement/${e.id}/x">Infos & réservation</a>${e.film?`<a class="btn s" href="#affiche">Voir la fiche</a>`:''}</div></div></article>`}).join('')||`<div class="empty">Aucun événement à venir dans cette catégorie.</div>`}
+   ${who.length&&!both?`<div class="who">♥ ${who.length>1?'Vous êtes partants tous les deux':(who[0]===me||who[0]==='local'?'Tu es partant·e':esc(nm(who[0]))+' est partant·e')}</div>`:''}
+   <div class="row"><button class="btn s evgo${mineOn?' on':''}" data-ev="${e.id}" aria-pressed="${mineOn}">${mineOn?'♥ Partant·e':'♡ Ça me tente'}</button><a class="btn s cal" href="cal-${e.id}.ics">📅 Au calendrier</a><a class="btn s pri" href="https://www.grignoux.be/fr/evenement/${e.id}/x">Infos & réservation</a>${e.film&&byId[e.film]?`<button class="btn s" data-fiche="${e.film}">🎬 Fiche du film</button>`:''}</div></div></article>`}).join('')||`<div class="empty">Aucun événement à venir dans cette catégorie.</div>`}
 document.getElementById('evChips').addEventListener('click',e=>{const b=e.target.closest('[data-evk]');if(b){evk=b.dataset.evk;renderEvents()}});
 document.getElementById('evList').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!b)return;const id=+b.dataset.ev;setEv(id,evOn(mine(),id)?null:true);renderAll()});
 function route(){const h=(location.hash||'#swiper').slice(1);const v=['swiper','matchs','programme','affiche','events'].includes(h)?h:'swiper';
