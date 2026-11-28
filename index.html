@@ -75,6 +75,16 @@ section{display:none;padding:18px 0 48px}section.on{display:block}
 .round{transition:transform .12s}
 .evrow .th img{object-fit:cover}.evrow .evt{display:inline-block;margin-bottom:4px}
 .vuask{position:fixed;inset:0;z-index:96;background:rgba(20,10,40,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}.vuask[hidden]{display:none}.vuin{background:var(--card,#fff);color:var(--ink,#2B1B4A);border-radius:22px;padding:18px;width:min(100%,420px);box-shadow:0 10px 40px rgba(0,0,0,.35)}.vuin h4{margin:0 0 4px;font-size:18px}.vuin .sub{margin:0 0 14px}.vuin .opts{display:flex;flex-direction:column;gap:8px}.vuin .opts .btn{width:100%;justify-content:center}
+.urg{display:inline-block;margin:2px 0 4px;background:#FFE7C2;color:#8A4B00;border-radius:10px;font-size:12px;font-weight:700;padding:2px 8px}
+.notes{margin:10px 0 6px;display:flex;flex-direction:column;gap:6px}.note{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.note .nl{font-size:13px;font-weight:700;min-width:58px}.note .nv{font-size:13px}.nsum{font-size:13px}
+.stars{display:inline-flex;gap:2px}.st{position:relative;display:inline-block;width:24px;height:24px;background:linear-gradient(90deg,#FFB800 var(--f),rgba(140,120,175,.35) var(--f));-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 1.8l3.1 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6l-6.4 3.6 1.5-7.1L1.7 9.2l7.2-.8z'/></svg>") center/contain no-repeat;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 1.8l3.1 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6l-6.4 3.6 1.5-7.1L1.7 9.2l7.2-.8z'/></svg>") center/contain no-repeat}
+.stars.ed .st{width:30px;height:30px;cursor:pointer}.st i{position:absolute;top:0;bottom:0;width:50%}.st i:first-child{left:0}.st i:last-child{right:0}
+.bil{background:var(--tint);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:0 0 16px}.bil .bh{display:flex;align-items:center;justify-content:space-between;gap:8px}.bil h3{margin:0;font-size:20px;text-align:center}
+.bnav{background:var(--card);border:2px solid var(--line);color:var(--ink);border-radius:50%;width:34px;height:34px;font-size:20px;line-height:1;cursor:pointer}.bnav:disabled{opacity:.3;cursor:default}
+.bgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 6px;text-align:center}.bgrid div{background:var(--card);border-radius:12px;padding:8px 4px}.bgrid b{display:block;font-size:19px}.bgrid span{font-size:11.5px;color:var(--soft)}.bil p{margin:8px 0 0;font-size:14.5px}
+.spzw{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px 0 4px;color:var(--soft);font-size:13px}#spz{width:58px;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}#spz svg{display:block;width:100%;height:auto;overflow:visible}
+@media(prefers-reduced-motion:no-preference){.spz-eyes{transform-origin:60px 51px;animation:spzb 5s infinite}.spz-tail{transform-origin:86px 90px;animation:spzt 3.2s ease-in-out infinite}#spz.hop{animation:spzh .5s ease}}
+@keyframes spzb{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}@keyframes spzt{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg)}}@keyframes spzh{0%,100%{transform:translateY(0)}40%{transform:translateY(-10px) rotate(-4deg)}}
 .btn.vu.on{background:var(--ok,#2E9E6A);color:#fff;border-color:transparent}
 .sched{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .srow{display:grid;grid-template-columns:72px 58px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px 10px 16px}
@@ -308,7 +318,7 @@ header{padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important}
 </section>
 <section id="v-matchs">
  <h2 class="sec">Nos matchs</h2>
- <p class="lede">Les films qui vous ont plu à tous les deux. Il ne reste qu'à choisir la séance.</p>
+ <p class="lede">Les films qui vous ont plu à tous les deux, les plus urgents en premier. Il ne reste qu'à choisir la séance.</p>
  <div class="list" id="matchList"></div>
  <div id="evMatchWrap"><h2 class="sec" style="font-size:26px;margin-top:34px">Événements en commun</h2>
  <div class="evlist" id="evMatchList"></div></div>
@@ -320,6 +330,7 @@ header{padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important}
  <div class="list" id="halfList"></div>
  <div id="vuWrap"><h2 class="sec" style="font-size:26px;margin-top:34px">Films vus</h2>
  <p class="lede">Tout ce que vous avez coché « On l'a vu ». Ces films ne reviennent plus dans le swipe, même après une remise à zéro.</p>
+ <div id="bilan"></div>
  <div class="list" id="vuList"></div></div>
 </section>
 <section id="v-programme">
@@ -365,6 +376,9 @@ header{padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important}
  <label class="tg"><span><b>Vibration au swipe</b><i>Sur les téléphones qui le permettent</i></span><input type="checkbox" data-k="vib"></label>
  <label class="tg"><span><b>Nouveautés en premier</b><i>Les films qui viennent de sortir arrivent d'abord dans la pile</i></span><input type="checkbox" data-k="newfirst"></label>
  <label class="tg"><span><b>Afficher l'aide « ← Bof · Envie → »</b><i>Sur la première carte</i></span><input type="checkbox" data-k="hint"></label>
+ <h3 class="st" style="margin-top:22px">Notifications</h3>
+ <p class="sub" id="pushInfo"></p>
+ <div class="danger"><button class="btn pri" id="pushBtn">🔔 Activer la notif du vendredi</button></div>
  <h3 class="st" style="margin-top:22px">Recommencer</h3>
  <p class="sub" id="voteInfo"></p>
  <div class="danger"><button class="btn" id="resetMine">Effacer mes likes de films</button><button class="btn" id="resetAll" hidden>Effacer nos likes de films à tous les deux</button></div>
@@ -374,11 +388,43 @@ header{padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important}
 </div></div>
 <footer><div class="wrap">
  <p>Séances : <a href="https://www.grignoux.be/fr/index">grignoux.be</a>, Caméo uniquement. Notes : moyenne Letterboxd et note presse AlloCiné, relevées le <span id="upd"></span>. Le résumé critique est écrit à partir des critiques publiées. Les horaires peuvent changer : vérifiez avant de partir.</p>
- 
+<div class="spzw"><button id="spz" type="button" aria-label="Spritz, le chat de la maison"><svg class="spz" viewBox="0 0 120 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Spritz">
+<g stroke="#5A3626" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+<path class="spz-tail" d="M86 92 C104 92 112 80 108 66 C105 56 96 58 99 66 C102 75 96 84 84 84 Z" fill="#F2A45C"/>
+<path d="M100 61 l5 3 M106 75 l-6 1" fill="none" stroke="#D97F36" stroke-width="2.2"/>
+<ellipse cx="60" cy="88" rx="31" ry="22" fill="#F2A45C"/>
+<ellipse cx="60" cy="91" rx="16" ry="17" fill="#FFF8EE"/>
+<ellipse cx="45" cy="106" rx="8" ry="5.5" fill="#FFF8EE"/>
+<ellipse cx="75" cy="106" rx="8" ry="5.5" fill="#FFF8EE"/>
+<path d="M26 34 L22 6 L48 22 Z" fill="#F2A45C"/>
+<path d="M94 34 L98 6 L72 22 Z" fill="#F2A45C"/>
+<path d="M29 27 L27 14 L40 22 Z" fill="#FFB7C2" stroke="none"/>
+<path d="M91 27 L93 14 L80 22 Z" fill="#FFB7C2" stroke="none"/>
+<ellipse cx="60" cy="50" rx="40" ry="33" fill="#F5B26B"/>
+</g>
+<path d="M52 21 l1 7 M60 19 v8 M68 21 l-1 7" stroke="#D97F36" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M21 50 l7 1 M21 57 l7 -1 M99 50 l-7 1 M99 57 l-7 -1" stroke="#D97F36" stroke-width="2.4" stroke-linecap="round"/>
+<ellipse cx="60" cy="66" rx="15" ry="11" fill="#FFF8EE"/>
+<g class="spz-eyes">
+<ellipse cx="43" cy="51" rx="8.5" ry="10.5" fill="#3B2418"/>
+<ellipse cx="77" cy="51" rx="8.5" ry="10.5" fill="#3B2418"/>
+<ellipse cx="43" cy="55" rx="6" ry="5" fill="#7A4A2A" opacity=".55"/>
+<ellipse cx="77" cy="55" rx="6" ry="5" fill="#7A4A2A" opacity=".55"/>
+<circle cx="40" cy="46.5" r="3.6" fill="#fff"/>
+<circle cx="74" cy="46.5" r="3.6" fill="#fff"/>
+<circle cx="46.5" cy="56" r="1.7" fill="#fff"/>
+<circle cx="80.5" cy="56" r="1.7" fill="#fff"/>
+</g>
+<ellipse cx="31" cy="63" rx="6.5" ry="3.6" fill="#FF8FA3" opacity=".55"/>
+<ellipse cx="89" cy="63" rx="6.5" ry="3.6" fill="#FF8FA3" opacity=".55"/>
+<path d="M57 61.5 h6 l-3 3.2 z" fill="#F58A9A" stroke="#5A3626" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M60 64.7 v1.6 M53.5 66 q3.2 3.6 6.5 0.3 q3.3 3.3 6.5 -0.3" fill="none" stroke="#5A3626" stroke-width="1.8" stroke-linecap="round"/>
+</svg></button><span>Spritz veille sur vos soirées.</span></div>
 </div></footer>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
 <script>
 // Config Firebase du projet Ciné-match (publique par conception, la sécurité vient des règles Firestore)
 const FBC = {
@@ -717,6 +763,8 @@ const lbUrl=f=>f.lbs?'https://letterboxd.com/film/'+f.lbs+'/':'https://letterbox
 const jw=f=>'https://www.justwatch.com/be/recherche?q='+encodeURIComponent(f.t);
 function streamTxt(f){if(f.sv)return f.sv;if(f.yr&&f.yr<new Date().getFullYear()-1)return 'Sorti en '+f.yr+' : sans doute déjà dispo en streaming ou VOD.';const r=relD(f);if(!r)return 'Date de sortie en streaming pas encore connue.';const d=new Date(r);d.setMonth(d.getMonth()+4);return d<new Date()?'Sans doute déjà dispo en streaming ou VOD.':'En streaming ou VOD vers '+MO[d.getMonth()]+' '+d.getFullYear()+' (estimation : environ 4 mois après la sortie en salle).'}
 const evRate=e=>{const f=e.film&&byId[e.film];if(!f)return'';const p=[];if(f.lb!=null)p.push('★ '+f.lb.toFixed(1)+' Letterboxd');if(f.pr!=null)p.push('Presse '+f.pr.toFixed(1));if(f.d)p.push(dur(f.d));return p.length?` · ${p.join(' · ')}`:''};
+const lastS=f=>{const n=new Date();const fu=f.S.filter(s=>s.dt>n);return fu.length?new Date(Math.max(...fu.map(s=>+s.dt))):null};
+const urgTag=f=>{const l=lastS(f);if(!l)return'';const d=(l-new Date())/864e5;return d<=5?`<div class="urg">⏳ Dernière séance annoncée : ${J[l.getDay()]} ${l.getDate()} ${MO[l.getMonth()]} à ${String(l.getHours()).padStart(2,'0')}:${String(l.getMinutes()).padStart(2,'0')}</div>`:''};
 const evOf=f=>f.eo?EV.find(e=>e.id===f.eo):null;
 const img=f=>`<img src="p-${f.id}.jpg" alt="Affiche de ${esc(f.t)}" onerror="this.remove()">`;
 const timesHtml=(f,only)=>{const n=new Date();if(f.eo){const e=evOf(f);if(!e)return '<span class="sub">Séance unique passée.</span>';const[d,m]=e.d.split('.').map(Number);const dt=new Date(Y,m-1,d);return `<a class="t" href="${book(f)}"><i>${J[dt.getDay()]} ${d} ${MO[m-1]}</i>${e.h}</a><span class="sub" style="align-self:center">séance unique · ${esc(e.ty)}</span>`}return f.S.filter(s=>!only||s.k===only).filter(s=>s.dt>n||(only&&!S.hidepast)).map(s=>`<a class="t${s.dt<n?' past':''}" href="${book(f)}">${only?'':`<i>${dl(s.k)}</i>`}${s.h}</a>`).join('')||'<span class="sub">Plus de séance prévue.</span>'};
@@ -725,7 +773,7 @@ const timesHtml=(f,only)=>{const n=new Date();if(f.eo){const e=evOf(f);if(!e)ret
 let me=null,dbRef=null,userRef=null,names={};let ownerRes;const isOwnerV=new Promise(r=>ownerRes=r);setTimeout(()=>ownerRes(false),12000);
 let all={};          // userId -> {films:{id:true}, nope:{id:true}}
 const LS='cinematch-local';
-let local={films:{},nope:{},ev:{},vu:{}};try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v&&v.films)local={films:v.films||{},nope:v.nope||{},ev:v.ev||{},supAt:v.supAt||{},vu:v.vu||{}}}catch(e){}
+let local={films:{},nope:{},ev:{},vu:{}};try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v&&v.films)local={films:v.films||{},nope:v.nope||{},ev:v.ev||{},supAt:v.supAt||{},vu:v.vu||{},nt:v.nt||{}}}catch(e){}
 const mine=()=>me&&all[me]?all[me]:local;
 const others=()=>Object.entries(all).filter(([u])=>u!==me);
 const supers=id=>Object.entries(all).filter(([u,v])=>v.films&&v.films[id]===2).map(([u])=>u).concat(!me&&local.films[id]===2?['local']:[]);
@@ -743,13 +791,23 @@ const isVO=f=>!/^VF|Français/.test(f.v)&&!(f.lg&&/^français$/.test(f.lg));
 const pass=f=>(S.vo==='all'||(S.vo==='vo'?isVO(f):!isVO(f)))&&(S.maxd==='0'||f.d<=+S.maxd);
 const filtOn=()=>S.vo!=='all'||S.maxd!=='0';
 
-const cp=st=>({films:{...(st.films||{})},nope:{...(st.nope||{})},ev:{...(st.ev||{})},supAt:{...(st.supAt||{})},vu:{...(st.vu||{})}});
-async function save(){const st=mine();if(dbRef&&me){try{await dbRef.doc(P+'/votes/'+me).set({films:st.films,nope:st.nope,ev:st.ev||{},supAt:st.supAt||{},vu:st.vu||{}})}catch(e){console.warn(e)}}else{try{localStorage.setItem(LS,JSON.stringify(local))}catch(e){}}}
+const cp=st=>({films:{...(st.films||{})},nope:{...(st.nope||{})},ev:{...(st.ev||{})},supAt:{...(st.supAt||{})},vu:{...(st.vu||{})},nt:{...(st.nt||{})},pt:st.pt||''});
+async function save(){const st=mine();if(dbRef&&me){try{await dbRef.doc(P+'/votes/'+me).set({films:st.films,nope:st.nope,ev:st.ev||{},supAt:st.supAt||{},vu:st.vu||{},nt:st.nt||{},pt:st.pt||''})}catch(e){console.warn(e)}}else{try{localStorage.setItem(LS,JSON.stringify(local))}catch(e){}}}
 const vuBy=id=>Object.entries(all).filter(([u,v])=>v.vu&&v.vu[id]).map(([u])=>u).concat(!me&&local.vu&&local.vu[id]?['local']:[]);
 const isVu=id=>vuBy(id).length>0;
 const vuTs=id=>Math.max(0,...Object.values(all).map(v=>(v.vu&&v.vu[id])||0),(local.vu&&local.vu[id])||0);
 const vuLbl=id=>{const w=[...new Set(vuBy(id))];return w.length>1?'Vu à deux':'Vu par '+nm(w[0])};
 const partner=()=>me?(Object.keys(NAMES).find(u=>u!==me)):null;
+const ntOf=(u,id)=>{const v=u==='local'?local:all[u];return v&&v.nt&&v.nt[id]!=null?v.nt[id]:null};
+const fmtN=v=>(Math.round(v*100)/100).toString().replace('.',',')+'/5';
+async function setNote(id,v){const s=cp(mine());if(v==null||s.nt[id]===v)delete s.nt[id];else s.nt[id]=v;if(me)all[me]=s;else local=s;await save();renderAll();if(!sheet.hidden&&sheet.dataset.fid==String(id))openSheet(id)}
+const starsHtml=(v,id,edit)=>`<span class="stars${edit?' ed':''}"${edit?` data-rate="${id}" role="group" aria-label="Ta note"`:''}>${[1,2,3,4,5].map(i=>`<span class="st" style="--f:${v>=i?100:v>=i-.5?50:0}%">${edit?`<i data-v="${i-.5}" aria-label="${String(i-.5).replace('.',',')} étoile"></i><i data-v="${i}" aria-label="${i} étoile${i>1?'s':''}"></i>`:''}</span>`).join('')}</span>`;
+function noteBlock(f){const M=me||'local',pa=partner();const by=new Set(vuBy(f.id));if(!by.has(M))return'';const mv=ntOf(M,f.id),pv=pa?ntOf(pa,f.id):null,pn=pa?NAMES[pa]:'';
+ let h=`<div class="note"><span class="nl">Ta note</span>${starsHtml(mv||0,f.id,true)}<b class="nv">${mv!=null?fmtN(mv):''}</b></div>`;
+ if(pa&&by.has(pa)){if(mv!=null&&pv!=null)h+=`<div class="note"><span class="nl">${pn}</span>${starsHtml(pv,0,false)}<b class="nv">${fmtN(pv)}</b></div><div class="sub nsum">Moyenne du couple : <b>${fmtN((mv+pv)/2)}</b>${Math.abs(mv-pv)>=1.5?' · ce film vous a divisés !':Math.abs(mv-pv)<=.5?' · vous êtes d\'accord ♡':''}</div>`;
+  else if(mv!=null)h+=`<div class="sub nsum">🔒 La note de ${pn} s'affichera quand ${pn} aura noté aussi.</div>`;else if(pv!=null)h+=`<div class="sub nsum">🔒 ${pn} a déjà noté : note à ton tour pour découvrir sa note.</div>`;else h+=`<div class="sub nsum">Notes secrètes : vous les découvrez quand vous avez noté tous les deux.</div>`}
+ return `<div class="notes">${h}</div>`}
+document.addEventListener('click',e=>{const i=e.target.closest('[data-rate] i[data-v]');if(!i)return;e.preventDefault();e.stopPropagation();setNote(+i.closest('[data-rate]').dataset.rate,+i.dataset.v)},true);
 async function setVuFor(id,users,on){const ts=Date.now();
  for(const u of users){if(u===me||u==='local'){const s=cp(mine());if(on)s.vu[id]=ts;else delete s.vu[id];if(me)all[me]=s;else local=s;await save()}
   else if(dbRef){all[u]=all[u]||{films:{},nope:{},ev:{},supAt:{},vu:{}};all[u].vu={...(all[u].vu||{})};if(on)all[u].vu[id]=ts;else delete all[u].vu[id];
@@ -767,7 +825,7 @@ function askVu(id){const f=byId[id];if(!f)return;const by=new Set(vuBy(id));cons
 document.getElementById('vuAsk').addEventListener('click',async e=>{const o=e.currentTarget;const b=e.target.closest('[data-k]');if(e.target===o){o.hidden=true;return}if(!b)return;o.hidden=true;const id=+o.dataset.id,k=b.dataset.k,pa=partner(),M=me||'local';
  if(k==='x')return;
  if(k==='me'||k==='addme'){await setVuFor(id,[M],true);toast('✓ Rangé dans les films vus.')}
- if(k==='both'){await setVuFor(id,pa?[M,pa]:[M],true);toast('✓ Vu à deux, rangé dans les films vus.')}
+ if(k==='both'){await setVuFor(id,pa?[M,pa]:[M],true);toast('✓ Vu à deux ! Notez-le dans « Films vus » ⭐')}
  if(k==='addp'&&pa){await setVuFor(id,[pa],true);toast('✓ Vu à deux.')}
  if(k==='off'){await setVuFor(id,[...new Set([M,...vuBy(id)])],false);toast('Retiré des films vus.')}});
 function setEv(id,v){const st=mine();const s=cp(st);delete s.ev[id];if(v===true)s.ev[id]=true;if(v===false)s.ev[id]=0;if(me){all[me]=s}else local=s;save()}
@@ -794,6 +852,7 @@ function sideHtml(f){return `<h3>${esc(f.t)} ${freshTag(f)}</h3>${orHtml(f)}<p c
  ${onAir(f)&&!f.eo?'':`<p class="moment"><b>${f.eo&&evOf(f)?'Après la séance unique':'Plus au Caméo'}</b>${esc(streamTxt(f))} <a href="${jw(f)}">Où le voir (JustWatch)</a></p>`}
  <p class="moment"><b>Le moment idéal</b>${esc(f.w)}</p>
  <div class="row" style="margin-bottom:12px"><a class="btn pri" href="${yt(f)}">▶ Bande-annonce</a>${onAir(f)||evOf(f)?`<a class="btn" href="${book(f)}">Réserver</a>`:`<a class="btn" href="${jw(f)}">Streaming</a>`}<button class="btn vu${isVu(f.id)?' on':''}" data-vu="${f.id}">${isVu(f.id)?'✓ '+esc(vuLbl(f.id)):'👁 On l\'a vu'}</button></div>
+ ${isVu(f.id)?noteBlock(f):''}
  <details open><summary>${f.eo?'Synopsis et séance':'Synopsis et séances'}</summary><p>${esc(f.s)}</p><p class="sub">Avec ${esc(f.c)}</p><div class="times">${timesHtml(f)}</div></details>`}
 function renderDeck(){const q=queue();
  {const tt=F.filter(f=>onAir(f)&&!isVu(f.id)&&pass(f)).length,done=tt-q.length;const nn=q.filter(f=>fresh(f)).length;document.getElementById('count').innerHTML=q.length?`${nn?`<span class="nwc">✨ ${nn} nouveauté${nn>1?'s':''} à swiper</span> `:''}${done+1} / ${tt} · ← bof · ↑ waouh · envie →${filtOn()?'<span class="filt">· filtres actifs</span>':''}`:''}
@@ -853,6 +912,7 @@ const sheet=document.getElementById('sheet');
 function openSheet(fid){const f=fid?byId[fid]:queue()[0];if(!f)return;sheet.dataset.fid=fid?String(fid):'';document.getElementById('sheetBody').innerHTML=sideHtml(f);sheet.hidden=false;document.body.style.overflow='hidden';sheet.querySelector('.close').focus()}
 function closeSheet(){sheet.hidden=true;document.body.style.overflow=''}
 document.getElementById('bInfo').onclick=()=>openSheet();
+{const sp=document.getElementById('spz');const mi=['Miaou ♡','Prrrr…','Spritz approuve ce match.','Pop-corn ? 🍿','Mrrp !'];let k=0;sp.addEventListener('click',()=>{sp.classList.remove('hop');void sp.offsetWidth;sp.classList.add('hop');toast(mi[k++%mi.length])})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fiche]');if(!b)return;e.preventDefault();e.stopPropagation();openSheet(+b.dataset.fiche)},true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vu]');if(!b)return;e.preventDefault();e.stopPropagation();askVu(+b.dataset.vu)},true);
 document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(!o||e.target.closest('a,button'))return;openSheet(+o.dataset.open)});
@@ -863,20 +923,38 @@ document.addEventListener('keydown',e=>{if(location.hash&&location.hash!=='#swip
 
 // matchs
 function mCard(f,label,day){return `<article class="m"><div class="pic" data-open="${f.id}">${img(f)}${label?`<span class="heart">${esc(label)}</span>`:''}</div><div class="bd">
- <h4 data-open="${f.id}">${esc(f.t)}</h4><div class="sub">★ ${lbt(f)}${f.pr!=null?' · presse '+f.pr.toFixed(1):''} · ${dur(f.d)} · ${esc(f.v)}</div>
+ <h4 data-open="${f.id}">${esc(f.t)}</h4>${urgTag(f)}<div class="sub">★ ${lbt(f)}${f.pr!=null?' · presse '+f.pr.toFixed(1):''} · ${dur(f.d)} · ${esc(f.v)}</div>
  ${day?'':`<div class="who">${esc(f.h)}</div>`}
  <div class="times">${timesHtml(f,day)}</div>
  <div class="row"><a class="btn pri" href="${yt(f)}">▶ Trailer</a><a class="btn" href="${book(f)}">Réserver</a><button class="btn s vu" data-vu="${f.id}">👁 Vu</button></div></div></article>`}
 function lCard(f,label){const vu=isVu(f.id);return `<article class="m"><div class="pic" data-open="${f.id}">${img(f)}${label?`<span class="heart">${esc(label)}</span>`:''}</div><div class="bd">
  <h4 data-open="${f.id}">${esc(f.t)}</h4><div class="sub">★ ${lbt(f)}${f.pr!=null?' · presse '+f.pr.toFixed(1):''} · ${dur(f.d)} · ${esc(f.o||'')}</div>
- <div class="who">${vu?(isMatch(f.id)?'♥ C\'était un match. ':'')+esc(f.h):esc(streamTxt(f))}</div>
+ <div class="who">${vu?(isMatch(f.id)?'♥ C\'était un match. ':'')+esc(f.h):esc(streamTxt(f))}</div>${vu?noteBlock(f):''}
  <div class="row"><a class="btn${vu?'':' pri'}" href="${jw(f)}">Où le voir</a><button class="btn${vu?' on':''} vu" data-vu="${f.id}">${vu?'Retirer des vus':'👁 On l\'a vu'}</button></div></div></article>`}
 function evMCard(e){const col=EVK[e.k]?.[1]||'#6C4CF1';return `<article class="ev both"><div class="evd"><b>${e.dt.getDate()}</b><span>${MO[e.dt.getMonth()]}</span><i>${J[e.dt.getDay()]}</i></div>
   <div class="evp"${e.film&&byId[e.film]?` data-open="${e.film}"`:''}><img src="e-${e.id}.jpg" alt=""></div>
   <div class="evb"><span class="evt" style="background:${col}">${esc(e.ty)}</span><span class="evt" style="background:var(--coral)">♥ Match</span>
    <h4>${esc(e.t)}</h4><div class="sub">${e.h} · ${esc(e.pl)}${evRate(e)}</div>
    <div class="row"><a class="btn s cal" href="cal-${e.id}.ics">📅 Au calendrier</a><a class="btn s pri" href="https://www.grignoux.be/fr/evenement/${e.id}/x">Infos & réservation</a>${e.film&&byId[e.film]?`<button class="btn s" data-fiche="${e.film}">🎬 Fiche du film</button>`:''}</div></div></article>`}
-function renderMatchs(){const M=F.filter(f=>onAir(f)&&!isVu(f.id)&&isMatch(f.id));
+let bilM=null;const MOL=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+function renderBilan(){const el=document.getElementById('bilan');const V=F.filter(f=>isVu(f.id));if(!V.length){el.innerHTML='';return}
+ const key=d=>d.getFullYear()*12+d.getMonth();const ms=[...new Set(V.map(f=>key(new Date(vuTs(f.id)))))].sort((a,b)=>a-b);
+ if(bilM==null||!ms.includes(bilM))bilM=ms[ms.length-1];const i=ms.indexOf(bilM),y=Math.floor(bilM/12),m=bilM%12;
+ const L=V.filter(f=>key(new Date(vuTs(f.id)))===bilM),M=me||'local',pa=partner(),pn=pa?NAMES[pa]:'';
+ const both=L.filter(f=>new Set(vuBy(f.id)).size>1),mins=L.reduce((a,f)=>a+(f.d||0),0);
+ const co=new Set(L.flatMap(f=>f.co||[]));const tc={};L.forEach(f=>(f.m||[]).forEach(t=>tc[t]=(tc[t]||0)+1));const tag=Object.entries(tc).sort((a,b)=>b[1]-a[1])[0];
+ const R=L.map(f=>({f,a:ntOf(M,f.id),b:pa?ntOf(pa,f.id):null})).filter(x=>x.a!=null&&x.b!=null);
+ const best=[...R].sort((x,z)=>(z.a+z.b)-(x.a+x.b))[0],dv=[...R].sort((x,z)=>Math.abs(z.a-z.b)-Math.abs(x.a-x.b))[0];
+ const av=k=>R.reduce((s,x)=>s+x[k],0)/R.length;
+ el.innerHTML=`<div class="bil"><div class="bh"><button class="bnav" data-bm="-1" ${i?'':'disabled'} aria-label="Mois précédent">‹</button><h3>Bilan de ${MOL[m]} ${y}</h3><button class="bnav" data-bm="1" ${i<ms.length-1?'':'disabled'} aria-label="Mois suivant">›</button></div>
+ <div class="bgrid"><div><b>${L.length}</b><span>film${L.length>1?'s':''} vu${L.length>1?'s':''}</span></div><div><b>${both.length}</b><span>à deux</span></div><div><b>${Math.floor(mins/60)} h ${String(mins%60).padStart(2,'0')}</b><span>de films</span></div><div><b>${co.size}</b><span>pays</span></div></div>
+ ${best?`<p>🏆 Votre préféré : <b>${esc(best.f.t)}</b> (${fmtN((best.a+best.b)/2)})</p>`:''}
+ ${dv&&Math.abs(dv.a-dv.b)>=1?`<p>💥 Le plus clivant : <b>${esc(dv.f.t)}</b> (toi ${fmtN(dv.a)}, ${pn} ${fmtN(dv.b)})</p>`:''}
+ ${R.length>1?`<p>⚖️ Le plus sévère : <b>${av('a')<av('b')?'toi':pn}</b> (moyennes ${fmtN(Math.round(av('a')*10)/10)} contre ${fmtN(Math.round(av('b')*10)/10)})</p>`:''}
+ ${tag?`<p>🎭 L'ambiance du mois : <b>${esc(tag[0])}</b></p>`:''}
+ ${R.length?'':'<p class="sub">Notez vos films vus à deux pour débloquer votre préféré du mois.</p>'}</div>`}
+document.getElementById('bilan').addEventListener('click',e=>{const b=e.target.closest('[data-bm]');if(!b||b.disabled)return;const V=F.filter(f=>isVu(f.id));const ms=[...new Set(V.map(f=>{const d=new Date(vuTs(f.id));return d.getFullYear()*12+d.getMonth()}))].sort((a,b)=>a-b);const i=ms.indexOf(bilM)+(+b.dataset.bm);if(ms[i]!=null){bilM=ms[i];renderBilan()}});
+function renderMatchs(){const M=F.filter(f=>onAir(f)&&!isVu(f.id)&&isMatch(f.id)).sort((a,b)=>((lastS(a)||9e15)-(lastS(b)||9e15)));renderBilan();
  const evPast=f=>{const e=evOf(f);if(!e)return true;const[d,m]=e.d.split('.').map(Number);return new Date(Y,m-1,d,23,59)<new Date()};
  const LT=F.filter(f=>!isVu(f.id)&&!onAir(f)&&(isMatch(f.id)||(f.eo&&evMatch(f.eo)&&evPast(f))));
  const V=F.filter(f=>isVu(f.id)).sort((a,b)=>vuTs(b.id)-vuTs(a.id));
@@ -910,7 +988,26 @@ document.getElementById('affList').addEventListener('click',e=>{const b=e.target
  const on=b.getAttribute('aria-pressed')==='true';setVote(id,on?null:like);renderAll()});
 document.getElementById('days').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(b){pday=b.dataset.day;renderProg()}});
 const setEl=document.getElementById('settings');
-function paintSettings(){setEl.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(S[g.dataset.k])===b.dataset.v)));
+const VAPID='BPJND5bzmhFSZIZWyCIAeUUT3xVt7KSam2of9vCXwnFKaR0kLc4HMJbxT1EmOSWKsgEbLavRzL57aGc7Y-C0q4s';
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function pushOn(){try{return 'Notification' in window&&Notification.permission==='granted'&&!!localStorage.getItem('cm-push')}catch(e){return false}}
+function paintPush(){const i=document.getElementById('pushInfo'),b=document.getElementById('pushBtn');
+ if(isIOS&&!standalone){i.textContent="Sur iPhone, les notifications marchent seulement dans l'app installée : Safari › Partager › « Sur l'écran d'accueil », puis ouvre Ciné-match depuis son icône et reviens ici.";b.hidden=true;return}
+ if(!('Notification' in window)||!('serviceWorker' in navigator)||!('PushManager' in window)){i.textContent="Ce navigateur ne gère pas les notifications.";b.hidden=true;return}
+ b.hidden=false;if(Notification.permission==='denied'){i.textContent="Notifications refusées. Pour les réactiver : Réglages de l'iPhone › Notifications › Ciné-match.";b.hidden=true;return}
+ const on=pushOn();i.textContent=on?"✓ Activées sur cet appareil : une notif chaque vendredi quand le nouveau programme du Caméo est en ligne.":"Reçois une notif chaque vendredi quand le nouveau programme du Caméo est en ligne, avec le nombre de nouveaux films à swiper.";
+ b.textContent=on?'🔄 Réactiver sur cet appareil':'🔔 Activer la notif du vendredi';b.classList.toggle('pri',!on)}
+async function enablePush(){const i=document.getElementById('pushInfo');i.textContent='Activation…';
+ try{const p=await Notification.requestPermission();if(p!=='granted'){paintPush();return}
+  try{firebase.initializeApp(FBC)}catch(e){}
+  const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
+  const tok=await firebase.messaging().getToken({vapidKey:VAPID,serviceWorkerRegistration:reg});
+  if(!tok)throw new Error('pas de jeton');try{localStorage.setItem('cm-push',tok)}catch(e){}
+  const s=cp(mine());s.pt=tok;if(me)all[me]=s;else local=s;await save();paintPush();toast('🔔 Notifications activées !')}
+ catch(e){console.warn(e);i.textContent="Impossible d'activer les notifications ("+(e.message||e)+"). Réessaie depuis l'app installée."}}
+document.getElementById('pushBtn').addEventListener('click',enablePush);
+try{if(pushOn()&&window.firebase&&firebase.messaging){setTimeout(()=>{try{firebase.messaging().onMessage(m=>{const n=m.notification||m.data||{};toast((n.title?n.title+' · ':'')+(n.body||''))})}catch(e){}},3000)}}catch(e){}
+function paintSettings(){paintPush();setEl.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(S[g.dataset.k])===b.dataset.v)));
  setEl.querySelectorAll('input[data-k]').forEach(i=>i.checked=!!S[i.dataset.k]);
  const st=mine();document.getElementById('voteInfo').textContent=`Films : tu as ${Object.keys(st.films).length} « envie » et ${Object.keys(st.nope).length} « bof ».`;
  const ev=Object.values(st.ev||{});document.getElementById('evInfo').textContent=`Événements : ${ev.filter(Boolean).length} « ça me tente » et ${ev.filter(v=>!v).length} « bof ».`;
@@ -1017,7 +1114,7 @@ const NAMES={valentin:'Valentin',elisa:'Elisa'};let P='';
   document.getElementById('me').innerHTML='<span class="mechip">'+(NAMES[who]||'')+'</span>';names={...NAMES};
   try{firebase.initializeApp(FBC)}catch(e){}
   dbRef=firebase.firestore();
-  dbRef.collection(P+'/votes').onSnapshot(q=>{const nv={};q.docs.forEach(d=>{const x=d.data();if(x&&typeof x==='object')nv[d.id]={films:x.films&&typeof x.films==='object'?x.films:{},nope:x.nope&&typeof x.nope==='object'?x.nope:{},ev:x.ev&&typeof x.ev==='object'?x.ev:{},supAt:x.supAt&&typeof x.supAt==='object'?x.supAt:{},vu:x.vu&&typeof x.vu==='object'?x.vu:{}}});
+  dbRef.collection(P+'/votes').onSnapshot(q=>{const nv={};q.docs.forEach(d=>{const x=d.data();if(x&&typeof x==='object')nv[d.id]={films:x.films&&typeof x.films==='object'?x.films:{},nope:x.nope&&typeof x.nope==='object'?x.nope:{},ev:x.ev&&typeof x.ev==='object'?x.ev:{},supAt:x.supAt&&typeof x.supAt==='object'?x.supAt:{},vu:x.vu&&typeof x.vu==='object'?x.vu:{},nt:x.nt&&typeof x.nt==='object'?x.nt:{},pt:typeof x.pt==='string'?x.pt:''}});
    const firstMine=!all[me]&&!nv[me];all=nv;if(!matchInit){checkMatches();matchInit=true}
    if(firstMine&&(Object.keys(local.films).length||Object.keys(local.nope).length)){all[me]=local;save()}
    safeRender()},err=>{try{localStorage.removeItem('cm-code')}catch(e){}gate.hidden=false;document.getElementById('gCode').hidden=false;document.getElementById('gErr').textContent='Code incorrect. Vérifie le lien reçu.'})};
