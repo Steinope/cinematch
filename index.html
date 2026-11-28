@@ -74,6 +74,7 @@ section{display:none;padding:18px 0 48px}section.on{display:block}
 .c img{-webkit-user-drag:none}
 .round{transition:transform .12s}
 .evrow .th img{object-fit:cover}.evrow .evt{display:inline-block;margin-bottom:4px}
+.vuask{position:fixed;inset:0;z-index:96;background:rgba(20,10,40,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}.vuask[hidden]{display:none}.vuin{background:var(--card,#fff);color:var(--ink,#2B1B4A);border-radius:22px;padding:18px;width:min(100%,420px);box-shadow:0 10px 40px rgba(0,0,0,.35)}.vuin h4{margin:0 0 4px;font-size:18px}.vuin .sub{margin:0 0 14px}.vuin .opts{display:flex;flex-direction:column;gap:8px}.vuin .opts .btn{width:100%;justify-content:center}
 .btn.vu.on{background:var(--ok,#2E9E6A);color:#fff;border-color:transparent}
 .sched{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .srow{display:grid;grid-template-columns:72px 58px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px 10px 16px}
@@ -272,6 +273,8 @@ header{padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important}
 </style>
 </head>
 <body>
+<div id="vuAsk" class="vuask" hidden><div class="vuin" role="dialog" aria-modal="true" aria-label="Film vu"><h4></h4><p class="sub"></p><div class="opts"></div></div></div>
+
 <div id="gate" hidden><div class="gin"><div class="logo">Ciné<span>·</span>match</div><p class="sub">Votre appli ciné à deux pour le Caméo.</p>
  <div id="gCode"><label class="sub" for="codeIn">Code du couple</label><input id="codeIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Code reçu par message"><p class="sub" id="gErr"></p></div>
  <p><b>Qui es-tu ?</b></p><div class="row"><button class="btn pri" data-who="valentin">Valentin</button><button class="btn pri" data-who="elisa">Elisa</button></div></div></div>
@@ -745,7 +748,27 @@ const vuBy=id=>Object.entries(all).filter(([u,v])=>v.vu&&v.vu[id]).map(([u])=>u)
 const isVu=id=>vuBy(id).length>0;
 const vuTs=id=>Math.max(0,...Object.values(all).map(v=>(v.vu&&v.vu[id])||0),(local.vu&&local.vu[id])||0);
 const vuLbl=id=>{const w=[...new Set(vuBy(id))];return w.length>1?'Vu à deux':'Vu par '+nm(w[0])};
-async function toggleVu(id){const st=mine();const s=cp(st);if(isVu(id)){delete s.vu[id];if(dbRef){for(const u of Object.keys(all)){if(u!==me&&all[u].vu&&all[u].vu[id]){try{await dbRef.doc(P+'/votes/'+u).update({['vu.'+id]:firebase.firestore.FieldValue.delete()})}catch(e){console.warn(e)}}}}}else s.vu[id]=Date.now();if(me){all[me]=s}else local=s;await save();renderAll();if(!sheet.hidden&&sheet.dataset.fid==String(id))openSheet(id);toast(isVu(id)?'✓ Rangé dans vos films vus.':'Retiré des films vus.')}
+const partner=()=>me?(Object.keys(NAMES).find(u=>u!==me)):null;
+async function setVuFor(id,users,on){const ts=Date.now();
+ for(const u of users){if(u===me||u==='local'){const s=cp(mine());if(on)s.vu[id]=ts;else delete s.vu[id];if(me)all[me]=s;else local=s;await save()}
+  else if(dbRef){all[u]=all[u]||{films:{},nope:{},ev:{},supAt:{},vu:{}};all[u].vu={...(all[u].vu||{})};if(on)all[u].vu[id]=ts;else delete all[u].vu[id];
+   try{await dbRef.doc(P+'/votes/'+u).set({vu:{[id]:on?ts:firebase.firestore.FieldValue.delete()}},{merge:true})}catch(e){console.warn(e)}}}
+ renderAll();if(!sheet.hidden&&sheet.dataset.fid==String(id))openSheet(id)}
+function askVu(id){const f=byId[id];if(!f)return;const by=new Set(vuBy(id));const pa=partner(),pn=pa?NAMES[pa]:'ta moitié';const mineV=by.has(me||'local'),paV=pa&&by.has(pa);
+ const opts=[];
+ if(!mineV&&!paV){opts.push(['me','👁 Vu par moi']);opts.push(['both','👥 Vu à deux'])}
+ else if(mineV&&!paV){opts.push(['addp','👥 '+pn+' l\'a vu aussi']);opts.push(['off','Retirer des vus'])}
+ else if(!mineV&&paV){opts.push(['addme','👁 Moi aussi, je l\'ai vu']);opts.push(['off','Retirer des vus'])}
+ else opts.push(['off','Retirer des vus']);
+ const o=document.getElementById('vuAsk');o.querySelector('h4').textContent=f.t;o.querySelector('.sub').textContent=by.size?vuLbl(id)+'.':'Vous l\'avez vu ensemble, ou seulement toi ?';
+ o.querySelector('.opts').innerHTML=opts.map(([k,l])=>`<button class="btn${k==='off'?'':' pri'}" data-k="${k}">${l}</button>`).join('')+'<button class="btn" data-k="x">Annuler</button>';
+ o.dataset.id=id;o.hidden=false}
+document.getElementById('vuAsk').addEventListener('click',async e=>{const o=e.currentTarget;const b=e.target.closest('[data-k]');if(e.target===o){o.hidden=true;return}if(!b)return;o.hidden=true;const id=+o.dataset.id,k=b.dataset.k,pa=partner(),M=me||'local';
+ if(k==='x')return;
+ if(k==='me'||k==='addme'){await setVuFor(id,[M],true);toast('✓ Rangé dans les films vus.')}
+ if(k==='both'){await setVuFor(id,pa?[M,pa]:[M],true);toast('✓ Vu à deux, rangé dans les films vus.')}
+ if(k==='addp'&&pa){await setVuFor(id,[pa],true);toast('✓ Vu à deux.')}
+ if(k==='off'){await setVuFor(id,[...new Set([M,...vuBy(id)])],false);toast('Retiré des films vus.')}});
 function setEv(id,v){const st=mine();const s=cp(st);delete s.ev[id];if(v===true)s.ev[id]=true;if(v===false)s.ev[id]=0;if(me){all[me]=s}else local=s;save()}
 const evOn=(v,id)=>!!(v&&v.ev&&v.ev[id]);
 const evLikers=id=>Object.entries(all).filter(([u,v])=>evOn(v,id)).map(([u])=>u).concat(!me&&evOn(local,id)?['local']:[]);
@@ -829,7 +852,7 @@ const sheet=document.getElementById('sheet');
 function openSheet(fid){const f=fid?byId[fid]:queue()[0];if(!f)return;sheet.dataset.fid=fid?String(fid):'';document.getElementById('sheetBody').innerHTML=sideHtml(f);sheet.hidden=false;document.body.style.overflow='hidden';sheet.querySelector('.close').focus()}
 function closeSheet(){sheet.hidden=true;document.body.style.overflow=''}
 document.getElementById('bInfo').onclick=()=>openSheet();
-document.addEventListener('click',e=>{const b=e.target.closest('[data-vu]');if(!b)return;e.preventDefault();e.stopPropagation();toggleVu(+b.dataset.vu)},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vu]');if(!b)return;e.preventDefault();e.stopPropagation();askVu(+b.dataset.vu)},true);
 document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(!o||e.target.closest('a,button'))return;openSheet(+o.dataset.open)});
 sheet.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeSheet();const b=e.target.closest('[data-sheet]');if(b){const fid=sheet.dataset.fid;closeSheet();if(fid){setVote(+fid,b.dataset.sheet==='yes');renderAll()}else decide(b.dataset.sheet==='yes')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)closeSheet()});
