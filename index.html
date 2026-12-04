@@ -75,6 +75,11 @@ section{display:none;padding:18px 0 48px}section.on{display:block}
 .round{transition:transform .12s}
 .evrow .th img{object-fit:cover}.evrow .evt{display:inline-block;margin-bottom:4px}
 .vuask{position:fixed;inset:0;z-index:96;background:rgba(20,10,40,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}.vuask[hidden]{display:none}.vuin{background:var(--card,#fff);color:var(--ink,#2B1B4A);border-radius:22px;padding:18px;width:min(100%,420px);box-shadow:0 10px 40px rgba(0,0,0,.35)}.vuin h4{margin:0 0 4px;font-size:18px}.vuin .sub{margin:0 0 14px}.vuin .opts{display:flex;flex-direction:column;gap:8px}.vuin .opts .btn{width:100%;justify-content:center}
+.sgw{display:inline-flex;align-items:center;gap:6px;background:var(--coral);color:#fff;border-radius:12px;font-weight:700;font-size:15px;padding:4px 12px;align-self:flex-start}
+.sgst{font-size:13px;font-weight:700;color:var(--coral)}
+.sgst.ok{color:#1F9D6B}.sgst.no{color:var(--soft)}
+.vuin .sgw{margin:0 0 12px}
+#sgWrap{margin-bottom:34px}
 .urg{display:inline-block;margin:2px 0 4px;background:#FFE7C2;color:#8A4B00;border-radius:10px;font-size:12px;font-weight:700;padding:2px 8px}
 .notes{margin:10px 0 6px;display:flex;flex-direction:column;gap:6px}.note{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.note .nl{font-size:13px;font-weight:700;min-width:58px}.note .nv{font-size:13px}.nsum{font-size:13px}
 .stars{display:inline-flex;gap:2px}.st{position:relative;display:inline-block;width:24px;height:24px;background:linear-gradient(90deg,#FFB800 var(--f),rgba(140,120,175,.35) var(--f));-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 1.8l3.1 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6l-6.4 3.6 1.5-7.1L1.7 9.2l7.2-.8z'/></svg>") center/contain no-repeat;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 1.8l3.1 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6l-6.4 3.6 1.5-7.1L1.7 9.2l7.2-.8z'/></svg>") center/contain no-repeat}
@@ -283,6 +288,7 @@ header{padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important}
 </style>
 </head>
 <body>
+<div id="sgAsk" class="vuask" hidden><div class="vuin" role="dialog" aria-modal="true" aria-label="Proposer une séance"><h4></h4><p class="sub"></p><div class="sgx"></div><div class="opts"></div></div></div>
 <div id="vuAsk" class="vuask" hidden><div class="vuin" role="dialog" aria-modal="true" aria-label="Film vu"><h4></h4><p class="sub"></p><div class="opts"></div></div></div>
 
 <div id="gate" hidden><div class="gin"><div class="logo">Ciné<span>·</span>match</div><p class="sub">Votre appli ciné à deux pour le Caméo.</p>
@@ -317,6 +323,9 @@ header{padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important}
  </div>
 </section>
 <section id="v-matchs">
+ <div id="sgWrap" hidden><h2 class="sec">💌 Séances proposées</h2>
+ <p class="lede">Quand l'un de vous a vraiment envie de voir un film à une séance précise, elle s'affiche ici. Un oui, et c'est calé : il n'y a plus qu'à l'ajouter au calendrier.</p>
+ <div class="list" id="sgList"></div></div>
  <h2 class="sec">Nos matchs</h2>
  <p class="lede">Les films qui vous ont plu à tous les deux, les plus urgents en premier. Il ne reste qu'à choisir la séance.</p>
  <div class="list" id="matchList"></div>
@@ -770,7 +779,7 @@ const timesHtml=(f,only)=>{const n=new Date();if(f.eo){const e=evOf(f);if(!e)ret
 let me=null,dbRef=null,userRef=null,names={};let ownerRes;const isOwnerV=new Promise(r=>ownerRes=r);setTimeout(()=>ownerRes(false),12000);
 let all={};          // userId -> {films:{id:true}, nope:{id:true}}
 const LS='cinematch-local';
-let local={films:{},nope:{},ev:{},vu:{}};try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v&&v.films)local={films:v.films||{},nope:v.nope||{},ev:v.ev||{},supAt:v.supAt||{},vu:v.vu||{},nt:v.nt||{}}}catch(e){}
+let local={films:{},nope:{},ev:{},vu:{}};try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v&&v.films)local={films:v.films||{},nope:v.nope||{},ev:v.ev||{},supAt:v.supAt||{},vu:v.vu||{},nt:v.nt||{},sg:v.sg||{},rp:v.rp||{}}}catch(e){}
 const mine=()=>me&&all[me]?all[me]:local;
 const others=()=>Object.entries(all).filter(([u])=>u!==me);
 const supers=id=>Object.entries(all).filter(([u,v])=>v.films&&v.films[id]===2).map(([u])=>u).concat(!me&&local.films[id]===2?['local']:[]);
@@ -788,8 +797,8 @@ const isVO=f=>!/^VF|Français/.test(f.v)&&!(f.lg&&/^français$/.test(f.lg));
 const pass=f=>(S.vo==='all'||(S.vo==='vo'?isVO(f):!isVO(f)))&&(S.maxd==='0'||f.d<=+S.maxd);
 const filtOn=()=>S.vo!=='all'||S.maxd!=='0';
 
-const cp=st=>({films:{...(st.films||{})},nope:{...(st.nope||{})},ev:{...(st.ev||{})},supAt:{...(st.supAt||{})},vu:{...(st.vu||{})},nt:{...(st.nt||{})},pt:st.pt||''});
-async function save(){const st=mine();if(dbRef&&me){try{await dbRef.doc(P+'/votes/'+me).set({films:st.films,nope:st.nope,ev:st.ev||{},supAt:st.supAt||{},vu:st.vu||{},nt:st.nt||{},pt:st.pt||''})}catch(e){console.warn(e)}}else{try{localStorage.setItem(LS,JSON.stringify(local))}catch(e){}}}
+const cp=st=>({films:{...(st.films||{})},nope:{...(st.nope||{})},ev:{...(st.ev||{})},supAt:{...(st.supAt||{})},vu:{...(st.vu||{})},nt:{...(st.nt||{})},sg:{...(st.sg||{})},rp:{...(st.rp||{})},pt:st.pt||''});
+async function save(){const st=mine();if(dbRef&&me){try{await dbRef.doc(P+'/votes/'+me).set({films:st.films,nope:st.nope,ev:st.ev||{},supAt:st.supAt||{},vu:st.vu||{},nt:st.nt||{},sg:st.sg||{},rp:st.rp||{},pt:st.pt||''})}catch(e){console.warn(e)}}else{try{localStorage.setItem(LS,JSON.stringify(local))}catch(e){}}}
 const vuBy=id=>Object.entries(all).filter(([u,v])=>v.vu&&v.vu[id]).map(([u])=>u).concat(!me&&local.vu&&local.vu[id]?['local']:[]);
 const isVu=id=>vuBy(id).length>0;
 const vuTs=id=>Math.max(0,...Object.values(all).map(v=>(v.vu&&v.vu[id])||0),(local.vu&&local.vu[id])||0);
@@ -848,7 +857,7 @@ function sideHtml(f){return `<h3>${esc(f.t)} ${freshTag(f)}</h3>${orHtml(f)}<p c
  ${f.plus?`<p class="crit"><em>${f.pr!=null||!f.eo||f.yr<2026?'La critique adore':'Ce qu\'on en dit'}</em> ${esc(f.plus)}. <em>${f.pr!=null||!f.eo||f.yr<2026?'Ça divise sur':'Bémol'}</em> ${esc(f.moins)}.</p>`:''}
  ${onAir(f)&&!f.eo?'':`<p class="moment"><b>${f.eo&&evOf(f)?'Après la séance unique':'Plus au Caméo'}</b>${esc(streamTxt(f))} <a href="${jw(f)}">Où le voir (JustWatch)</a></p>`}
  <p class="moment"><b>Le moment idéal</b>${esc(f.w)}</p>
- <div class="row" style="margin-bottom:12px"><a class="btn pri" href="${yt(f)}">▶ Bande-annonce</a>${onAir(f)||evOf(f)?`<a class="btn" href="${book(f)}">Réserver</a>`:`<a class="btn" href="${jw(f)}">Streaming</a>`}<button class="btn vu${isVu(f.id)?' on':''}" data-vu="${f.id}">${isVu(f.id)?'✓ '+esc(vuLbl(f.id)):'👁 On l\'a vu'}</button></div>
+ <div class="row" style="margin-bottom:12px"><a class="btn pri" href="${yt(f)}">▶ Bande-annonce</a>${onAir(f)||evOf(f)?`<a class="btn" href="${book(f)}">Réserver</a>`:`<a class="btn" href="${jw(f)}">Streaming</a>`}${sgOn(f)?`<button class="btn" data-sg="${f.id}">💌 Proposer une séance</button>`:''}<button class="btn vu${isVu(f.id)?' on':''}" data-vu="${f.id}">${isVu(f.id)?'✓ '+esc(vuLbl(f.id)):'👁 On l\'a vu'}</button></div>
  ${isVu(f.id)?noteBlock(f):''}
  <details open><summary>${f.eo?'Synopsis et séance':'Synopsis et séances'}</summary><p>${esc(f.s)}</p><p class="sub">Avec ${esc(f.c)}</p><div class="times">${timesHtml(f)}</div></details>`}
 function renderDeck(){const q=queue();
@@ -923,7 +932,7 @@ function mCard(f,label,day){return `<article class="m"><div class="pic" data-ope
  <h4 data-open="${f.id}">${esc(f.t)}</h4>${urgTag(f)}<div class="sub">★ ${lbt(f)}${f.pr!=null?' · presse '+f.pr.toFixed(1):''} · ${dur(f.d)} · ${esc(f.v)}</div>
  ${day?'':`<div class="who">${esc(f.h)}</div>`}
  <div class="times">${timesHtml(f,day)}</div>
- <div class="row"><a class="btn pri" href="${yt(f)}">▶ Trailer</a><a class="btn" href="${book(f)}">Réserver</a><button class="btn s vu" data-vu="${f.id}">👁 Vu</button></div></div></article>`}
+ <div class="row"><a class="btn pri" href="${yt(f)}">▶ Trailer</a><a class="btn" href="${book(f)}">Réserver</a>${sgOn(f)?`<button class="btn s" data-sg="${f.id}">💌 Proposer une séance</button>`:''}<button class="btn s vu" data-vu="${f.id}">👁 Vu</button></div></div></article>`}
 function lCard(f,label){const vu=isVu(f.id);return `<article class="m"><div class="pic" data-open="${f.id}">${img(f)}${label?`<span class="heart">${esc(label)}</span>`:''}</div><div class="bd">
  <h4 data-open="${f.id}">${esc(f.t)}</h4><div class="sub">★ ${lbt(f)}${f.pr!=null?' · presse '+f.pr.toFixed(1):''} · ${dur(f.d)} · ${esc(f.o||'')}</div>
  <div class="who">${vu?(isMatch(f.id)?'♥ C\'était un match. ':'')+esc(f.h):esc(streamTxt(f))}</div>${vu?noteBlock(f):''}
@@ -959,7 +968,7 @@ function renderMatchs(){const M=F.filter(f=>onAir(f)&&!isVu(f.id)&&isMatch(f.id)
  document.getElementById('mineWrap').hidden=!MY.length;document.getElementById('mineList').innerHTML=MY.map(f=>lCard(f,st0.films[f.id]===2?'⭐ Mon coup de cœur':'♥ Mon envie')).join('');
  document.getElementById('laterWrap').hidden=!LT.length;document.getElementById('laterList').innerHTML=LT.map(f=>lCard(f,'♥ À rattraper')).join('');
  document.getElementById('vuWrap').hidden=!V.length;document.getElementById('vuList').innerHTML=V.map(f=>lCard(f,'✓ '+vuLbl(f.id))).join('');const EM=evUp().filter(e=>evMatch(e.id));
- {const nb=document.getElementById('nb');nb.textContent=M.length+EM.length;nb.hidden=!(M.length+EM.length)}
+ {const nb=document.getElementById('nb');const SW=sgItems().filter(p=>p.from!==me&&p.st==='wait').length;nb.textContent=M.length+EM.length+SW;nb.hidden=!(M.length+EM.length+SW)}
  document.getElementById('evMatchWrap').hidden=!EM.length;document.getElementById('evMatchList').innerHTML=EM.map(evMCard).join('');
  document.getElementById('matchList').innerHTML=M.length?M.map(f=>mCard(f,supers(f.id).length?'⭐ Super match':'♥ Match')).join(''):`<div class="empty">Pas encore de match. Swipez chacun de votre côté : dès que vous aimez le même film, il apparaît ici.${others().length?'':'<br><br>Ta moitié n\'a pas encore swipé : envoie-lui le lien de cette page.'}</div>`;
  const H=F.filter(f=>onAir(f)&&!isVu(f.id)&&!isMatch(f.id)&&likers(f.id).length===1&&(likers(f.id)[0]===me||likers(f.id)[0]==='local'||supers(f.id).length));
@@ -973,7 +982,7 @@ function renderProg(){document.getElementById('days').innerHTML=days.map(k=>`<bu
   <div><span class="evt" style="background:${col}">✷ ${esc(e.ty)}</span><h4>${esc(e.t)}</h4><div class="sub">${esc(e.pl)}${evRate(e)}</div>${evMatch(e.id)?'<div class="lk">♥ Match</div>':evOn(mine(),e.id)?'<div class="lk">♥ toi</div>':''}</div>
   <div class="act">${e.film&&byId[e.film]?`<button class="btn s" data-fiche="${e.film}">🎬 Fiche</button>`:''}<a class="btn s" href="cal-${e.id}.ics">📅 Calendrier</a><a class="btn s pri" href="https://www.grignoux.be/fr/evenement/${e.id}/x">Réserver</a></div></li>`}const lk=likers(f.id).map(nm);return `<li class="srow${s.dt<n?' past':''}"><div class="hr">${s.h}</div><div class="th" data-open="${f.id}"><img src="p-${f.id}.jpg" alt="" onerror="this.remove()"></div>
   <div data-open="${f.id}"><h4>${esc(f.t)}</h4><div class="sub">${dur(f.d)} · ${esc(f.v)} · ★ ${lbt(f)}${f.pr!=null?' · presse '+f.pr.toFixed(1):''}</div>${isMatch(f.id)?'<div class="lk">♥ Match</div>':supers(f.id).some(u=>u!==me)?'<div class="lk">⭐ Super like de '+esc(nm(supers(f.id).find(u=>u!==me)))+'</div>':mine().films[f.id]?'<div class="lk">♥ toi</div>':''}</div>
-  <div class="act"><a class="btn s" href="${yt(f)}">▶ Trailer</a><a class="btn s pri" href="${book(f)}">Réserver</a></div></li>`}).join('')||`<li class="empty">Aucune séance ce jour-là.</li>`}
+  <div class="act">${sgOn(f)&&s.dt>n?`<button class="btn s" data-sgp="${f.id}" data-sk="${s.k}-${s.h.replace(':','')}" aria-label="Proposer cette séance à ${esc(nm(partner()))}">💌 Proposer</button>`:''}<a class="btn s" href="${yt(f)}">▶ Trailer</a><a class="btn s pri" href="${book(f)}">Réserver</a></div></li>`}).join('')||`<li class="empty">Aucune séance ce jour-là.</li>`}
 let asort='envie';const closedD=new Set();document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.dataset.fid){if(d.open)closedD.delete(d.dataset.fid);else closedD.add(d.dataset.fid)}},true);
 function renderAff(){const st=mine();const op=new Set([...document.querySelectorAll('#affList details[open]')].map(d=>d.closest('.fc').dataset.id));
  const L=F.filter(f=>onAir(f)&&pass(f)).filter(f=>asort!=='new'||fresh(f)).sort({new:(a,b)=>(relD(b)||0)-(relD(a)||0),envie:(a,b)=>b.envie-a.envie,court:(a,b)=>a.d-b.d,az:(a,b)=>a.t.localeCompare(b.t,'fr')}[asort]);
@@ -1095,10 +1104,78 @@ function matchFx(o){o.hidden=false;
  if(!reduce){for(let i=0;i<26;i++){const h=document.createElement('i');h.textContent=i%5?'♥':'★';h.style.left=Math.random()*100+'%';h.style.fontSize=(14+Math.random()*26)+'px';h.style.animationDuration=(2.2+Math.random()*2.5)+'s';h.style.animationDelay=(Math.random()*1.2)+'s';fx.appendChild(h)}}
  try{S.vib&&navigator.vibrate&&navigator.vibrate([30,60,30,60,80])}catch(e){}
  document.getElementById('imGo').focus()}
-function closeMatch(){const o=document.getElementById('itsm');o.hidden=true;if(imQueue.length)setTimeout(()=>showMatch(imQueue.shift()),250)}
+function closeMatch(){const o=document.getElementById('itsm');o.hidden=true;if(imQueue.length)setTimeout(()=>showMatch(imQueue.shift()),250);else setTimeout(()=>sgNext(),250)}
 document.getElementById('imLater').onclick=closeMatch;
 document.getElementById('imGo').onclick=()=>{const k=document.getElementById('itsm').dataset.fid;closeMatch();if(k[0]==='e'){location.href='cal-'+k.slice(1)+'.ics';return}openSheet(+k)};
-function renderAll(){supLeft();renderDeck();renderMatchs();renderProg();renderAff();renderEvents();checkMatches()}
+/*SGJS*/
+// séances proposées (💌) : sg = mes propositions {filmId:{s:"j.m-hhmm",at}}, rp = mes réponses {filmId:{s,ok,at}}
+const sgOn=f=>!!(me&&partner()&&f&&!f.eo&&f.S.some(x=>x.dt>new Date()));
+const sgP=u=>({elisa:'partante',valentin:'partant'})[u]||'partant·e';
+const sgKey=x=>x.k+'-'+x.h.replace(':','');
+const sgSess=(f,k)=>f&&f.S.find(x=>sgKey(x)===k);
+const sgWhen=x=>`${J[x.dt.getDay()]} ${x.dt.getDate()} ${MO[x.dt.getMonth()]} à ${x.h}`;
+function sgItems(){if(!me)return[];const n=Date.now(),out=[];
+ for(const[u,v]of Object.entries(all)){for(const[id,p]of Object.entries(v.sg||{})){const f=byId[id];const x=p&&sgSess(f,p.s);if(!x||+x.dt<n-3*3600e3||isVu(+id))continue;
+  const o=Object.keys(all).find(w=>w!==u)||(u===me?partner():null);const ov=o?all[o]:null;const r=ov&&ov.rp&&ov.rp[id];const same=ov&&ov.sg&&ov.sg[id]&&ov.sg[id].s===p.s;
+  const st=same||(r&&r.s===p.s&&r.ok)?'ok':(r&&r.s===p.s&&r.ok===false)?'no':'wait';
+  if(same&&u!==me)continue;out.push({from:u,to:o,id:+id,f,x,at:p.at||0,st,rat:r&&r.at||0})}}
+ return out.sort((a,b)=>a.x.dt-b.x.dt)}
+function icsFor(f,x){const z=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');const e=t=>String(t).replace(/\\/g,'\\\\').replace(/[,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+ const en=new Date(+x.dt+((f.d||110)+15)*6e4);
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cine-match//FR','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:cinematch-s-'+f.id+'-'+sgKey(x).replace('.','')+'@'+(location.host||'cinematch'),'DTSTAMP:'+z(new Date()),'DTSTART:'+z(x.dt),'DTEND:'+z(en),
+  'SUMMARY:'+e('🎬 '+f.t+' au Caméo'),'LOCATION:'+e('Cinéma Caméo, Rue des Carmes 49, 5000 Namur'),'DESCRIPTION:'+e(f.h+'\n'+dur(f.d)+' · '+f.v+'\nRéserver : '+book(f)),'URL:'+book(f),
+  'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:'+e(f.t+' au Caméo dans 2 h'),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')+'\r\n'}
+function addCal(f,x){const ics=icsFor(f,x);
+ if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){location.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);return}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));a.download='Cinematch '+f.t.replace(/[^\p{L}\p{N} ]/gu,'').trim()+'.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}catch(e){toast('Impossible de créer le fichier calendrier.')}}
+const sgO=document.getElementById('sgAsk');
+function sgShow(title,sub,whenTxt,btns,data){sgO.querySelector('h4').textContent=title;sgO.querySelector('.sub').textContent=sub;sgO.querySelector('.sgx').innerHTML=whenTxt?`<div class="sgw">📅 ${esc(whenTxt)}</div>`:'';
+ sgO.querySelector('.opts').innerHTML=btns.map(([k,l,pri,extra])=>`<button class="btn${pri?' pri':''}" data-k="${k}"${extra||''}>${l}</button>`).join('');Object.assign(sgO.dataset,data);sgO.hidden=false}
+function sgPick(id){const f=byId[id];if(!sgOn(f))return;const n=new Date(),pn=nm(partner());const cur=mine().sg&&mine().sg[id];
+ const L=f.S.filter(x=>x.dt>n);sgShow(f.t,`Choisis la séance où tu as vraiment envie de le voir : ${pn} la verra en ouvrant Ciné-match.`,'',
+  L.map(x=>['pick','💌 '+sgWhen(x)+(cur&&cur.s===sgKey(x)?' ✓':''),false,` data-s="${sgKey(x)}"`]).concat(cur?[['cancel','Retirer ma proposition']]:[]).concat([['x','Annuler']]),{id,mode:'pick'})}
+async function sgSet(id,k){const s=cp(mine());if(k)s.sg[id]={s:k,at:Date.now()};else delete s.sg[id];all[me]=s;await save();renderAll()}
+async function sgAnswer(id,k,ok){const s=cp(mine());s.rp[id]={s:k,ok,at:Date.now()};all[me]=s;await save();renderAll()}
+function sgConfirm(id,k){const f=byId[id],x=sgSess(f,k);if(!x)return;const pn=nm(partner());
+ sgShow(f.t,`Proposer cette séance à ${pn} ?`,sgWhen(x),[['send','💌 Envoyer la proposition',true],['x','Annuler']],{id,mode:'send',s:k})}
+function sgOkBox(f,x,sub){sgShow(f.t,sub,sgWhen(x),[['cal','📅 Ajouter à mon calendrier',true],['book','🎟 Réserver au Caméo'],['x','Plus tard']],{id:f.id,mode:'ok',s:sgKey(x)})}
+sgO.addEventListener('click',async e=>{if(e.target===sgO){sgO.hidden=true;sgNext();return}const b=e.target.closest('[data-k]');if(!b)return;
+ const id=+sgO.dataset.id,f=byId[id],k=b.dataset.k,pn=nm(partner());sgO.hidden=true;
+ if(k==='pick'){sgConfirm(id,b.dataset.s);return}
+ if(k==='send'){const x=sgSess(f,sgO.dataset.s);await sgSet(id,sgO.dataset.s);sgShow(f.t,`💌 Envoyé ! ${pn} la verra en ouvrant Ciné-match. Sa réponse s'affichera ici.`,x?sgWhen(x):'',[['cal','📅 L\'ajouter déjà à mon calendrier'],['x','OK',true]],{id,mode:'ok',s:sgO.dataset.s});return}
+ if(k==='cancel'){await sgSet(id,null);toast('Proposition retirée.')}
+ if(k==='yes'||k==='no'){await sgAnswer(id,sgO.dataset.s,k==='yes');if(k==='yes'){const x=sgSess(f,sgO.dataset.s);if(x){sgOkBox(f,x,'🎉 C\'est calé ! Tu veux l\'ajouter à ton calendrier ?');return}}else toast(`OK, ${pn} saura que cette séance ne t'arrange pas.`)}
+ if(k==='cal'){const x=sgSess(f,sgO.dataset.s);if(x)addCal(f,x)}
+ if(k==='book')location.href=book(f);
+ sgNext()});
+function sgCard(p){const pn=nm(p.from===me?p.to:p.from),mineP=p.from===me;
+ const st=p.st==='ok'?`<div class="sgst ok">✓ C'est calé, vous y allez tous les deux !</div>`:p.st==='no'?(mineP?`<div class="sgst no">${esc(pn)} n'est pas dispo à cette séance.</div>`:`<div class="sgst no">Tu as dit que cette séance ne t'arrangeait pas.</div>`):(mineP?`<div class="sgst">⏳ En attente de la réponse de ${esc(pn)}</div>`:`<div class="sgst">💌 ${esc(pn)} a vraiment envie de le voir à cette séance</div>`);
+ const k=sgKey(p.x);let act;
+ if(p.st==='ok')act=`<button class="btn pri" data-sgcal="${p.id}" data-sk="${k}">📅 Ajouter au calendrier</button><a class="btn" href="${book(p.f)}">Réserver</a>`;
+ else if(!mineP&&p.st==='wait')act=`<button class="btn pri" data-sga="yes" data-id="${p.id}" data-sk="${k}">✓ Je suis ${sgP(me)}</button><button class="btn" data-sga="no" data-id="${p.id}" data-sk="${k}">Pas dispo</button>`;
+ else if(mineP)act=`<button class="btn" data-sg="${p.id}">${p.st==='no'?'💌 Proposer une autre séance':'Changer de séance'}</button>`;
+ else act=`<button class="btn" data-sga="yes" data-id="${p.id}" data-sk="${k}">Finalement, je suis ${sgP(me)}</button>`;
+ return `<article class="m"><div class="pic" data-open="${p.id}">${img(p.f)}<span class="heart">${mineP?'💌 Ta proposition':'💌 De '+esc(pn)}</span></div><div class="bd">
+ <h4 data-open="${p.id}">${esc(p.f.t)}</h4><div class="sgw">📅 ${esc(sgWhen(p.x))}</div>${st}
+ <div class="sub">★ ${lbt(p.f)}${p.f.pr!=null?' · presse '+p.f.pr.toFixed(1):''} · ${dur(p.f.d)} · ${esc(p.f.v)}</div>
+ <div class="row">${act}</div></div></article>`}
+function renderSg(){const L=sgItems();document.getElementById('sgWrap').hidden=!L.length;document.getElementById('sgList').innerHTML=L.map(sgCard).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sg],[data-sgp],[data-sga],[data-sgcal]');if(!b)return;e.preventDefault();e.stopPropagation();
+ if(b.dataset.sg)sgPick(+b.dataset.sg);
+ else if(b.dataset.sgp)sgConfirm(+b.dataset.sgp,b.dataset.sk);
+ else if(b.dataset.sgcal){const f=byId[b.dataset.sgcal],x=sgSess(f,b.dataset.sk);if(x)addCal(f,x)}
+ else if(b.dataset.sga){const id=+b.dataset.id,f=byId[id],k=b.dataset.sk,ok=b.dataset.sga==='yes';sgAnswer(id,k,ok).then(()=>{if(ok){const x=sgSess(f,k);if(x)sgOkBox(f,x,'🎉 C\'est calé ! Tu veux l\'ajouter à ton calendrier ?')}else toast(`OK, ${nm(partner())} saura que cette séance ne t'arrange pas.`)})}},true);
+const SGSEEN='cm-sgseen';let sgSeen=new Set();try{sgSeen=new Set(JSON.parse(localStorage.getItem(SGSEEN)||'[]'))}catch(e){}
+let sgQ=[];
+function sgNext(){if(!sgO.hidden||!document.getElementById('itsm').hidden||!sgQ.length)return;const p=sgQ.shift(),pn=nm(p.from===me?p.to:p.from);
+ if(p.from!==me)sgShow(p.f.t,`💌 ${pn} a vraiment envie de voir ce film avec toi à cette séance :`,sgWhen(p.x),[['yes','✓ Je suis '+sgP(me),true],['no','Pas dispo'],['x','Je réponds plus tard']],{id:p.id,mode:'ask',s:sgKey(p.x)});
+ else sgOkBox(p.f,p.x,`🎉 ${pn} est ${sgP(p.from===me?p.to:p.from)} ! Tu veux l'ajouter à ton calendrier ?`)}
+function checkSg(){if(!me||!matchInit)return;const L=sgItems();let ch=false;
+ for(const p of L){const key=p.from!==me&&p.st==='wait'?'in:'+p.id+':'+sgKey(p.x)+':'+p.at:p.from===me&&p.st==='ok'?'ok:'+p.id+':'+sgKey(p.x)+':'+p.rat:p.from===me&&p.st==='no'?'no:'+p.id+':'+sgKey(p.x)+':'+p.rat:null;
+  if(!key||sgSeen.has(key))continue;sgSeen.add(key);ch=true;if(key[0]==='n')toast(`${nm(p.to)} n'est pas dispo pour ${p.f.t} (${sgWhen(p.x)}).`);else sgQ.push(p)}
+ if(ch){try{localStorage.setItem(SGSEEN,JSON.stringify([...sgSeen].slice(-200)))}catch(e){}}
+ sgNext()}
+function renderAll(){supLeft();renderDeck();renderMatchs();renderSg();renderProg();renderAff();renderEvents();checkMatches();checkSg()}
 addEventListener('hashchange',route);route();renderAll();
 
 
@@ -1113,7 +1190,7 @@ const NAMES={valentin:'Valentin',elisa:'Elisa'};let P='';
   document.getElementById('me').innerHTML='<span class="mechip">'+(NAMES[who]||'')+'</span>';names={...NAMES};
   try{firebase.initializeApp(FBC)}catch(e){}
   dbRef=firebase.firestore();
-  dbRef.collection(P+'/votes').onSnapshot(q=>{const nv={};q.docs.forEach(d=>{const x=d.data();if(x&&typeof x==='object')nv[d.id]={films:x.films&&typeof x.films==='object'?x.films:{},nope:x.nope&&typeof x.nope==='object'?x.nope:{},ev:x.ev&&typeof x.ev==='object'?x.ev:{},supAt:x.supAt&&typeof x.supAt==='object'?x.supAt:{},vu:x.vu&&typeof x.vu==='object'?x.vu:{},nt:x.nt&&typeof x.nt==='object'?x.nt:{},pt:typeof x.pt==='string'?x.pt:''}});
+  dbRef.collection(P+'/votes').onSnapshot(q=>{const nv={};q.docs.forEach(d=>{const x=d.data();if(x&&typeof x==='object')nv[d.id]={films:x.films&&typeof x.films==='object'?x.films:{},nope:x.nope&&typeof x.nope==='object'?x.nope:{},ev:x.ev&&typeof x.ev==='object'?x.ev:{},supAt:x.supAt&&typeof x.supAt==='object'?x.supAt:{},vu:x.vu&&typeof x.vu==='object'?x.vu:{},nt:x.nt&&typeof x.nt==='object'?x.nt:{},sg:x.sg&&typeof x.sg==='object'?x.sg:{},rp:x.rp&&typeof x.rp==='object'?x.rp:{},pt:typeof x.pt==='string'?x.pt:''}});
    const firstMine=!all[me]&&!nv[me];all=nv;if(!matchInit){checkMatches();matchInit=true}
    if(firstMine&&(Object.keys(local.films).length||Object.keys(local.nope).length)){all[me]=local;save()}
    safeRender()},err=>{try{localStorage.removeItem('cm-code')}catch(e){}gate.hidden=false;document.getElementById('gCode').hidden=false;document.getElementById('gErr').textContent='Code incorrect. Vérifie le lien reçu.'})};
