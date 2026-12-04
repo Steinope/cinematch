@@ -1,4 +1,4 @@
-const C='cm-v13';
+const C='cm-v14';
 try{importScripts('https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js','https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js');
  firebase.initializeApp({apiKey:"AIzaSyDHHJLDM89nYmvF4rJlNRt5dPAOnbqWnY4",authDomain:"cinematch-634ce.firebaseapp.com",projectId:"cinematch-634ce",storageBucket:"cinematch-634ce.firebasestorage.app",messagingSenderId:"611751049355",appId:"1:611751049355:web:8929ec4deadad259fbfc8e"});
  firebase.messaging().onBackgroundMessage(p=>{if(p.notification)return;const d=p.data||{};return self.registration.showNotification(d.title||'Ciné-match',{body:d.body||'',icon:'icon-192.png',badge:'icon-192.png',data:{url:d.url||'./'}})});
