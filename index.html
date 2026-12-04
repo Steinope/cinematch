@@ -390,7 +390,7 @@ header{padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important}
  <label class="tg"><span><b>Afficher l'aide « ← Bof · Envie → »</b><i>Sur la première carte</i></span><input type="checkbox" data-k="hint"></label>
  <h3 class="st" style="margin-top:22px">Notifications</h3>
  <p class="sub" id="pushInfo"></p>
- <div class="danger"><button class="btn pri" id="pushBtn">🔔 Activer la notif du vendredi</button></div>
+ <div class="danger"><button class="btn pri" id="pushBtn">🔔 Activer la notif du mardi</button></div>
  <h3 class="st" style="margin-top:22px">Recommencer</h3>
  <p class="sub" id="voteInfo"></p>
  <div class="danger"><button class="btn" id="resetMine">Effacer mes likes de films</button><button class="btn" id="resetAll" hidden>Effacer nos likes de films à tous les deux</button></div>
@@ -1003,8 +1003,8 @@ function paintPush(){const i=document.getElementById('pushInfo'),b=document.getE
  if(isIOS&&!standalone){i.textContent="Sur iPhone, les notifications marchent seulement dans l'app installée : Safari › Partager › « Sur l'écran d'accueil », puis ouvre Ciné-match depuis son icône et reviens ici.";b.hidden=true;return}
  if(!('Notification' in window)||!('serviceWorker' in navigator)||!('PushManager' in window)){i.textContent="Ce navigateur ne gère pas les notifications.";b.hidden=true;return}
  b.hidden=false;if(Notification.permission==='denied'){i.textContent="Notifications refusées. Pour les réactiver : Réglages de l'iPhone › Notifications › Ciné-match.";b.hidden=true;return}
- const on=pushOn();i.textContent=on?"✓ Activées sur cet appareil : une notif chaque vendredi quand le nouveau programme du Caméo est en ligne.":"Reçois une notif chaque vendredi quand le nouveau programme du Caméo est en ligne, avec le nombre de nouveaux films à swiper.";
- b.textContent=on?'🔄 Réactiver sur cet appareil':'🔔 Activer la notif du vendredi';b.classList.toggle('pri',!on)}
+ const on=pushOn();i.textContent=on?"✓ Activées sur cet appareil : une notif chaque mardi quand le nouveau programme du Caméo est en ligne.":"Reçois une notif chaque mardi quand le nouveau programme du Caméo est en ligne, avec le nombre de nouveaux films à swiper.";
+ b.textContent=on?'🔄 Réactiver sur cet appareil':'🔔 Activer la notif du mardi';b.classList.toggle('pri',!on)}
 async function enablePush(){const i=document.getElementById('pushInfo');i.textContent='Activation…';
  try{const p=await Notification.requestPermission();if(p!=='granted'){paintPush();return}
   try{firebase.initializeApp(FBC)}catch(e){}
@@ -1130,7 +1130,7 @@ async function addCal(f,x){const u=calUrl(f,x);
  // fichier .ics hébergé (comme cal-{id}.ics des événements) : seul moyen fiable d'ouvrir « Ajouter au calendrier » sur iPhone, y compris dans l'appli installée
  try{const r=await fetch(u,{method:'HEAD',cache:'no-store'});if(r.ok){location.href=u;return}}catch(e){}
  const ics=icsFor(f,x);
- if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){toast('Fichier calendrier pas encore prêt pour cette séance : réessaie après la mise à jour de vendredi.');return}
+ if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){toast('Fichier calendrier pas encore prêt pour cette séance : réessaie après la mise à jour de mardi.');return}
  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));a.download='Cinematch '+f.t.replace(/[^\p{L}\p{N} ]/gu,'').trim()+'.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}catch(e){toast('Impossible de créer le fichier calendrier.')}}
 const sgO=document.getElementById('sgAsk');
 function sgShow(title,sub,whenTxt,btns,data){sgO.querySelector('h4').textContent=title;sgO.querySelector('.sub').textContent=sub;sgO.querySelector('.sgx').innerHTML=whenTxt?`<div class="sgw">📅 ${esc(whenTxt)}</div>`:'';
