@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3377-8-12-2045@steinope.github.io
+DTSTAMP:20261204T085706Z
+DTSTART:20261208T194500Z
+DTEND:20261208T212700Z
+SUMMARY:🎬 Talking to Men Who Have Sex au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Des hommes se confient sur leur sexualité : le documentaire qui fait parler en sortant.\n1 h 27 · Français\nRéserver : https://www.grignoux.be/fr/film/3377/x
+URL:https://www.grignoux.be/fr/film/3377/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Talking to Men Who Have Sex au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

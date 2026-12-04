@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3346-4-12-1415@steinope.github.io
+DTSTAMP:20261204T085706Z
+DTSTART:20261204T131500Z
+DTEND:20261204T150000Z
+SUMMARY:🎬 Du fioul dans les artères au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Un routier français\, un routier polonais\, et une histoire d'amour sur les autoroutes d'Europe.\n1 h 30 · VO s.-t.\nRéserver : https://www.grignoux.be/fr/film/3346/x
+URL:https://www.grignoux.be/fr/film/3346/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Du fioul dans les artères au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

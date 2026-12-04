@@ -1125,12 +1125,17 @@ function icsFor(f,x){const z=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\
  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cine-match//FR','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:cinematch-s-'+f.id+'-'+sgKey(x).replace('.','')+'@'+(location.host||'cinematch'),'DTSTAMP:'+z(new Date()),'DTSTART:'+z(x.dt),'DTEND:'+z(en),
   'SUMMARY:'+e('🎬 '+f.t+' au Caméo'),'LOCATION:'+e('Cinéma Caméo, Rue des Carmes 49, 5000 Namur'),'DESCRIPTION:'+e(f.h+'\n'+dur(f.d)+' · '+f.v+'\nRéserver : '+book(f)),'URL:'+book(f),
   'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:'+e(f.t+' au Caméo dans 2 h'),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')+'\r\n'}
-function addCal(f,x){const ics=icsFor(f,x);
- if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){location.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);return}
+const calUrl=(f,x)=>'s-'+f.id+'-'+x.k.replace('.','-')+'-'+x.h.replace(':','')+'.ics';
+async function addCal(f,x){const u=calUrl(f,x);
+ // fichier .ics hébergé (comme cal-{id}.ics des événements) : seul moyen fiable d'ouvrir « Ajouter au calendrier » sur iPhone, y compris dans l'appli installée
+ try{const r=await fetch(u,{method:'HEAD',cache:'no-store'});if(r.ok){location.href=u;return}}catch(e){}
+ const ics=icsFor(f,x);
+ if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){toast('Fichier calendrier pas encore prêt pour cette séance : réessaie après la mise à jour de vendredi.');return}
  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));a.download='Cinematch '+f.t.replace(/[^\p{L}\p{N} ]/gu,'').trim()+'.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}catch(e){toast('Impossible de créer le fichier calendrier.')}}
 const sgO=document.getElementById('sgAsk');
 function sgShow(title,sub,whenTxt,btns,data){sgO.querySelector('h4').textContent=title;sgO.querySelector('.sub').textContent=sub;sgO.querySelector('.sgx').innerHTML=whenTxt?`<div class="sgw">📅 ${esc(whenTxt)}</div>`:'';
- sgO.querySelector('.opts').innerHTML=btns.map(([k,l,pri,extra])=>`<button class="btn${pri?' pri':''}" data-k="${k}"${extra||''}>${l}</button>`).join('');Object.assign(sgO.dataset,data);sgO.hidden=false}
+ const cf=byId[data.id],cx=data.s&&sgSess(cf,data.s);
+ sgO.querySelector('.opts').innerHTML=btns.map(([k,l,pri,extra])=>k==='cal'&&cx?`<a class="btn${pri?' pri':''}" data-k="calink" href="${calUrl(cf,cx)}">${l}</a>`:`<button class="btn${pri?' pri':''}" data-k="${k}"${extra||''}>${l}</button>`).join('');Object.assign(sgO.dataset,data);sgO.hidden=false}
 function sgPick(id){const f=byId[id];if(!sgOn(f))return;const n=new Date(),pn=nm(partner());const cur=mine().sg&&mine().sg[id];
  const L=f.S.filter(x=>x.dt>n);sgShow(f.t,`Choisis la séance où tu as vraiment envie de le voir : ${pn} la verra en ouvrant Ciné-match.`,'',
   L.map(x=>['pick','💌 '+sgWhen(x)+(cur&&cur.s===sgKey(x)?' ✓':''),false,` data-s="${sgKey(x)}"`]).concat(cur?[['cancel','Retirer ma proposition']]:[]).concat([['x','Annuler']]),{id,mode:'pick'})}
@@ -1151,7 +1156,7 @@ sgO.addEventListener('click',async e=>{if(e.target===sgO){sgO.hidden=true;sgNext
 function sgCard(p){const pn=nm(p.from===me?p.to:p.from),mineP=p.from===me;
  const st=p.st==='ok'?`<div class="sgst ok">✓ C'est calé, vous y allez tous les deux !</div>`:p.st==='no'?(mineP?`<div class="sgst no">${esc(pn)} n'est pas dispo à cette séance.</div>`:`<div class="sgst no">Tu as dit que cette séance ne t'arrangeait pas.</div>`):(mineP?`<div class="sgst">⏳ En attente de la réponse de ${esc(pn)}</div>`:`<div class="sgst">💌 ${esc(pn)} a vraiment envie de le voir à cette séance</div>`);
  const k=sgKey(p.x);let act;
- if(p.st==='ok')act=`<button class="btn pri" data-sgcal="${p.id}" data-sk="${k}">📅 Ajouter au calendrier</button><a class="btn" href="${book(p.f)}">Réserver</a>`;
+ if(p.st==='ok')act=`<a class="btn pri" href="${calUrl(p.f,p.x)}">📅 Ajouter au calendrier</a><a class="btn" href="${book(p.f)}">Réserver</a>`;
  else if(!mineP&&p.st==='wait')act=`<button class="btn pri" data-sga="yes" data-id="${p.id}" data-sk="${k}">✓ Je suis ${sgP(me)}</button><button class="btn" data-sga="no" data-id="${p.id}" data-sk="${k}">Pas dispo</button>`;
  else if(mineP)act=`<button class="btn" data-sg="${p.id}">${p.st==='no'?'💌 Proposer une autre séance':'Changer de séance'}</button>`;
  else act=`<button class="btn" data-sga="yes" data-id="${p.id}" data-sk="${k}">Finalement, je suis ${sgP(me)}</button>`;

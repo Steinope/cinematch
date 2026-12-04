@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3328-8-12-2030@steinope.github.io
+DTSTAMP:20261204T085706Z
+DTSTART:20261208T193000Z
+DTEND:20261208T215900Z
+SUMMARY:🎬 Le Faux Soir au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:1943 : des résistants belges impriment un faux numéro du Soir pour ridiculiser l'occupant. Histoire vraie.\n2 h 14 · VF\nRéserver : https://www.grignoux.be/fr/film/3328/x
+URL:https://www.grignoux.be/fr/film/3328/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Le Faux Soir au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

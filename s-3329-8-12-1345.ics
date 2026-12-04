@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3329-8-12-1345@steinope.github.io
+DTSTAMP:20261204T085706Z
+DTSTART:20261208T124500Z
+DTEND:20261208T145400Z
+SUMMARY:🎬 Demain je tombe amoureux au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Luchini\, prof de lettres tout juste retraité et largué\, doit appliquer ses propres leçons d'amour.\n1 h 54 · VF\nRéserver : https://www.grignoux.be/fr/film/3329/x
+URL:https://www.grignoux.be/fr/film/3329/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Demain je tombe amoureux au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR
