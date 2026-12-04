@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3300-7-12-1945@steinope.github.io
+DTSTAMP:20261204T085706Z
+DTSTART:20261207T184500Z
+DTEND:20261207T212500Z
+SUMMARY:🎬 La Gradiva au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Un voyage scolaire à Naples\, Pompéi\, et des ados submergés par le désir et la colère.\n2 h 25 · VO s.-t.\nRéserver : https://www.grignoux.be/fr/film/3300/x
+URL:https://www.grignoux.be/fr/film/3300/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:La Gradiva au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

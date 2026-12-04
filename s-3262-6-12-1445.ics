@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3262-6-12-1445@steinope.github.io
+DTSTAMP:20261204T085706Z
+DTSTART:20261206T134500Z
+DTEND:20261206T153000Z
+SUMMARY:🎬 Le Mystère Lucy Lost au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Une fillette aux pouvoirs étranges\, une île qui la rejette : un conte animé qui fait penser à Miyazaki.\n1 h 30 · VF\nRéserver : https://www.grignoux.be/fr/film/3262/x
+URL:https://www.grignoux.be/fr/film/3262/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Le Mystère Lucy Lost au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

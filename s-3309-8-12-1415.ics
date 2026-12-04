@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3309-8-12-1415@steinope.github.io
+DTSTAMP:20261204T085706Z
+DTSTART:20261208T131500Z
+DTEND:20261208T150500Z
+SUMMARY:🎬 Quelques mots d'amour au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Une ado de Sarcelles part à la recherche d'un père qu'elle n'a jamais connu. Hafsia Herzi\, bouleversante.\n1 h 35 · VF\nRéserver : https://www.grignoux.be/fr/film/3309/x
+URL:https://www.grignoux.be/fr/film/3309/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Quelques mots d'amour au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

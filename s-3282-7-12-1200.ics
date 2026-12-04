@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3282-7-12-1200@steinope.github.io
+DTSTAMP:20261204T085706Z
+DTSTART:20261207T110000Z
+DTEND:20261207T131700Z
+SUMMARY:🎬 Club Kid au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Un roi de la nuit new-yorkaise découvre qu'il a un fils de 10 ans. La fête est finie… ou pas.\n2 h 02 · VO s.-t.\nRéserver : https://www.grignoux.be/fr/film/3282/x
+URL:https://www.grignoux.be/fr/film/3282/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Club Kid au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

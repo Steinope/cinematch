@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3269-5-12-1600@steinope.github.io
+DTSTAMP:20261204T085706Z
+DTSTART:20261205T150000Z
+DTEND:20261205T164500Z
+SUMMARY:🎬 Le Corset au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Un garçon de 11 ans enfermé dans un corset transforme sa contrainte en force. Une petite merveille en aquarelle.\n1 h 30 · VF\nRéserver : https://www.grignoux.be/fr/film/3269/x
+URL:https://www.grignoux.be/fr/film/3269/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Le Corset au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

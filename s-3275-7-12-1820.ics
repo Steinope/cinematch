@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3275-7-12-1820@steinope.github.io
+DTSTAMP:20261204T085706Z
+DTSTART:20261207T172000Z
+DTEND:20261207T191900Z
+SUMMARY:🎬 15/18 au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Un service de pédopsychiatrie\, des ados à vif et des soignants qui tiennent bon.\n1 h 44 · VF\nRéserver : https://www.grignoux.be/fr/film/3275/x
+URL:https://www.grignoux.be/fr/film/3275/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:15/18 au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

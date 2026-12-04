@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3292-7-12-1630@steinope.github.io
+DTSTAMP:20261204T085706Z
+DTSTART:20261207T153000Z
+DTEND:20261207T171700Z
+SUMMARY:🎬 Heysel 85 au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:29 mai 1985\, Bruxelles : la catastrophe du Heysel racontée de l'intérieur.\n1 h 32 · Multilingue\nRéserver : https://www.grignoux.be/fr/film/3292/x
+URL:https://www.grignoux.be/fr/film/3292/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Heysel 85 au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

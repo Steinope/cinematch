@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3295-8-12-1830@steinope.github.io
+DTSTAMP:20261204T085706Z
+DTSTART:20261208T173000Z
+DTEND:20261208T191200Z
+SUMMARY:🎬 Jupiter au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Un président fraîchement élu\, un ultimatum nucléaire\, un bunker sous l'Élysée.\n1 h 27 · VF\nRéserver : https://www.grignoux.be/fr/film/3295/x
+URL:https://www.grignoux.be/fr/film/3295/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Jupiter au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3294-8-12-1600@steinope.github.io
+DTSTAMP:20261204T085706Z
+DTSTART:20261208T150000Z
+DTEND:20261208T165000Z
+SUMMARY:🎬 Il faut brûler Maman au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Des croque-morts en grève\, une mère à incinérer : Dupontel en mode humour noir.\n1 h 35 · VF\nRéserver : https://www.grignoux.be/fr/film/3294/x
+URL:https://www.grignoux.be/fr/film/3294/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Il faut brûler Maman au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR
