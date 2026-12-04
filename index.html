@@ -857,7 +857,7 @@ function sideHtml(f){return `<h3>${esc(f.t)} ${freshTag(f)}</h3>${orHtml(f)}<p c
  ${f.plus?`<p class="crit"><em>${f.pr!=null||!f.eo||f.yr<2026?'La critique adore':'Ce qu\'on en dit'}</em> ${esc(f.plus)}. <em>${f.pr!=null||!f.eo||f.yr<2026?'Ça divise sur':'Bémol'}</em> ${esc(f.moins)}.</p>`:''}
  ${onAir(f)&&!f.eo?'':`<p class="moment"><b>${f.eo&&evOf(f)?'Après la séance unique':'Plus au Caméo'}</b>${esc(streamTxt(f))} <a href="${jw(f)}">Où le voir (JustWatch)</a></p>`}
  <p class="moment"><b>Le moment idéal</b>${esc(f.w)}</p>
- <div class="row" style="margin-bottom:12px"><a class="btn pri" href="${yt(f)}">▶ Bande-annonce</a>${onAir(f)||evOf(f)?`<a class="btn" href="${book(f)}">Réserver</a>`:`<a class="btn" href="${jw(f)}">Streaming</a>`}${sgOn(f)?`<button class="btn" data-sg="${f.id}">💌 Proposer une séance</button>`:''}<button class="btn vu${isVu(f.id)?' on':''}" data-vu="${f.id}">${isVu(f.id)?'✓ '+esc(vuLbl(f.id)):'👁 On l\'a vu'}</button></div>
+ <div class="row" style="margin-bottom:12px"><a class="btn pri" href="${yt(f)}">▶ Bande-annonce</a>${onAir(f)||evOf(f)?'':`<a class="btn" href="${jw(f)}">Streaming</a>`}${sgOn(f)?`<button class="btn" data-sg="${f.id}">💌 Proposer une séance</button>`:''}<button class="btn vu${isVu(f.id)?' on':''}" data-vu="${f.id}">${isVu(f.id)?'✓ '+esc(vuLbl(f.id)):'👁 On l\'a vu'}</button></div>
  ${isVu(f.id)?noteBlock(f):''}
  <details open><summary>${f.eo?'Synopsis et séance':'Synopsis et séances'}</summary><p>${esc(f.s)}</p><p class="sub">Avec ${esc(f.c)}</p><div class="times">${timesHtml(f)}</div></details>`}
 function renderDeck(){const q=queue();
@@ -932,7 +932,7 @@ function mCard(f,label,day){return `<article class="m"><div class="pic" data-ope
  <h4 data-open="${f.id}">${esc(f.t)}</h4>${urgTag(f)}<div class="sub">★ ${lbt(f)}${f.pr!=null?' · presse '+f.pr.toFixed(1):''} · ${dur(f.d)} · ${esc(f.v)}</div>
  ${day?'':`<div class="who">${esc(f.h)}</div>`}
  <div class="times">${timesHtml(f,day)}</div>
- <div class="row"><a class="btn pri" href="${yt(f)}">▶ Trailer</a><a class="btn" href="${book(f)}">Réserver</a>${sgOn(f)?`<button class="btn s" data-sg="${f.id}">💌 Proposer une séance</button>`:''}<button class="btn s vu" data-vu="${f.id}">👁 Vu</button></div></div></article>`}
+ <div class="row"><a class="btn pri" href="${yt(f)}">▶ Trailer</a>${sgOn(f)?`<button class="btn s" data-sg="${f.id}">💌 Proposer une séance</button>`:''}<button class="btn s vu" data-vu="${f.id}">👁 Vu</button></div></div></article>`}
 function lCard(f,label){const vu=isVu(f.id);return `<article class="m"><div class="pic" data-open="${f.id}">${img(f)}${label?`<span class="heart">${esc(label)}</span>`:''}</div><div class="bd">
  <h4 data-open="${f.id}">${esc(f.t)}</h4><div class="sub">★ ${lbt(f)}${f.pr!=null?' · presse '+f.pr.toFixed(1):''} · ${dur(f.d)} · ${esc(f.o||'')}</div>
  <div class="who">${vu?(isMatch(f.id)?'♥ C\'était un match. ':'')+esc(f.h):esc(streamTxt(f))}</div>${vu?noteBlock(f):''}
@@ -941,7 +941,7 @@ function evMCard(e){const col=EVK[e.k]?.[1]||'#6C4CF1';return `<article class="e
   <div class="evp"${e.film&&byId[e.film]?` data-open="${e.film}"`:''}><img src="e-${e.id}.jpg" alt=""></div>
   <div class="evb"><span class="evt" style="background:${col}">${esc(e.ty)}</span><span class="evt" style="background:var(--coral)">♥ Match</span>
    <h4>${esc(e.t)}</h4><div class="sub">${e.h} · ${esc(e.pl)}${evRate(e)}</div>
-   <div class="row"><a class="btn s cal" href="cal-${e.id}.ics">📅 Au calendrier</a><a class="btn s pri" href="https://www.grignoux.be/fr/evenement/${e.id}/x">Infos & réservation</a>${e.film&&byId[e.film]?`<button class="btn s" data-fiche="${e.film}">🎬 Fiche du film</button>`:''}</div></div></article>`}
+   <div class="row"><a class="btn s cal" href="cal-${e.id}.ics">📅 Au calendrier</a><a class="btn s pri" href="https://www.grignoux.be/fr/evenement/${e.id}/x">Infos</a>${e.film&&byId[e.film]?`<button class="btn s" data-fiche="${e.film}">🎬 Fiche du film</button>`:''}</div></div></article>`}
 let bilM=null;const MOL=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 function renderBilan(){const el=document.getElementById('bilan');const V=F.filter(f=>isVu(f.id));if(!V.length){el.innerHTML='';return}
  const key=d=>d.getFullYear()*12+d.getMonth();const ms=[...new Set(V.map(f=>key(new Date(vuTs(f.id)))))].sort((a,b)=>a-b);
@@ -980,9 +980,9 @@ function renderProg(){document.getElementById('days').innerHTML=days.map(k=>`<bu
  const E=F.filter(pass).flatMap(f=>f.S.filter(s=>s.k===pday&&!(S.hidepast&&s.dt<new Date())).map(s=>({f,s}))).concat(evUp().filter(e=>evKey(e.d)===pday&&!(S.hidepast&&e.dt<n)).map(e=>({e,s:{dt:e.dt,h:e.h}}))).sort((a,b)=>a.s.dt-b.s.dt);
  document.getElementById('progList').innerHTML=E.map(({f,s,e})=>{if(e){const col=EVK[e.k]?.[1]||'#6C4CF1';return `<li class="srow evrow${s.dt<n?' past':''}"><div class="hr">${s.h}</div><div class="th"${e.film&&byId[e.film]?` data-open="${e.film}"`:''}><img src="e-${e.id}.jpg" alt="" onerror="this.remove()"></div>
   <div><span class="evt" style="background:${col}">✷ ${esc(e.ty)}</span><h4>${esc(e.t)}</h4><div class="sub">${esc(e.pl)}${evRate(e)}</div>${evMatch(e.id)?'<div class="lk">♥ Match</div>':evOn(mine(),e.id)?'<div class="lk">♥ toi</div>':''}</div>
-  <div class="act">${e.film&&byId[e.film]?`<button class="btn s" data-fiche="${e.film}">🎬 Fiche</button>`:''}<a class="btn s" href="cal-${e.id}.ics">📅 Calendrier</a><a class="btn s pri" href="https://www.grignoux.be/fr/evenement/${e.id}/x">Réserver</a></div></li>`}const lk=likers(f.id).map(nm);return `<li class="srow${s.dt<n?' past':''}"><div class="hr">${s.h}</div><div class="th" data-open="${f.id}"><img src="p-${f.id}.jpg" alt="" onerror="this.remove()"></div>
+  <div class="act">${e.film&&byId[e.film]?`<button class="btn s" data-fiche="${e.film}">🎬 Fiche</button>`:''}<a class="btn s" href="cal-${e.id}.ics">📅 Calendrier</a><a class="btn s pri" href="https://www.grignoux.be/fr/evenement/${e.id}/x">Infos</a></div></li>`}const lk=likers(f.id).map(nm);return `<li class="srow${s.dt<n?' past':''}"><div class="hr">${s.h}</div><div class="th" data-open="${f.id}"><img src="p-${f.id}.jpg" alt="" onerror="this.remove()"></div>
   <div data-open="${f.id}"><h4>${esc(f.t)}</h4><div class="sub">${dur(f.d)} · ${esc(f.v)} · ★ ${lbt(f)}${f.pr!=null?' · presse '+f.pr.toFixed(1):''}</div>${isMatch(f.id)?'<div class="lk">♥ Match</div>':supers(f.id).some(u=>u!==me)?'<div class="lk">⭐ Super like de '+esc(nm(supers(f.id).find(u=>u!==me)))+'</div>':mine().films[f.id]?'<div class="lk">♥ toi</div>':''}</div>
-  <div class="act">${sgOn(f)&&s.dt>n?`<button class="btn s" data-sgp="${f.id}" data-sk="${s.k}-${s.h.replace(':','')}" aria-label="Proposer cette séance à ${esc(nm(partner()))}">💌 Proposer</button>`:''}<a class="btn s" href="${yt(f)}">▶ Trailer</a><a class="btn s pri" href="${book(f)}">Réserver</a></div></li>`}).join('')||`<li class="empty">Aucune séance ce jour-là.</li>`}
+  <div class="act">${sgOn(f)&&s.dt>n?`<button class="btn s" data-sgp="${f.id}" data-sk="${s.k}-${s.h.replace(':','')}" aria-label="Proposer cette séance à ${esc(nm(partner()))}">💌 Proposer</button>`:''}<a class="btn s" href="${yt(f)}">▶ Trailer</a></div></li>`}).join('')||`<li class="empty">Aucune séance ce jour-là.</li>`}
 let asort='envie';const closedD=new Set();document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.dataset.fid){if(d.open)closedD.delete(d.dataset.fid);else closedD.add(d.dataset.fid)}},true);
 function renderAff(){const st=mine();const op=new Set([...document.querySelectorAll('#affList details[open]')].map(d=>d.closest('.fc').dataset.id));
  const L=F.filter(f=>onAir(f)&&pass(f)).filter(f=>asort!=='new'||fresh(f)).sort({new:(a,b)=>(relD(b)||0)-(relD(a)||0),envie:(a,b)=>b.envie-a.envie,court:(a,b)=>a.d-b.d,az:(a,b)=>a.t.localeCompare(b.t,'fr')}[asort]);
@@ -1047,7 +1047,7 @@ function evCardHtml(e,back){const col=EVK[e.k]?.[1]||'#6C4CF1';const fm=e.film&&
  <div class="ov"><div class="pill"><span style="background:${col};color:#fff">${esc(e.ty)}</span><span>${evWhen(e)}</span>${fm?`<span>★ ${lbt(fm)}</span>${fm.pr!=null?`<span>Presse ${fm.pr.toFixed(1)}</span>`:''}<span>${dur(fm.d)}</span>`:''}</div>
  <h2>${esc(e.t)}</h2>${fm?orHtml(fm):''}<p>${esc(fm?fm.h:e.b)}</p></div></div></div>`}
 function evSideHtml(e){const col=EVK[e.k]?.[1]||'#6C4CF1';const fm=e.film&&byId[e.film];if(fm)return `<p class="hook" style="margin-bottom:6px"><span class="evt" style="background:${col}">${esc(e.ty)}</span> ${evWhen(e)} · ${esc(e.pl)}</p><p class="sub" style="margin:0 0 10px">${esc(e.b)}</p><div class="row" style="margin-bottom:14px"><a class="btn" href="cal-${e.id}.ics">📅 Au calendrier</a></div>`+sideHtml(fm);return `<h3>${esc(e.t)}</h3><p class="hook"><span class="evt" style="background:${col}">${esc(e.ty)}</span> ${evWhen(e)} · ${esc(e.pl)}</p><p>${esc(e.b)}</p>
- <div class="row" style="margin-bottom:12px"><a class="btn pri" href="https://www.grignoux.be/fr/evenement/${e.id}/x">Infos & réservation</a><a class="btn" href="cal-${e.id}.ics">📅 Au calendrier</a>${e.film&&byId[e.film]?`<button class="btn" data-open="${e.film}">Voir la fiche du film</button>`:''}</div>`}
+ <div class="row" style="margin-bottom:12px"><a class="btn pri" href="https://www.grignoux.be/fr/evenement/${e.id}/x">Infos</a><a class="btn" href="cal-${e.id}.ics">📅 Au calendrier</a>${e.film&&byId[e.film]?`<button class="btn" data-open="${e.film}">Voir la fiche du film</button>`:''}</div>`}
 function renderEvDeck(){const q=evQueue(),tt=evUp().length;
  document.getElementById('evCount').innerHTML=q.length?`${tt-q.length+1} / ${tt} · ← bof · ça me tente →`:'';
  document.getElementById('eNo').style.visibility=document.getElementById('eYes').style.visibility=q.length?'visible':'hidden';
@@ -1072,7 +1072,7 @@ function renderEvents(){const n=new Date(),st=mine();renderEvDeck();
   <div class="evb"><span class="evt" style="background:${col}">${esc(e.ty)}</span>${both?'<span class="evt" style="background:var(--coral)">♥ Partants tous les deux</span>':''}
    <h4>${esc(e.t)}</h4><div class="sub">${e.h} · ${esc(e.pl)}${evRate(e)}</div><p>${esc(e.b)}</p>
    ${who.length&&!both?`<div class="who">♥ ${who.length>1?'Vous êtes partants tous les deux':(who[0]===me||who[0]==='local'?'Tu es partant·e':esc(nm(who[0]))+' est partant·e')}</div>`:''}
-   <div class="row"><button class="btn s evgo${mineOn?' on':''}" data-ev="${e.id}" aria-pressed="${mineOn}">${mineOn?'♥ Partant·e':'♡ Ça me tente'}</button><a class="btn s cal" href="cal-${e.id}.ics">📅 Au calendrier</a><a class="btn s pri" href="https://www.grignoux.be/fr/evenement/${e.id}/x">Infos & réservation</a>${e.film&&byId[e.film]?`<button class="btn s" data-fiche="${e.film}">🎬 Fiche du film</button>`:''}</div></div></article>`}).join('')||`<div class="empty">Aucun événement à venir dans cette catégorie.</div>`}
+   <div class="row"><button class="btn s evgo${mineOn?' on':''}" data-ev="${e.id}" aria-pressed="${mineOn}">${mineOn?'♥ Partant·e':'♡ Ça me tente'}</button><a class="btn s cal" href="cal-${e.id}.ics">📅 Au calendrier</a><a class="btn s pri" href="https://www.grignoux.be/fr/evenement/${e.id}/x">Infos</a>${e.film&&byId[e.film]?`<button class="btn s" data-fiche="${e.film}">🎬 Fiche du film</button>`:''}</div></div></article>`}).join('')||`<div class="empty">Aucun événement à venir dans cette catégorie.</div>`}
 document.getElementById('evChips').addEventListener('click',e=>{const b=e.target.closest('[data-evk]');if(b){evk=b.dataset.evk;renderEvents()}});
 document.getElementById('evList').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!b)return;const id=+b.dataset.ev;setEv(id,evOn(mine(),id)?null:true);renderAll()});
 function route(){const h=(location.hash||'#swiper').slice(1);const v=['swiper','matchs','programme','affiche','events'].includes(h)?h:'swiper';
@@ -1123,7 +1123,7 @@ function sgItems(){if(!me)return[];const n=Date.now(),out=[];
 function icsFor(f,x){const z=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');const e=t=>String(t).replace(/\\/g,'\\\\').replace(/[,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');
  const en=new Date(+x.dt+((f.d||110)+15)*6e4);
  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cine-match//FR','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:cinematch-s-'+f.id+'-'+sgKey(x).replace('.','')+'@'+(location.host||'cinematch'),'DTSTAMP:'+z(new Date()),'DTSTART:'+z(x.dt),'DTEND:'+z(en),
-  'SUMMARY:'+e('🎬 '+f.t+' au Caméo'),'LOCATION:'+e('Cinéma Caméo, Rue des Carmes 49, 5000 Namur'),'DESCRIPTION:'+e(f.h+'\n'+dur(f.d)+' · '+f.v+'\nRéserver : '+book(f)),'URL:'+book(f),
+  'SUMMARY:'+e('🎬 '+f.t+' au Caméo'),'LOCATION:'+e('Cinéma Caméo, Rue des Carmes 49, 5000 Namur'),'DESCRIPTION:'+e(f.h+'\n'+dur(f.d)+' · '+f.v+'\nFiche du film : '+book(f)),'URL:'+book(f),
   'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:'+e(f.t+' au Caméo dans 2 h'),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')+'\r\n'}
 const calUrl=(f,x)=>'s-'+f.id+'-'+x.k.replace('.','-')+'-'+x.h.replace(':','')+'.ics';
 async function addCal(f,x){const u=calUrl(f,x);
@@ -1143,7 +1143,7 @@ async function sgSet(id,k){const s=cp(mine());if(k)s.sg[id]={s:k,at:Date.now()};
 async function sgAnswer(id,k,ok){const s=cp(mine());s.rp[id]={s:k,ok,at:Date.now()};all[me]=s;await save();renderAll()}
 function sgConfirm(id,k){const f=byId[id],x=sgSess(f,k);if(!x)return;const pn=nm(partner());
  sgShow(f.t,`Proposer cette séance à ${pn} ?`,sgWhen(x),[['send','💌 Envoyer la proposition',true],['x','Annuler']],{id,mode:'send',s:k})}
-function sgOkBox(f,x,sub){sgShow(f.t,sub,sgWhen(x),[['cal','📅 Ajouter à mon calendrier',true],['book','🎟 Réserver au Caméo'],['x','Plus tard']],{id:f.id,mode:'ok',s:sgKey(x)})}
+function sgOkBox(f,x,sub){sgShow(f.t,sub,sgWhen(x),[['cal','📅 Ajouter à mon calendrier',true],['x','Plus tard']],{id:f.id,mode:'ok',s:sgKey(x)})}
 sgO.addEventListener('click',async e=>{if(e.target===sgO){sgO.hidden=true;sgNext();return}const b=e.target.closest('[data-k]');if(!b)return;
  const id=+sgO.dataset.id,f=byId[id],k=b.dataset.k,pn=nm(partner());sgO.hidden=true;
  if(k==='pick'){sgConfirm(id,b.dataset.s);return}
@@ -1156,7 +1156,7 @@ sgO.addEventListener('click',async e=>{if(e.target===sgO){sgO.hidden=true;sgNext
 function sgCard(p){const pn=nm(p.from===me?p.to:p.from),mineP=p.from===me;
  const st=p.st==='ok'?`<div class="sgst ok">✓ C'est calé, vous y allez tous les deux !</div>`:p.st==='no'?(mineP?`<div class="sgst no">${esc(pn)} n'est pas dispo à cette séance.</div>`:`<div class="sgst no">Tu as dit que cette séance ne t'arrangeait pas.</div>`):(mineP?`<div class="sgst">⏳ En attente de la réponse de ${esc(pn)}</div>`:`<div class="sgst">💌 ${esc(pn)} a vraiment envie de le voir à cette séance</div>`);
  const k=sgKey(p.x);let act;
- if(p.st==='ok')act=`<a class="btn pri" href="${calUrl(p.f,p.x)}">📅 Ajouter au calendrier</a><a class="btn" href="${book(p.f)}">Réserver</a>`;
+ if(p.st==='ok')act=`<a class="btn pri" href="${calUrl(p.f,p.x)}">📅 Ajouter au calendrier</a>`;
  else if(!mineP&&p.st==='wait')act=`<button class="btn pri" data-sga="yes" data-id="${p.id}" data-sk="${k}">✓ Je suis ${sgP(me)}</button><button class="btn" data-sga="no" data-id="${p.id}" data-sk="${k}">Pas dispo</button>`;
  else if(mineP)act=`<button class="btn" data-sg="${p.id}">${p.st==='no'?'💌 Proposer une autre séance':'Changer de séance'}</button>`;
  else act=`<button class="btn" data-sga="yes" data-id="${p.id}" data-sk="${k}">Finalement, je suis ${sgP(me)}</button>`;
