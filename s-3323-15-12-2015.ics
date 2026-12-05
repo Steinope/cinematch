@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3323-15-12-2015@steinope.github.io
+DTSTAMP:20261205T084911Z
+DTSTART:20261215T191500Z
+DTEND:20261215T212800Z
+SUMMARY:🎬 Wild Horse Nine au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Deux agents de la CIA sur l'île de Pâques en 1973 : McDonagh en roue libre.\n1 h 58 · VO s.-t.\nRéserver : https://www.grignoux.be/fr/film/3323/x
+URL:https://www.grignoux.be/fr/film/3323/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Wild Horse Nine au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

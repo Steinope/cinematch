@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3313-15-12-1400@steinope.github.io
+DTSTAMP:20261205T084911Z
+DTSTART:20261215T130000Z
+DTEND:20261215T163000Z
+SUMMARY:🎬 Soudain au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Une maison de retraite\, une amitié inattendue\, et trois heures qui passent comme un souffle.\n3 h 15 · VO s.-t.\nRéserver : https://www.grignoux.be/fr/film/3313/x
+URL:https://www.grignoux.be/fr/film/3313/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Soudain au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

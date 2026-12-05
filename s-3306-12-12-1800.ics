@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3306-12-12-1800@steinope.github.io
+DTSTAMP:20261205T084911Z
+DTSTART:20261212T170000Z
+DTEND:20261212T193500Z
+SUMMARY:🎬 Minotaure au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Russie\, 2022 : un patron modèle voit son monde se fissurer. Glaçant.\n2 h 20 · VO s.-t.\nRéserver : https://www.grignoux.be/fr/film/3306/x
+URL:https://www.grignoux.be/fr/film/3306/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Minotaure au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

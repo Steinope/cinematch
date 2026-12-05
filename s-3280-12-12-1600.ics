@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3280-12-12-1600@steinope.github.io
+DTSTAMP:20261205T084911Z
+DTSTART:20261212T150000Z
+DTEND:20261212T164700Z
+SUMMARY:🎬 Camembert au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Rencontrer la belle-famille… pendant leur partie annuelle de Trivial Pursuit.\n1 h 32 · VF\nRéserver : https://www.grignoux.be/fr/film/3280/x
+URL:https://www.grignoux.be/fr/film/3280/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Camembert au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR
