@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3339-9-12-1530@steinope.github.io
+DTSTAMP:20261205T084911Z
+DTSTART:20261209T143000Z
+DTEND:20261209T161100Z
+SUMMARY:🎬 Astérix : Le Royaume de Nubie au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Tout le village redevenu bébé\, Astérix et Obélix partent en Nubie chercher le remède.\n1 h 26 · VF\nRéserver : https://www.grignoux.be/fr/film/3339/x
+URL:https://www.grignoux.be/fr/film/3339/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Astérix : Le Royaume de Nubie au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

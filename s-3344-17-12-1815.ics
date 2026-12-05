@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3344-17-12-1815@steinope.github.io
+DTSTAMP:20261205T084911Z
+DTSTART:20261217T171500Z
+DTEND:20261217T190000Z
+SUMMARY:🎬 Claude au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:À 76 ans\, viré par sa quatrième femme\, il s'installe en garde alternée… chez ses enfants.\n1 h 30 · VF\nRéserver : https://www.grignoux.be/fr/film/3344/x
+URL:https://www.grignoux.be/fr/film/3344/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Claude au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

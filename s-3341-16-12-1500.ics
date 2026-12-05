@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3341-16-12-1500@steinope.github.io
+DTSTAMP:20261205T084911Z
+DTSTART:20261216T140000Z
+DTEND:20261216T160400Z
+SUMMARY:🎬 Billie à la croisée des mondes au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Une ado se découvre des pouvoirs : l'animation de fin d'année\, magique et familiale.\n1 h 49 · VF\nRéserver : https://www.grignoux.be/fr/film/3341/x
+URL:https://www.grignoux.be/fr/film/3341/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Billie à la croisée des mondes au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

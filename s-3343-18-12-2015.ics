@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3343-18-12-2015@steinope.github.io
+DTSTAMP:20261205T084911Z
+DTSTART:20261218T191500Z
+DTEND:20261218T214900Z
+SUMMARY:🎬 Changer l'eau des fleurs au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Une garde-cimetière\, un policier et des secrets enfouis : Jeunet adapte le best-seller de Valérie Perrin.\n2 h 19 · VF\nRéserver : https://www.grignoux.be/fr/film/3343/x
+URL:https://www.grignoux.be/fr/film/3343/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Changer l'eau des fleurs au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

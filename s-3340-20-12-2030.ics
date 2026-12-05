@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3340-20-12-2030@steinope.github.io
+DTSTAMP:20261205T084911Z
+DTSTART:20261220T193000Z
+DTEND:20261220T223000Z
+SUMMARY:🎬 Avengers : Doomsday au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Robert Downey Jr. revient… en Docteur Fatalis\, face à cinq équipes de super-héros réunies.\n2 h 45 · VO s.-t.\nRéserver : https://www.grignoux.be/fr/film/3340/x
+URL:https://www.grignoux.be/fr/film/3340/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Avengers : Doomsday au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR
