@@ -341,6 +341,46 @@ img{image-rendering:auto}
  .shero{height:240px}.shero .spo{height:212px}
 }
 @media(max-width:380px){.srow .act{flex-wrap:nowrap!important}.srow .act .btn.s{padding:0 9px;font-size:12.5px}.m{grid-template-columns:100px minmax(0,1fr)!important}.srow{grid-template-columns:44px 50px minmax(0,1fr)!important}.srow .th{width:50px!important}}
+
+/* ===== Séances groupées par jour + cartes compactes ===== */
+.sx{display:flex;flex-direction:column;gap:6px}
+.sxd{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px;align-items:start}
+.sxd>b{font-size:13px;font-weight:700;padding-top:6px;white-space:nowrap;color:var(--ink)}
+.sxd>span{display:flex;flex-wrap:wrap;gap:5px}
+.sx .t{font:600 14px/1 Inter,sans-serif;padding:7px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;min-width:56px;text-align:center}
+.sx button.t:active{background:var(--coral);border-color:var(--coral);color:#fff}
+.sxm>summary{font-size:13px;font-weight:700;color:var(--violet);min-height:34px;padding-left:94px}
+.sxm>summary::after{content:none!important}
+.sxm[open]>summary{display:none}
+.sxm .sxd{margin-top:6px}
+.sxh{font-size:12.5px;color:var(--soft);margin:8px 0 0}
+.sxn{margin:0}
+.sxw{background:var(--tint);border-radius:16px;padding:12px 12px 12px;margin:0 0 14px}
+.sxw h5{margin:0 0 8px;font:700 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.6px;color:var(--soft)}
+.qa{margin:0 0 12px;gap:6px}.qa .btn.s{min-height:38px;padding:0 13px}
+/* carte de match : en-tête affiche + infos, séances et actions sur toute la largeur */
+.m{grid-template-columns:96px minmax(0,1fr)!important;align-items:start}
+.m .pic{align-self:start}
+.m .bd{padding:12px 12px 8px;gap:5px}
+.m .who{font-size:13px;line-height:1.35}
+.mf{grid-column:1/-1;padding:10px 12px 12px;display:flex;flex-direction:column;gap:10px;border-top:1.5px dashed color-mix(in srgb,var(--line) 35%,transparent)}
+.mf>.times{display:flex;flex-wrap:wrap;gap:6px}
+.mact{gap:6px;flex-wrap:nowrap}.mact .btn.s{min-height:36px;padding:0 12px;font-size:13.5px}
+.mact .btn.s.pri{box-shadow:none}
+/* fiche : actions Bof/Envie toujours accessibles */
+.sheet-in .acts2{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom));margin:16px -18px calc(-24px - env(safe-area-inset-bottom));padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1.5px solid color-mix(in srgb,var(--line) 25%,transparent);z-index:4}
+.sheet-in details>summary{font-size:15px}
+/* événements : boutons plus compacts */
+.ev .row{gap:6px}.ev .btn.s{min-height:34px;padding:0 11px;font-size:13px}
+@media(max-width:820px){
+ .m{grid-template-columns:88px minmax(0,1fr)!important}
+ .m h4{font-size:17px}
+ .sxd{grid-template-columns:78px minmax(0,1fr)}
+ .sxm>summary{padding-left:86px}
+ .side .sxw{margin-top:4px}
+}
+@media(max-width:380px){.sxd{grid-template-columns:70px minmax(0,1fr)}.sxm>summary{padding-left:0}.sx .t{min-width:50px;padding:7px 8px}.mact .btn.s{padding:0 9px;font-size:12.5px}}
+#sgList .row{flex-wrap:nowrap;gap:6px}#sgList .row .btn{min-height:38px;padding:0 13px;font-size:14px}
 </style>
 </head>
 <body>
@@ -380,7 +420,7 @@ img{image-rendering:auto}
 </section>
 <section id="v-matchs">
  <div id="sgWrap" hidden><h2 class="sec">💌 Séances proposées</h2>
- <p class="lede">Quand l'un de vous a vraiment envie de voir un film à une séance précise, elle s'affiche ici. Un oui, et c'est calé : il n'y a plus qu'à l'ajouter au calendrier.</p>
+ <p class="lede">Les séances précises que l'un de vous a vraiment envie de voir. Un oui, et c'est calé.</p>
  <div class="list" id="sgList"></div></div>
  <h2 class="sec">Nos matchs</h2>
  <p class="lede">Les films qui vous ont plu à tous les deux, les plus urgents en premier. Il ne reste qu'à choisir la séance.</p>
@@ -884,6 +924,13 @@ const evOf=f=>f.eo?EV.find(e=>e.id===f.eo):null;
 const img=f=>`<img src="p-${f.id}.jpg" loading="lazy" decoding="async" alt="Affiche de ${esc(f.t)}" onerror="this.remove()">`;
 const timesHtml=(f,only)=>{const n=new Date();if(f.eo){const e=evOf(f);if(!e)return '<span class="sub">Séance unique passée.</span>';const[d,m]=e.d.split('.').map(Number);const dt=new Date(Y,m-1,d);return `<a class="t" href="${book(f)}"><i>${J[dt.getDay()]} ${d} ${MO[m-1]}</i>${e.h}</a><span class="sub" style="align-self:center">séance unique · ${esc(e.ty)}</span>`}return f.S.filter(s=>!only||s.k===only).filter(s=>s.dt>n||(only&&!S.hidepast)).map(s=>`<a class="t${s.dt<n?' past':''}" href="${book(f)}">${only?'':`<i>${dl(s.k)}</i>`}${s.h}</a>`).join('')||'<span class="sub">Plus de séance prévue.</span>'};
 
+const dayLbl=dt=>{const t=new Date();t.setHours(0,0,0,0);const d=new Date(dt);d.setHours(0,0,0,0);const k=Math.round((d-t)/864e5);return k===0?"Aujourd'hui":k===1?'Demain':J[dt.getDay()]+' '+dt.getDate()+(dt.getMonth()!==t.getMonth()?' '+MO[dt.getMonth()]:'')};
+function seancesHtml(f,maxDays,hint){if(f.eo)return `<div class="times">${timesHtml(f)}</div>`;const n=new Date();const L=f.S.filter(s=>s.dt>n);if(!L.length)return '<p class="sub sxn">Plus de séance prévue.</p>';
+ const days=[];L.forEach(s=>{let d=days.find(x=>x.k===s.k);if(!d){d={k:s.k,dt:s.dt,L:[]};days.push(d)}d.L.push(s)});
+ const can=sgOn(f);const row=d=>`<div class="sxd"><b>${dayLbl(d.dt)}</b><span>${d.L.map(s=>can?`<button class="t" data-sgp="${f.id}" data-sk="${s.k}-${s.h.replace(':','')}" aria-label="Proposer la séance de ${s.h}">${s.h}</button>`:`<a class="t" href="${book(f)}">${s.h}</a>`).join('')}</span></div>`;
+ const a=days.slice(0,maxDays||3),b=days.slice(maxDays||3);const nb=b.reduce((x,d)=>x+d.L.length,0);
+ return `<div class="sx">${a.map(row).join('')}${b.length?`<details class="sxm"><summary>+ ${nb} séance${nb>1?'s':''} jusqu'au ${b.at(-1).dt.getDate()} ${MO[b.at(-1).dt.getMonth()]}</summary>${b.map(row).join('')}</details>`:''}</div>${can&&hint?`<p class="sxh">💌 Touchez une heure pour la proposer à ${esc(nm(partner()))}.</p>`:''}`}
+
 // état
 let me=null,dbRef=null,userRef=null,names={};let ownerRes;const isOwnerV=new Promise(r=>ownerRes=r);setTimeout(()=>ownerRes(false),12000);
 let all={};          // userId -> {films:{id:true}, nope:{id:true}}
@@ -962,13 +1009,15 @@ function cardHtml(f,back){const lk=others().filter(([u,v])=>v.films&&v.films[f.i
  </div>`}
 function sideHtml(f){return `<h3>${esc(f.t)} ${freshTag(f)}</h3>${orHtml(f)}<p class="hook">${esc(f.h)}</p>
  <div class="scores"><a class="sc" href="${lbUrl(f)}"><b>${lbt(f)}</b><span>${f.lb!=null?'Letterboxd · '+esc(f.lbn)+' notes':'Pas encore noté sur Letterboxd'}</span></a>${f.pr!=null?`<div class="sc"><b>${f.pr.toFixed(1)}</b><span>Presse · ${f.prn} critiques</span></div>`:`<div class="sc"><b>–</b><span>Pas encore de note presse</span></div>`}</div>
+ <div class="row qa"><a class="btn s pri" href="${yt(f)}">▶ Bande-annonce</a>${onAir(f)||evOf(f)?'':`<a class="btn s" href="${jw(f)}">Streaming</a>`}${sgOn(f)?`<button class="btn s" data-sg="${f.id}">💌 Proposer</button>`:''}<button class="btn s vu${isVu(f.id)?' on':''}" data-vu="${f.id}">${isVu(f.id)?'✓ '+esc(vuLbl(f.id)):'👁 Vu'}</button></div>
+ ${onAir(f)||evOf(f)?`<div class="sxw"><h5>${f.eo?'Séance unique':'Prochaines séances'}</h5>${seancesHtml(f,4,true)}</div>`:''}
  <div class="tags">${f.m.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>${castHtml(f)}
  ${f.plus?`<p class="crit"><em>${f.pr!=null||!f.eo||f.yr<2026?'La critique adore':'Ce qu\'on en dit'}</em> ${esc(f.plus)}. <em>${f.pr!=null||!f.eo||f.yr<2026?'Ça divise sur':'Bémol'}</em> ${esc(f.moins)}.</p>`:''}
  ${onAir(f)&&!f.eo?'':`<p class="moment"><b>${f.eo&&evOf(f)?'Après la séance unique':'Plus au Caméo'}</b>${esc(streamTxt(f))} <a href="${jw(f)}">Où le voir (JustWatch)</a></p>`}
  <p class="moment"><b>Le moment idéal</b>${esc(f.w)}</p>
- <div class="row" style="margin-bottom:12px"><a class="btn pri" href="${yt(f)}">▶ Bande-annonce</a>${onAir(f)||evOf(f)?'':`<a class="btn" href="${jw(f)}">Streaming</a>`}${sgOn(f)?`<button class="btn" data-sg="${f.id}">💌 Proposer une séance</button>`:''}<button class="btn vu${isVu(f.id)?' on':''}" data-vu="${f.id}">${isVu(f.id)?'✓ '+esc(vuLbl(f.id)):'👁 On l\'a vu'}</button></div>
+
  ${isVu(f.id)?noteBlock(f):''}
- <details open><summary>${f.eo?'Synopsis et séance':'Synopsis et séances'}</summary><p>${esc(f.s)}</p><p class="sub">Avec ${esc(f.c)}</p><div class="times">${timesHtml(f)}</div></details>`}
+ <details open><summary>Synopsis</summary><p>${esc(f.s)}</p><p class="sub">Avec ${esc(f.c)}</p></details>`}
 function renderDeck(){const q=queue();
  {const tt=F.filter(f=>onAir(f)&&!isVu(f.id)&&pass(f)).length,done=tt-q.length;const nn=q.filter(f=>fresh(f)).length;document.getElementById('count').innerHTML=q.length?`${nn?`<span class="nwc">✨ ${nn} nouveauté${nn>1?'s':''} à swiper</span> `:''}${done+1} / ${tt} · ← bof · ↑ waouh · envie →${filtOn()?'<span class="filt">· filtres actifs</span>':''}`:''}
  document.getElementById('acts').style.visibility=q.length?'visible':'hidden';
@@ -1039,9 +1088,9 @@ document.addEventListener('keydown',e=>{if(location.hash&&location.hash!=='#swip
 // matchs
 function mCard(f,label,day){return `<article class="m"><div class="pic" data-open="${f.id}">${img(f)}${label?`<span class="heart">${esc(label)}</span>`:''}</div><div class="bd">
  <h4 data-open="${f.id}">${esc(f.t)}</h4>${urgTag(f)}<div class="sub">★ ${lbt(f)}${f.pr!=null?' · presse '+f.pr.toFixed(1):''} · ${dur(f.d)} · ${esc(f.v)}</div>
- ${day?'':`<div class="who">${esc(f.h)}</div>`}
- <div class="times">${timesHtml(f,day)}</div>
- <div class="row"><a class="btn pri" href="${yt(f)}">▶ Trailer</a>${sgOn(f)?`<button class="btn s" data-sg="${f.id}">💌 Proposer une séance</button>`:''}<button class="btn s vu" data-vu="${f.id}">👁 Vu</button></div></div></article>`}
+ ${day?'':`<div class="who">${esc(f.h)}</div>`}</div>
+ <div class="mf">${day?`<div class="times">${timesHtml(f,day)}</div>`:seancesHtml(f,2)}
+ <div class="row mact"><a class="btn s pri" href="${yt(f)}">▶ Trailer</a>${sgOn(f)?`<button class="btn s" data-sg="${f.id}">💌 Proposer</button>`:''}<button class="btn s vu" data-vu="${f.id}">👁 Vu</button></div></div></article>`}
 function lCard(f,label){const vu=isVu(f.id);return `<article class="m"><div class="pic" data-open="${f.id}">${img(f)}${label?`<span class="heart">${esc(label)}</span>`:''}</div><div class="bd">
  <h4 data-open="${f.id}">${esc(f.t)}</h4><div class="sub">★ ${lbt(f)}${f.pr!=null?' · presse '+f.pr.toFixed(1):''} · ${dur(f.d)} · ${esc(f.o||'')}</div>
  <div class="who">${vu?(isMatch(f.id)?'♥ C\'était un match. ':'')+esc(f.h):esc(streamTxt(f))}</div>${vu?noteBlock(f):''}
