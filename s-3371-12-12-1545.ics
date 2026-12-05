@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3371-12-12-1545@steinope.github.io
+DTSTAMP:20261205T084911Z
+DTSTART:20261212T144500Z
+DTEND:20261212T171200Z
+SUMMARY:🎬 Wildwood : La Prophétie de la forêt (VF) au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Le nouveau studio Laika (Coraline) : une forêt magique\, des corbeaux ravisseurs et une animation image par image à tomber.\n2 h 12 · VF\nRéserver : https://www.grignoux.be/fr/film/3371/x
+URL:https://www.grignoux.be/fr/film/3371/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Wildwood : La Prophétie de la forêt (VF) au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR
