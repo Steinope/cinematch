@@ -317,9 +317,11 @@ img{image-rendering:auto}
  /* barre d'onglets du bas */
  nav.tabs{box-shadow:0 -6px 20px rgba(27,18,48,.10)}
  nav.tabs a{padding:0!important}
- nav.tabs a span{display:block;max-width:100%;overflow:hidden;text-overflow:clip;white-space:nowrap;font-size:10.5px;letter-spacing:-.25px}
+ nav.tabs a span:not(.badge){display:block;max-width:100%;overflow:hidden;text-overflow:clip;white-space:nowrap;font-size:10.5px;letter-spacing:-.25px}
  nav.tabs a[aria-current=page]{background:var(--tint)}
- nav.tabs a[aria-current=page] span{font-weight:700}
+ nav.tabs a[aria-current=page] span:not(.badge){font-weight:700}
+ nav.tabs .badge{display:inline-flex!important;align-items:center;justify-content:center;position:absolute;top:3px;left:calc(50% + 7px);min-width:22px;height:22px;padding:0 6px;margin:0;border-radius:11px;font:700 11.5px/1 Inter,sans-serif;letter-spacing:0;border:2px solid var(--card);box-sizing:border-box}
+ nav.tabs .badge[hidden]{display:none!important}
  /* pile : laisser respirer le compteur au-dessus de la barre */
  .deck{height:calc(100svh - 258px - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px))!important}
  .count{font-size:13px}
