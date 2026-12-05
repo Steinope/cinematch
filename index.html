@@ -393,6 +393,27 @@ img{image-rendering:auto}
  .srow .act{grid-area:act;grid-column:auto!important;margin-top:4px}
 }
 @media(max-width:380px){.srow{grid-template-columns:72px minmax(0,1fr)!important}.srow .th{width:72px!important}}
+
+/* « On se fait une toile ? » */
+.tn{background:linear-gradient(150deg,var(--violet),var(--coral));color:#fff;border-radius:22px;padding:14px 14px 12px;margin:0 0 26px;box-shadow:0 4px 0 var(--line)}
+.tn:empty{display:none}
+.tnh{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
+.tnh h2{margin:0;font:700 24px/1.1 Fraunces,serif;color:#fff}
+.tnm{display:flex;gap:4px;background:rgba(255,255,255,.18);padding:4px;border-radius:14px}
+.tnm button{flex:1;border:0;background:transparent;color:#fff;font:600 14px Inter,sans-serif;min-height:36px;border-radius:10px;cursor:pointer}
+.tnm button[aria-pressed=true]{background:#fff;color:#2B1B4A}
+.tnr{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;background:var(--card);color:var(--ink);border-radius:14px;padding:8px;margin-top:8px}
+.tnp{border-radius:8px;overflow:hidden;background:#0e0a18;align-self:start}.tnp img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover}
+.tnb{display:flex;flex-direction:column;gap:4px;min-width:0}
+.tnt{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.tnt b{font:700 16px/1.15 Fraunces,serif}
+.tng{font:700 11px Inter,sans-serif;background:var(--coral);color:#fff;border-radius:10px;padding:2px 7px;white-space:nowrap}
+.tnb .sub{font-size:12.5px}
+.tns{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.tnc{display:inline-flex;align-items:baseline;gap:5px;font:500 13px Inter,sans-serif;border:1.5px solid var(--line);border-radius:10px;padding:6px 9px;background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none}
+.tnc b{font-size:15px}.tnc i{font-style:normal;color:var(--soft);font-size:12px}
+button.tnc:active{background:var(--coral);border-color:var(--coral);color:#fff}button.tnc:active i{color:#fff}
+.tne{margin:4px 0 0;font-size:14px;font-weight:600;color:#fff}
+.tn .sxh{color:rgba(255,255,255,.85);margin-top:10px}
 </style>
 </head>
 <body>
@@ -431,6 +452,7 @@ img{image-rendering:auto}
  </div>
 </section>
 <section id="v-matchs">
+ <div id="tonight" class="tn"></div>
  <div id="sgWrap" hidden><h2 class="sec">💌 Séances proposées</h2>
  <p class="lede">Les séances précises que l'un de vous a vraiment envie de voir. Un oui, et c'est calé.</p>
  <div class="list" id="sgList"></div></div>
@@ -1130,7 +1152,38 @@ function renderBilan(){const el=document.getElementById('bilan');const V=F.filte
  ${tag?`<p>🎭 L'ambiance du mois : <b>${esc(tag[0])}</b></p>`:''}
  ${R.length?'':'<p class="sub">Notez vos films vus à deux pour débloquer votre préféré du mois.</p>'}</div>`}
 document.getElementById('bilan').addEventListener('click',e=>{const b=e.target.closest('[data-bm]');if(!b||b.disabled)return;const V=F.filter(f=>isVu(f.id));const ms=[...new Set(V.map(f=>{const d=new Date(vuTs(f.id));return d.getFullYear()*12+d.getMonth()}))].sort((a,b)=>a-b);const i=ms.indexOf(bilM)+(+b.dataset.bm);if(ms[i]!=null){bilM=ms[i];renderBilan()}});
-function renderMatchs(){const M=F.filter(f=>onAir(f)&&!isVu(f.id)&&isMatch(f.id)).sort((a,b)=>((lastS(a)||9e15)-(lastS(b)||9e15)));renderBilan();
+// « Ce soir ? » : vos matchs qui passent bientôt
+let tnMode=null,tnUser=false;
+const hm=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+function tnRange(mode){const n=new Date(),d0=new Date(n);d0.setHours(0,0,0,0);const day=864e5;
+ if(mode==='soir')return[n,new Date(+d0+day)];
+ if(mode==='demain')return[new Date(+d0+day),new Date(+d0+2*day)];
+ const wd=n.getDay();const toSat=wd===0?-1:(6-wd);const sat=new Date(+d0+toSat*day);const from=wd===6||wd===0?n:sat;return[from,new Date(+sat+2*day)]}
+function renderTonight(){const el=document.getElementById('tonight');if(!el)return;const n=new Date();
+ const has=(f,[a,b])=>f.S.some(s=>s.dt>a&&s.dt<b&&s.dt>n);
+ const pool=F.filter(f=>onAir(f)&&!isVu(f.id));
+ if(!tnUser){tnMode=pool.some(f=>isMatch(f.id)&&has(f,tnRange('soir')))?'soir':pool.some(f=>isMatch(f.id)&&has(f,tnRange('demain')))?'demain':'we'}
+ const R=tnRange(tnMode);const inR=f=>f.S.filter(s=>s.dt>R[0]&&s.dt<R[1]&&s.dt>n);
+ const sc=f=>(supers(f.id).length?10:0)+f.envie;
+ const M=pool.filter(f=>isMatch(f.id)&&inR(f).length).sort((a,b)=>sc(b)-sc(a));
+ const E=evUp().filter(e=>evMatch(e.id)&&e.dt>R[0]&&e.dt<R[1]);
+ const mineOnly=M.length||E.length?[]:pool.filter(f=>inR(f).length&&!isMatch(f.id)&&(mine().films[f.id]||supers(f.id).some(u=>u!==me))).sort((a,b)=>sc(b)-sc(a)).slice(0,3);
+ const best=M.length||E.length||mineOnly.length?[]:pool.filter(f=>inR(f).length).sort((a,b)=>b.envie-a.envie).slice(0,3);
+ const lbl={soir:new Date().getHours()>=17?'Ce soir':"Aujourd'hui",demain:'Demain',we:'Ce week-end'};
+ const dayOf=s=>tnMode==='soir'?'':(tnMode==='demain'?'':dayLbl(s.dt)+' · ');
+ const row=(f,tag)=>{const L=inR(f).slice(0,tnMode==='we'?6:4);const can=sgOn(f);
+  return `<div class="tnr"><div class="tnp" data-open="${f.id}">${img(f)}</div><div class="tnb"><div class="tnt" data-open="${f.id}"><b>${esc(f.t)}</b>${tag?`<span class="tng">${tag}</span>`:''}</div>
+  <div class="sub">★ ${lbt(f)}${f.pr!=null?' · presse '+f.pr.toFixed(1):''} · ${dur(f.d)} · ${esc(f.v)}</div>
+  <div class="tns">${L.map(s=>{const e=new Date(+s.dt+f.d*6e4);const t=`${dayOf(s)}<b>${s.h}</b><i>→ ${hm(e)}</i>`;return can?`<button class="tnc" data-sgp="${f.id}" data-sk="${s.k}-${s.h.replace(':','')}" aria-label="Proposer la séance de ${s.h}">${t}</button>`:`<span class="tnc">${t}</span>`}).join('')}</div></div></div>`};
+ const erow=e=>{const col=EVK[e.k]?.[1]||'#6C4CF1';return `<div class="tnr"><div class="tnp"><img src="e-${e.id}.jpg" alt="" loading="lazy"></div><div class="tnb"><div class="tnt"><b>${esc(e.t)}</b><span class="tng" style="background:${col}">${esc(e.ty)}</span></div><div class="sub">${esc(e.pl)}${evRate(e)}</div><div class="tns"><span class="tnc">${tnMode==='we'?dayLbl(e.dt)+' · ':''}<b>${e.h}</b></span><a class="tnc cal" href="cal-${e.id}.ics">📅</a></div></div></div>`};
+ let body;
+ if(M.length||E.length)body=M.map(f=>row(f,supers(f.id).length?'⭐ Super match':'♥ Match')).join('')+E.map(erow).join('');
+ else if(mineOnly.length)body=`<p class="tne">Pas de match ${(tnMode==='soir'?(new Date().getHours()>=17?'ce soir':"aujourd'hui"):tnMode==='demain'?'demain':'ce week-end')}… mais ça vous tente peut-être :</p>`+mineOnly.map(f=>row(f,mine().films[f.id]?'♥ toi':'⭐ '+esc(nm(supers(f.id).find(u=>u!==me))))).join('');
+ else if(best.length)body=`<p class="tne">Pas de match ${(tnMode==='soir'?(new Date().getHours()>=17?'ce soir':"aujourd'hui"):tnMode==='demain'?'demain':'ce week-end')}. Les mieux notés qui passent :</p>`+best.map(f=>row(f,'')).join('');
+ else body=`<p class="tne">Rien au Caméo sur ce créneau.</p>`;
+ el.innerHTML=`<div class="tnh"><h2>🍿 On se fait une toile ?</h2><div class="tnm" role="tablist">${['soir','demain','we'].map(k=>`<button role="tab" data-tn="${k}" aria-pressed="${k===tnMode}">${lbl[k]}</button>`).join('')}</div></div>${body}${(M.length||mineOnly.length||best.length)&&me&&partner()?`<p class="sxh">💌 Touchez une heure pour la proposer à ${esc(nm(partner()))}. Fin ≈ durée du film, sans les pubs.</p>`:''}`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tn]');if(!b)return;tnMode=b.dataset.tn;tnUser=true;renderTonight()});
+function renderMatchs(){renderTonight();const M=F.filter(f=>onAir(f)&&!isVu(f.id)&&isMatch(f.id)).sort((a,b)=>((lastS(a)||9e15)-(lastS(b)||9e15)));renderBilan();
  const evPast=f=>{const e=evOf(f);if(!e)return true;const[d,m]=e.d.split('.').map(Number);return new Date(Y,m-1,d,23,59)<new Date()};
  const LT=F.filter(f=>!isVu(f.id)&&!onAir(f)&&(isMatch(f.id)||(f.eo&&evMatch(f.eo)&&evPast(f))));
  const V=F.filter(f=>isVu(f.id)).sort((a,b)=>vuTs(b.id)-vuTs(a.id));
