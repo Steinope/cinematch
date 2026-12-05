@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3369-19-12-2045@steinope.github.io
+DTSTAMP:20261205T084911Z
+DTSTART:20261219T194500Z
+DTEND:20261219T214700Z
+SUMMARY:🎬 Un peu avant minuit au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Melvil Poupaud erre dans Paris et fait le bilan de sa vie d'homme\, entre ses ex\, sa fille militante et quelques fantômes.\n1 h 47 · VF\nRéserver : https://www.grignoux.be/fr/film/3369/x
+URL:https://www.grignoux.be/fr/film/3369/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Un peu avant minuit au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

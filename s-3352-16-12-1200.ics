@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3352-16-12-1200@steinope.github.io
+DTSTAMP:20261205T084911Z
+DTSTART:20261216T110000Z
+DTEND:20261216T135000Z
+SUMMARY:🎬 La bola negra au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Trois époques\, trois hommes et une pièce inachevée de Lorca : la fresque queer primée à Cannes.\n2 h 35 · VO s.-t.\nRéserver : https://www.grignoux.be/fr/film/3352/x
+URL:https://www.grignoux.be/fr/film/3352/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:La bola negra au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

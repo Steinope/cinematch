@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3357-12-12-1400@steinope.github.io
+DTSTAMP:20261205T084911Z
+DTSTART:20261212T130000Z
+DTEND:20261212T141500Z
+SUMMARY:🎬 Le Noël d'Ernest & Célestine au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Cinq petites histoires d'hiver de l'ours et de la souris\, douces comme une aquarelle.\n1 h 00 · VF\nRéserver : https://www.grignoux.be/fr/film/3357/x
+URL:https://www.grignoux.be/fr/film/3357/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Le Noël d'Ernest & Célestine au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

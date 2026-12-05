@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3348-10-12-2015@steinope.github.io
+DTSTAMP:20261205T084911Z
+DTSTART:20261210T191500Z
+DTEND:20261210T211200Z
+SUMMARY:🎬 Everybody Digs Bill Evans au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:1961 : le pianiste Bill Evans perd son bassiste et cesse de jouer. Un portrait de jazz mélancolique\, Ours d'argent à Berlin.\n1 h 42 · VO s.-t.\nRéserver : https://www.grignoux.be/fr/film/3348/x
+URL:https://www.grignoux.be/fr/film/3348/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Everybody Digs Bill Evans au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

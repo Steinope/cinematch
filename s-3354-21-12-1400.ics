@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3354-21-12-1400@steinope.github.io
+DTSTAMP:20261205T084911Z
+DTSTART:20261221T130000Z
+DTEND:20261221T150200Z
+SUMMARY:🎬 Le Chat chapeauté au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Le chat farceur du Dr Seuss (le papa du Grinch) débarque pour redonner le sourire à deux enfants fraîchement déménagés.\n1 h 47 · VF\nRéserver : https://www.grignoux.be/fr/film/3354/x
+URL:https://www.grignoux.be/fr/film/3354/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Le Chat chapeauté au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3349-14-12-1745@steinope.github.io
+DTSTAMP:20261205T084911Z
+DTSTART:20261214T164500Z
+DTEND:20261214T192600Z
+SUMMARY:🎬 Fjord au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:La Palme d'or 2026 : une famille très pieuse au bout d'un fjord norvégien\, et un soupçon qui embrase tout le village.\n2 h 26 · VO s.-t.\nRéserver : https://www.grignoux.be/fr/film/3349/x
+URL:https://www.grignoux.be/fr/film/3349/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Fjord au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

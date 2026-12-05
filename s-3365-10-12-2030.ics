@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3365-10-12-2030@steinope.github.io
+DTSTAMP:20261205T084911Z
+DTSTART:20261210T193000Z
+DTEND:20261210T214000Z
+SUMMARY:🎬 Paper Tiger au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Deux frères\, la mafia russe\, le New York des années 80 : la tragédie selon James Gray.\n1 h 55 · VO s.-t.\nRéserver : https://www.grignoux.be/fr/film/3365/x
+URL:https://www.grignoux.be/fr/film/3365/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Paper Tiger au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR
