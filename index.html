@@ -383,6 +383,16 @@ img{image-rendering:auto}
 }
 @media(max-width:380px){.sxd{grid-template-columns:70px minmax(0,1fr)}.sxm>summary{padding-left:0}.sx .t{min-width:50px;padding:7px 8px}.mact .btn.s{padding:0 9px;font-size:12.5px}}
 #sgList .row{flex-wrap:nowrap;gap:6px}#sgList .row .btn{min-height:38px;padding:0 13px;font-size:14px}
+
+/* Horaires : affiche plus grande, heure au-dessus du titre */
+@media(max-width:820px){
+ .srow{grid-template-columns:86px minmax(0,1fr)!important;grid-template-areas:"th hr" "th info" "th act";column-gap:12px!important;row-gap:4px!important;align-items:start}
+ .srow .th{grid-area:th;width:86px!important;aspect-ratio:2/3;border-radius:10px;align-self:start}
+ .srow .hr{grid-area:hr;font-size:22px!important;padding-top:2px;color:var(--coral)}
+ .srow>div:nth-child(3){grid-area:info}
+ .srow .act{grid-area:act;grid-column:auto!important;margin-top:4px}
+}
+@media(max-width:380px){.srow{grid-template-columns:72px minmax(0,1fr)!important}.srow .th{width:72px!important}}
 </style>
 </head>
 <body>
