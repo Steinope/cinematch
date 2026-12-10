@@ -414,15 +414,13 @@ img{image-rendering:auto}
 button.tnc:active{background:var(--coral);border-color:var(--coral);color:#fff}button.tnc:active i{color:#fff}
 .tne{margin:4px 0 0;font-size:14px;font-weight:600;color:#fff}
 .tn .sxh{color:rgba(255,255,255,.85);margin-top:10px}
-/* ===== Raccourcis de l'onglet Matchs (barre du bas) ===== */
-.mjump{position:fixed;left:0;right:0;bottom:var(--mjb,0px);z-index:39;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0;padding:8px max(4vw,16px);background:var(--bg);border-top:1.5px solid var(--line);box-shadow:0 -6px 16px rgba(27,18,48,.10)}
-.mjump::-webkit-scrollbar{display:none}
-.mjump:empty{display:none}
-@media(min-width:821px){.mjump{justify-content:center;padding-bottom:calc(8px + env(safe-area-inset-bottom))}}
-.mjump .chip{white-space:nowrap;flex:none;min-height:36px}.mjump .chip b{display:inline-block;min-width:20px;padding:0 6px;margin-left:2px;border-radius:10px;background:var(--tint);font-size:12px;line-height:20px;text-align:center}
-#v-matchs{padding-bottom:64px}
-@media(max-width:600px){.mjump{gap:5px;padding:7px 10px}.mjump .chip{padding:0 10px;font-size:13px;min-height:34px}.mjump .chip b{min-width:18px;padding:0 5px;font-size:11px;line-height:18px}}
-#mH,#sgWrap,#evMatchWrap,#laterWrap,#mineWrap,#vuWrap{scroll-margin-top:12px}
+/* ===== Onglets coulissants (7 onglets) ===== */
+#laterWrap[hidden]+#mineWrap h2{margin-top:0!important;font-size:inherit}
+nav.tabs{scroll-behavior:smooth;-webkit-overflow-scrolling:touch}nav.tabs::-webkit-scrollbar{display:none}
+@media(max-width:820px){
+ nav.tabs{display:flex!important;overflow-x:auto;overscroll-behavior-x:contain;gap:2px}
+ nav.tabs a{flex:0 0 calc((100vw - 22px)/5.4);min-width:62px}
+}
 /* ===== Recherche ===== */
 #sq{width:100%;font:16px Inter,system-ui,sans-serif;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:12px}
 .sqh{font:700 24px/1.2 Fraunces,serif;margin:4px 0 14px}
@@ -450,7 +448,7 @@ button.tnc:active{background:var(--coral);border-color:var(--coral);color:#fff}b
 <header><div class="wrap">
  <div class="top"><div><div class="logo">Ciné<span>·</span>match</div><div class="sub" id="week">Au Caméo, Namur</div></div>
  <div class="topr"><span class="sub" id="me"></span><button class="btn s gear" id="srchBtn" aria-label="Rechercher un film">🔍<span class="gl"> Rechercher</span></button><button class="btn s gear" id="gear" aria-label="Réglages">⚙<span class="gl"> Réglages</span></button></div></div>
- <nav class="tabs" aria-label="Vues"><a href="#swiper"><i aria-hidden="true">♥</i><span>Swiper</span></a><a href="#matchs"><i aria-hidden="true">✦</i><span>Matchs</span><span class="badge" id="nb">0</span></a><a href="#programme"><i aria-hidden="true">◷</i><span>Horaires</span></a><a href="#affiche"><i aria-hidden="true">▦</i><span>Affiche</span></a><a href="#events"><i aria-hidden="true">✷</i><span>Événements</span></a></nav>
+ <nav class="tabs" aria-label="Vues"><a href="#swiper"><i aria-hidden="true">♥</i><span>Swiper</span></a><a href="#matchs"><i aria-hidden="true">✦</i><span>Matchs</span><span class="badge" id="nb">0</span></a><a href="#avoir"><i aria-hidden="true">↺</i><span>À voir</span><span class="badge" id="nbA" hidden>0</span></a><a href="#vus"><i aria-hidden="true">✓</i><span>Vus</span></a><a href="#programme"><i aria-hidden="true">◷</i><span>Horaires</span></a><a href="#affiche"><i aria-hidden="true">▦</i><span>Affiche</span></a><a href="#events"><i aria-hidden="true">✷</i><span>Événements</span></a></nav>
 </div></header>
 
 <main class="wrap">
@@ -471,7 +469,6 @@ button.tnc:active{background:var(--coral);border-color:var(--coral);color:#fff}b
  </div>
 </section>
 <section id="v-matchs">
- <nav class="mjump" id="mjump" aria-label="Aller à une partie des matchs"></nav>
  <div id="tonight" class="tn"></div>
  <div id="sgWrap" hidden><h2 class="sec">💌 Séances proposées</h2>
  <p class="lede">Les séances précises que l'un de vous a vraiment envie de voir. Un oui, et c'est calé.</p>
@@ -481,19 +478,25 @@ button.tnc:active{background:var(--coral);border-color:var(--coral);color:#fff}b
  <div class="list" id="matchList"></div>
  <div id="evMatchWrap"><h2 class="sec" style="font-size:26px;margin-top:34px">Événements en commun</h2>
  <div class="evlist" id="evMatchList"></div></div>
- <div id="laterWrap"><h2 class="sec" style="font-size:26px;margin-top:34px">À voir plus tard</h2>
+ <h2 class="sec" style="font-size:26px;margin-top:34px">Presque…</h2>
+ <p class="lede">Tes envies en attente, et les super likes de ta moitié. Ses likes simples restent secrets pour ne pas t'influencer.</p>
+ <div class="list" id="halfList"></div>
+</section>
+<section id="v-avoir">
+ <div id="laterWrap"><h2 class="sec">À voir plus tard</h2>
  <p class="lede">Vos matchs qui ne passent plus au Caméo : on les garde ici pour les rattraper en streaming.</p>
  <div class="list" id="laterList"></div></div>
  <div id="mineWrap"><h2 class="sec" style="font-size:26px;margin-top:34px">Mes envies à rattraper</h2>
  <p class="lede">Les films que tu avais likés (sans match) et qui ne passent plus au Caméo. 🔒 Visible par toi seul·e.</p>
  <div class="list" id="mineList"></div></div>
- <h2 class="sec" style="font-size:26px;margin-top:34px">Presque…</h2>
- <p class="lede">Tes envies en attente, et les super likes de ta moitié. Ses likes simples restent secrets pour ne pas t'influencer.</p>
- <div class="list" id="halfList"></div>
- <div id="vuWrap"><h2 class="sec" style="font-size:26px;margin-top:34px">Films vus</h2>
+ <div class="empty" id="avoirEmpty">Rien à rattraper pour l'instant. Quand un de vos matchs ne passe plus au Caméo, il arrive ici pour le voir plus tard en streaming.</div>
+</section>
+<section id="v-vus">
+ <div id="vuWrap"><h2 class="sec">Films vus</h2>
  <p class="lede">Tout ce que vous avez coché « On l'a vu ». Ces films ne reviennent plus dans le swipe, même après une remise à zéro.</p>
  <div id="bilan"></div>
  <div class="list" id="vuList"></div></div>
+ <div class="empty" id="vusEmpty">Aucun film vu pour l'instant. Après une séance, touchez « 👁 On l'a vu » sur la fiche du film : il arrive ici, avec votre note à deux et le bilan du mois.</div>
 </section>
 <section id="v-programme">
  <h2 class="sec">Les horaires</h2>
@@ -1229,13 +1232,8 @@ function renderMatchs(){renderTonight();const M=F.filter(f=>onAir(f)&&!isVu(f.id
  document.getElementById('evMatchWrap').hidden=!EM.length;document.getElementById('evMatchList').innerHTML=EM.map(evMCard).join('');
  document.getElementById('matchList').innerHTML=M.length?M.map(f=>mCard(f,supers(f.id).length?'⭐ Super match':'♥ Match')).join(''):`<div class="empty">Pas encore de match. Swipez chacun de votre côté : dès que vous aimez le même film, il apparaît ici.${others().length?'':'<br><br>Ta moitié n\'a pas encore swipé : envoie-lui le lien de cette page.'}</div>`;
  const H=F.filter(f=>onAir(f)&&!isVu(f.id)&&!isMatch(f.id)&&likers(f.id).length===1&&(likers(f.id)[0]===me||likers(f.id)[0]==='local'||supers(f.id).length));
- document.getElementById('halfList').innerHTML=H.length?H.sort((a,b)=>supers(b.id).length-supers(a.id).length).map(f=>mCard(f,(supers(f.id).length?'⭐ ':'♥ ')+nm(likers(f.id)[0]))).join(''):`<div class="empty">Rien pour l'instant.</div>`;renderJump({mH:M.length,sgWrap:(typeof sgItems==='function'?sgItems().length:0),evMatchWrap:EM.length,laterWrap:LT.length,mineWrap:MY.length,vuWrap:V.length})}
-const JUMP=[['mH','♥','Nos matchs'],['sgWrap','💌','Proposées'],['evMatchWrap','✷','Événements'],['laterWrap','🍿','À voir plus tard'],['mineWrap','🔒','À rattraper'],['vuWrap','✓','Films vus']];
-function renderJump(n){const el=document.getElementById('mjump');if(!el)return;const L=JUMP.filter(([id])=>id==='mH'||n[id]);
- const nv=document.querySelector('nav.tabs');el.style.setProperty('--mjb',(nv&&getComputedStyle(nv).position==='fixed'?nv.offsetHeight:0)+'px');
- el.innerHTML=L.map(([id,ic,t])=>`<button class="chip" data-jump="${id}"><span aria-hidden="true">${ic}</span> ${t}${n[id]?` <b>${n[id]}</b>`:''}</button>`).join('')}
-addEventListener('resize',()=>{const el=document.getElementById('mjump'),nv=document.querySelector('nav.tabs');if(el)el.style.setProperty('--mjb',(nv&&getComputedStyle(nv).position==='fixed'?nv.offsetHeight:0)+'px')});
-document.getElementById('mjump').addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;const t=document.getElementById(b.dataset.jump);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+ document.getElementById('halfList').innerHTML=H.length?H.sort((a,b)=>supers(b.id).length-supers(a.id).length).map(f=>mCard(f,(supers(f.id).length?'⭐ ':'♥ ')+nm(likers(f.id)[0]))).join(''):`<div class="empty">Rien pour l'instant.</div>`;{const ae=document.getElementById('avoirEmpty'),ve=document.getElementById('vusEmpty');if(ae)ae.hidden=!!(LT.length||MY.length);if(ve)ve.hidden=!!V.length;
+ const nA=document.getElementById('nbA');if(nA){nA.textContent=LT.length;nA.hidden=!LT.length}}}
 // programme
 let pday=days.find(k=>{const[d,m]=k.split('.').map(Number);const t=new Date();return m*100+d>=(t.getMonth()+1)*100+t.getDate()})||days[0];
 function renderProg(){document.getElementById('days').innerHTML=days.map(k=>`<button class="chip" data-day="${k}" aria-pressed="${k===pday}">${dl(k)}</button>`).join('');
@@ -1363,9 +1361,10 @@ function renderEvents(){const n=new Date(),st=mine();renderEvDeck();
    <div class="row"><button class="btn s evgo${mineOn?' on':''}" data-ev="${e.id}" aria-pressed="${mineOn}">${mineOn?'♥ Partant·e':'♡ Ça me tente'}</button><a class="btn s cal" href="cal-${e.id}.ics">📅 Au calendrier</a><a class="btn s pri" href="https://www.grignoux.be/fr/evenement/${e.id}/x">Infos</a>${e.film&&byId[e.film]?`<button class="btn s" data-fiche="${e.film}">🎬 Fiche du film</button>`:''}</div></div></article>`}).join('')||`<div class="empty">Aucun événement à venir dans cette catégorie.</div>`}
 document.getElementById('evChips').addEventListener('click',e=>{const b=e.target.closest('[data-evk]');if(b){evk=b.dataset.evk;renderEvents()}});
 document.getElementById('evList').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!b)return;const id=+b.dataset.ev;setEv(id,evOn(mine(),id)?null:true);renderAll()});
-function route(){const h=(location.hash||'#swiper').slice(1);const v=['swiper','matchs','programme','affiche','events'].includes(h)?h:'swiper';
+function route(){const h=(location.hash||'#swiper').slice(1);const v=['swiper','matchs','avoir','vus','programme','affiche','events'].includes(h)?h:'swiper';
  document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
- document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+ document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ {const nv=document.querySelector('nav.tabs'),ac=nv&&nv.querySelector('[aria-current]');if(ac&&nv.scrollWidth>nv.clientWidth){const l=ac.offsetLeft,r=l+ac.offsetWidth;if(l<nv.scrollLeft+8)nv.scrollLeft=l-8;else if(r>nv.scrollLeft+nv.clientWidth-8)nv.scrollLeft=r-nv.clientWidth+8}}}
 
 // ---- It's a match !
 let matchInit=false,imQueue=[];const SEEN='cm-seen';let seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem(SEEN)||'[]'))}catch(e){}
