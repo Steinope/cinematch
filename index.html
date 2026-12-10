@@ -414,6 +414,16 @@ img{image-rendering:auto}
 button.tnc:active{background:var(--coral);border-color:var(--coral);color:#fff}button.tnc:active i{color:#fff}
 .tne{margin:4px 0 0;font-size:14px;font-weight:600;color:#fff}
 .tn .sxh{color:rgba(255,255,255,.85);margin-top:10px}
+/* ===== Recherche ===== */
+#sq{width:100%;font:16px Inter,system-ui,sans-serif;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:12px}
+.sqh{font:700 24px/1.2 Fraunces,serif;margin:4px 0 14px}
+#sres{display:flex;flex-direction:column;gap:8px}
+.sr{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 12px 8px 8px;text-decoration:none;cursor:pointer}
+.sr .sp{width:46px;height:66px;border-radius:8px;overflow:hidden;background:var(--tint)}.sr .sp img{width:100%;height:100%;object-fit:cover;display:block}
+.sr b{display:block;font:700 16px/1.25 Fraunces,serif}.sr .sub{font-size:13px;line-height:1.35}
+.sr .stt{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;margin-top:3px;background:var(--tint)}
+.sr .stt.on{background:var(--violet);color:var(--bg)}.sr .stt.ev{background:var(--coral);color:#fff}
+.sempty{text-align:center;padding:18px 6px}
 </style>
 </head>
 <body>
@@ -430,7 +440,7 @@ button.tnc:active{background:var(--coral);border-color:var(--coral);color:#fff}b
  <div class="im-act"><button class="btn pri" id="imGo">Voir les séances</button><button class="btn" id="imLater">Continuer à swiper</button></div></div></div>
 <header><div class="wrap">
  <div class="top"><div><div class="logo">Ciné<span>·</span>match</div><div class="sub" id="week">Au Caméo, Namur</div></div>
- <div class="topr"><span class="sub" id="me"></span><button class="btn s gear" id="gear" aria-label="Réglages">⚙<span class="gl"> Réglages</span></button></div></div>
+ <div class="topr"><span class="sub" id="me"></span><button class="btn s gear" id="srchBtn" aria-label="Rechercher un film">🔍<span class="gl"> Rechercher</span></button><button class="btn s gear" id="gear" aria-label="Réglages">⚙<span class="gl"> Réglages</span></button></div></div>
  <nav class="tabs" aria-label="Vues"><a href="#swiper"><i aria-hidden="true">♥</i><span>Swiper</span></a><a href="#matchs"><i aria-hidden="true">✦</i><span>Matchs</span><span class="badge" id="nb">0</span></a><a href="#programme"><i aria-hidden="true">◷</i><span>Horaires</span></a><a href="#affiche"><i aria-hidden="true">▦</i><span>Affiche</span></a><a href="#events"><i aria-hidden="true">✷</i><span>Événements</span></a></nav>
 </div></header>
 
@@ -508,6 +518,10 @@ button.tnc:active{background:var(--coral);border-color:var(--coral);color:#fff}b
 </section>
 </main>
 <div class="sheet" id="sheet" hidden><div class="sheet-bg" data-close></div><div class="sheet-in" role="dialog" aria-modal="true" aria-label="Infos du film"><div class="grab"></div><button class="close" data-close aria-label="Fermer">✕</button><div id="sheetBody"></div><div class="acts2"><button class="btn" data-sheet="no">✕ Bof</button><button class="btn pri" data-sheet="yes" style="background:var(--coral);border-color:var(--coral)">♥ Envie</button></div></div></div>
+<div class="sheet" id="search" hidden><div class="sheet-bg" data-qclose></div><div class="sheet-in" role="dialog" aria-modal="true" aria-label="Rechercher un film"><div class="grab"></div><button class="close" data-qclose aria-label="Fermer">✕</button>
+ <h3 class="sqh">Rechercher un film</h3>
+ <input id="sq" type="search" placeholder="Titre, réalisateur, acteur, genre…" autocomplete="off" enterkeyhint="search" aria-label="Rechercher un film">
+ <div id="sres" aria-live="polite"></div></div></div>
 <div class="sheet" id="settings" hidden><div class="sheet-bg" data-sclose></div><div class="sheet-in" role="dialog" aria-modal="true" aria-label="Réglages"><div class="grab"></div><button class="close" data-sclose aria-label="Fermer">✕</button>
  <h3 class="st">Réglages</h3>
  <div class="set"><b>Thème</b><div class="seg" data-k="theme"><button data-v="auto">Auto</button><button data-v="light">Clair</button><button data-v="dark">Sombre</button></div></div>
@@ -1260,6 +1274,31 @@ setEl.addEventListener('click',e=>{if(e.target.closest('[data-sclose]')){closeSe
  const b=e.target.closest('.seg button');if(b){S[b.closest('.seg').dataset.k]=b.dataset.v;saveS();paintSettings()}});
 setEl.addEventListener('change',e=>{const i=e.target.closest('input[data-k]');if(i){S[i.dataset.k]=i.checked;if(i.dataset.k==='hint'&&i.checked){showHint=true;try{localStorage.removeItem(HINT)}catch(_){}}saveS()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!setEl.hidden)closeSet()});
+// ---- Recherche de films
+const srEl=document.getElementById('search'),sq=document.getElementById('sq'),sres=document.getElementById('sres');
+const nrm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function srStatus(f){const n=new Date();
+ if(f.eo){const e=evOf(f);if(e){const[d,m]=e.d.split('.').map(Number);const dt=new Date(Y,m-1,d,23,59);if(dt>n)return['ev',2,`Événement · ${J[new Date(Y,m-1,d).getDay()]} ${d} ${MO[m-1]} à ${e.h}`]}}
+ else if(onAir(f)){const nx=f.S.find(s=>s.dt>n);if(nx)return['on',0,`À l'affiche · prochaine séance ${dayLbl(nx.dt).toLowerCase()} à ${nx.h}`]}
+ const tag=isVu(f.id)?' · vu ✓':isMatch(f.id)?' · ♥ match':'';return['',3,`Ne passe plus au Caméo${tag}`]}
+function renderSearch(){const q=nrm(sq.value.trim());
+ if(q.length<2){sres.innerHTML=`<p class="sub sempty">Cherche parmi les ${F.length} films de l'appli : à l'affiche, en événement ou déjà passés.</p>`;return}
+ const W=q.split(/\s+/).filter(Boolean);
+ const R=F.map(f=>{const tt=nrm(f.t),all=[tt,nrm(f.o),nrm(f.c),nrm(f.g),nrm((f.a||[]).map(a=>a[0]).join(' ')),nrm((f.m||[]).join(' ')),nrm(f.lg)].join(' | ');
+   if(!W.every(w=>all.includes(w)))return null;const st=srStatus(f);const sc=(tt.startsWith(q)?0:tt.includes(q)?1:2)*10+st[1];return{f,st,sc}}).filter(Boolean)
+  .sort((a,b)=>a.sc-b.sc||a.f.t.localeCompare(b.f.t,'fr')).slice(0,40);
+ const E=evUp().filter(e=>!(e.film&&byId[e.film])&&W.every(w=>nrm(e.t+' '+e.ty).includes(w)));
+ if(!R.length&&!E.length){sres.innerHTML=`<p class="sub sempty">Aucun film ne correspond à « ${esc(sq.value.trim())} ».</p>`;return}
+ sres.innerHTML=R.map(({f,st})=>`<div class="sr" data-open="${f.id}" role="button" tabindex="0"><div class="sp">${img(f)}</div><div><b>${esc(f.t)}</b><div class="sub">${esc(f.o||'')}${f.d?' · '+dur(f.d):''}${f.lb!=null||f.pr!=null?' · ★ '+lbt(f)+(f.pr!=null?' · presse '+f.pr.toFixed(1):''):''}</div><span class="stt ${st[0]}">${esc(st[2])}</span></div></div>`).join('')
+  +E.map(e=>`<a class="sr" href="#events" data-qgo><div class="sp"><img src="e-${e.id}.jpg" alt="" loading="lazy" onerror="this.remove()"></div><div><b>${esc(e.t)}</b><div class="sub">${esc(e.ty)} · ${esc(e.pl)}</div><span class="stt ev">${esc(evWhen(e))}</span></div></a>`).join('')}
+const closeSrch=()=>{srEl.hidden=true;document.body.style.overflow=''};
+document.getElementById('srchBtn').onclick=()=>{renderSearch();srEl.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>{sq.focus();sq.select()},60)};
+sq.addEventListener('input',renderSearch);
+sq.addEventListener('keydown',e=>{if(e.key==='Enter'){const r=sres.querySelector('[data-open]');if(r){closeSrch();openSheet(+r.dataset.open)}}});
+srEl.addEventListener('click',e=>{if(e.target.closest('[data-qclose]')){closeSrch();return}if(e.target.closest('[data-open],[data-qgo]'))closeSrch()});
+sres.addEventListener('keydown',e=>{const r=e.target.closest('.sr[data-open]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();closeSrch();openSheet(+r.dataset.open)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!srEl.hidden)closeSrch()});
+
 function twoStep(btn,label,fn){btn.onclick=async()=>{if(!btn.classList.contains('sure')){btn.classList.add('sure');btn.dataset.l=btn.textContent;btn.textContent=label;setTimeout(()=>{if(btn.classList.contains('sure')){btn.classList.remove('sure');btn.textContent=btn.dataset.l}},4000);return}
  btn.classList.remove('sure');btn.textContent=btn.dataset.l;await fn()}}
 twoStep(document.getElementById('resetMine'),'Sûr ? Touche encore',async()=>{const st=mine();const s={...cp(st),films:{},nope:{},supAt:{}};if(me){all[me]=s}else local=s;history=[];await save();renderAll();paintSettings();document.getElementById('resetMsg').textContent='Tes likes de films sont effacés (tes événements sont gardés).'});
