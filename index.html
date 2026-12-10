@@ -414,6 +414,11 @@ img{image-rendering:auto}
 button.tnc:active{background:var(--coral);border-color:var(--coral);color:#fff}button.tnc:active i{color:#fff}
 .tne{margin:4px 0 0;font-size:14px;font-weight:600;color:#fff}
 .tn .sxh{color:rgba(255,255,255,.85);margin-top:10px}
+/* ===== Raccourcis de l'onglet Matchs ===== */
+.mjump{position:sticky;top:0;z-index:30;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0;margin:0 0 6px;background:var(--bg)}
+.mjump::-webkit-scrollbar{display:none}
+.mjump .chip{white-space:nowrap;flex:none}.mjump .chip b{display:inline-block;min-width:20px;padding:0 6px;margin-left:2px;border-radius:10px;background:var(--tint);font-size:12px;line-height:20px;text-align:center}
+#mH,#sgWrap,#evMatchWrap,#laterWrap,#mineWrap,#vuWrap{scroll-margin-top:64px}
 /* ===== Recherche ===== */
 #sq{width:100%;font:16px Inter,system-ui,sans-serif;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:12px}
 .sqh{font:700 24px/1.2 Fraunces,serif;margin:4px 0 14px}
@@ -462,11 +467,12 @@ button.tnc:active{background:var(--coral);border-color:var(--coral);color:#fff}b
  </div>
 </section>
 <section id="v-matchs">
+ <nav class="mjump" id="mjump" aria-label="Aller à une partie des matchs"></nav>
  <div id="tonight" class="tn"></div>
  <div id="sgWrap" hidden><h2 class="sec">💌 Séances proposées</h2>
  <p class="lede">Les séances précises que l'un de vous a vraiment envie de voir. Un oui, et c'est calé.</p>
  <div class="list" id="sgList"></div></div>
- <h2 class="sec">Nos matchs</h2>
+ <h2 class="sec" id="mH">Nos matchs</h2>
  <p class="lede">Les films qui vous ont plu à tous les deux, les plus urgents en premier. Il ne reste qu'à choisir la séance.</p>
  <div class="list" id="matchList"></div>
  <div id="evMatchWrap"><h2 class="sec" style="font-size:26px;margin-top:34px">Événements en commun</h2>
@@ -1219,7 +1225,11 @@ function renderMatchs(){renderTonight();const M=F.filter(f=>onAir(f)&&!isVu(f.id
  document.getElementById('evMatchWrap').hidden=!EM.length;document.getElementById('evMatchList').innerHTML=EM.map(evMCard).join('');
  document.getElementById('matchList').innerHTML=M.length?M.map(f=>mCard(f,supers(f.id).length?'⭐ Super match':'♥ Match')).join(''):`<div class="empty">Pas encore de match. Swipez chacun de votre côté : dès que vous aimez le même film, il apparaît ici.${others().length?'':'<br><br>Ta moitié n\'a pas encore swipé : envoie-lui le lien de cette page.'}</div>`;
  const H=F.filter(f=>onAir(f)&&!isVu(f.id)&&!isMatch(f.id)&&likers(f.id).length===1&&(likers(f.id)[0]===me||likers(f.id)[0]==='local'||supers(f.id).length));
- document.getElementById('halfList').innerHTML=H.length?H.sort((a,b)=>supers(b.id).length-supers(a.id).length).map(f=>mCard(f,(supers(f.id).length?'⭐ ':'♥ ')+nm(likers(f.id)[0]))).join(''):`<div class="empty">Rien pour l'instant.</div>`}
+ document.getElementById('halfList').innerHTML=H.length?H.sort((a,b)=>supers(b.id).length-supers(a.id).length).map(f=>mCard(f,(supers(f.id).length?'⭐ ':'♥ ')+nm(likers(f.id)[0]))).join(''):`<div class="empty">Rien pour l'instant.</div>`;renderJump({mH:M.length,sgWrap:(typeof sgItems==='function'?sgItems().length:0),evMatchWrap:EM.length,laterWrap:LT.length,mineWrap:MY.length,vuWrap:V.length})}
+const JUMP=[['mH','♥','Nos matchs'],['sgWrap','💌','Proposées'],['evMatchWrap','✷','Événements'],['laterWrap','🍿','À voir plus tard'],['mineWrap','🔒','À rattraper'],['vuWrap','✓','Films vus']];
+function renderJump(n){const el=document.getElementById('mjump');if(!el)return;const L=JUMP.filter(([id])=>id==='mH'||n[id]);
+ el.innerHTML=L.map(([id,ic,t])=>`<button class="chip" data-jump="${id}"><span aria-hidden="true">${ic}</span> ${t}${n[id]?` <b>${n[id]}</b>`:''}</button>`).join('')}
+document.getElementById('mjump').addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;const t=document.getElementById(b.dataset.jump);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
 // programme
 let pday=days.find(k=>{const[d,m]=k.split('.').map(Number);const t=new Date();return m*100+d>=(t.getMonth()+1)*100+t.getDate()})||days[0];
 function renderProg(){document.getElementById('days').innerHTML=days.map(k=>`<button class="chip" data-day="${k}" aria-pressed="${k===pday}">${dl(k)}</button>`).join('');
