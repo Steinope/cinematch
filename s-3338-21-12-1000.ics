@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3338-21-12-1000@steinope.github.io
+DTSTAMP:20261210T081837Z
+DTSTART:20261221T090000Z
+DTEND:20261221T105100Z
+SUMMARY:🎬 Angry Birds : La grande envolée au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Red\, l'oiseau le plus grognon de l'île\, devient papa poule p
+ our Noël. Les plumes vont voler.\n1 h 36 · VF\nFiche du film : https://w
+ ww.grignoux.be/fr/film/3338/x
+URL:https://www.grignoux.be/fr/film/3338/x
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT2H
+DESCRIPTION:Angry Birds : La grande envolée au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

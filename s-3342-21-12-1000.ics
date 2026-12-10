@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3342-21-12-1000@steinope.github.io
+DTSTAMP:20261210T081837Z
+DTSTART:20261221T090000Z
+DTEND:20261221T104500Z
+SUMMARY:🎬 Carmen\, l'oiseau rebelle au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:L'opéra de Bizet vu par une bande de gamins de Séville\, dans
+  un tourbillon de couleurs peintes.\n1 h 30 · VF\nFiche du film : https:/
+ /www.grignoux.be/fr/film/3342/x
+URL:https://www.grignoux.be/fr/film/3342/x
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT2H
+DESCRIPTION:Carmen\, l'oiseau rebelle au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR
