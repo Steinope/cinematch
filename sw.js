@@ -1,4 +1,4 @@
-const C='cm-v27';
+const C='cm-v28';
 try{importScripts('https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js','https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js');
  firebase.initializeApp({apiKey:"AIzaSyDHHJLDM89nYmvF4rJlNRt5dPAOnbqWnY4",authDomain:"cinematch-634ce.firebaseapp.com",projectId:"cinematch-634ce",storageBucket:"cinematch-634ce.firebasestorage.app",messagingSenderId:"611751049355",appId:"1:611751049355:web:8929ec4deadad259fbfc8e"});
  firebase.messaging().onBackgroundMessage(p=>{if(p.notification)return;const d=p.data||{};return self.registration.showNotification(d.title||'Ciné-match',{body:d.body||'',icon:'icon-192.png',badge:'icon-192.png',data:{url:d.url||'./'}})});
@@ -8,4 +8,5 @@ self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
  if(u.pathname.match(/\.(jpg|png)$/)){e.respondWith(caches.open(C).then(c=>c.match(e.request).then(r=>r||fetch(e.request).then(n=>{c.put(e.request,n.clone());return n}))));return}
- e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))});
+ const fresh=e.request.mode==='navigate'||/\.(html|js|json|ics)$|\/$/.test(u.pathname);
+ e.respondWith(fetch(fresh?new Request(e.request.url,{cache:'no-cache',credentials:'same-origin'}):e.request).catch(()=>caches.match(e.request,{ignoreSearch:true})))});
