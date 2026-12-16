@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:cinematch-ev-3255@steinope.github.io
+DTSTAMP:20261216T085703Z
+DTSTART:20270106T130000Z
+DTEND:20270106T153000Z
+SUMMARY:Explo · Exploration du monde : Mexique
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Ciné-conférence au pays des cités mayas. Séances à 14 h\, 17 h et 20 h. https://www.grignoux.be/fr/evenement/3255/x
+URL:https://www.grignoux.be/fr/evenement/3255/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Exploration du monde : Mexique
+END:VALARM
+END:VEVENT
+END:VCALENDAR

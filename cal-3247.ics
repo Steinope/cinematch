@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:cinematch-ev-3247@steinope.github.io
+DTSTAMP:20261216T085703Z
+DTSTART:20270118T190000Z
+DTEND:20270118T213000Z
+SUMMARY:Play it Again · Le Labyrinthe de Pan
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Le conte noir de Guillermo del Toro sur grand écran. https://www.grignoux.be/fr/evenement/3247/x
+URL:https://www.grignoux.be/fr/evenement/3247/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Le Labyrinthe de Pan
+END:VALARM
+END:VEVENT
+END:VCALENDAR
