@@ -1,0 +1,1398 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Chez Nous//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Poubelles rue Saint-Joseph
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2026-12-18@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20261217T180000Z
+DTEND:20261217T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (18/12). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2026-12-22@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20261221T180000Z
+DTEND:20261221T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Papiers-cartons\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (22/12). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Papiers-cartons\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2026-12-29@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20261228T180000Z
+DTEND:20261228T181500Z
+SUMMARY:🗑️ Sortir les poubelles : PMC\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (29/12). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : PMC\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-01-05@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270104T180000Z
+DTEND:20270104T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Papiers-cartons\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (05/01). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Papiers-cartons\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-01-08@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270107T180000Z
+DTEND:20270107T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (08/01). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-01-12@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270111T180000Z
+DTEND:20270111T181500Z
+SUMMARY:🗑️ Sortir les poubelles : PMC\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (12/01). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : PMC\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-01-15@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270114T180000Z
+DTEND:20270114T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (15/01). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-01-19@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270118T180000Z
+DTEND:20270118T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Papiers-cartons\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (19/01). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Papiers-cartons\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-01-22@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270121T180000Z
+DTEND:20270121T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (22/01). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-01-26@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270125T180000Z
+DTEND:20270125T181500Z
+SUMMARY:🗑️ Sortir les poubelles : PMC\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (26/01). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : PMC\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-01-29@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270128T180000Z
+DTEND:20270128T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (29/01). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-02-02@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270201T180000Z
+DTEND:20270201T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Papiers-cartons\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (02/02). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Papiers-cartons\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-02-05@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270204T180000Z
+DTEND:20270204T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (05/02). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-02-09@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270208T180000Z
+DTEND:20270208T181500Z
+SUMMARY:🗑️ Sortir les poubelles : PMC\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (09/02). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : PMC\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-02-12@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270211T180000Z
+DTEND:20270211T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (12/02). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-02-16@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270215T180000Z
+DTEND:20270215T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Papiers-cartons\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (16/02). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Papiers-cartons\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-02-19@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270218T180000Z
+DTEND:20270218T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (19/02). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-02-23@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270222T180000Z
+DTEND:20270222T181500Z
+SUMMARY:🗑️ Sortir les poubelles : PMC\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (23/02). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : PMC\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-02-26@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270225T180000Z
+DTEND:20270225T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (26/02). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-03-02@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270301T180000Z
+DTEND:20270301T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Papiers-cartons\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (02/03). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Papiers-cartons\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-03-05@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270304T180000Z
+DTEND:20270304T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (05/03). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-03-09@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270308T180000Z
+DTEND:20270308T181500Z
+SUMMARY:🗑️ Sortir les poubelles : PMC\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (09/03). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : PMC\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-03-12@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270311T180000Z
+DTEND:20270311T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (12/03). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-03-16@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270315T180000Z
+DTEND:20270315T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Papiers-cartons\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (16/03). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Papiers-cartons\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-03-19@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270318T180000Z
+DTEND:20270318T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (19/03). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-03-23@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270322T180000Z
+DTEND:20270322T181500Z
+SUMMARY:🗑️ Sortir les poubelles : PMC\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (23/03). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : PMC\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-03-26@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270325T180000Z
+DTEND:20270325T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (26/03). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-03-30@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270329T170000Z
+DTEND:20270329T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Papiers-cartons\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (30/03). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Papiers-cartons\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-04-02@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270401T170000Z
+DTEND:20270401T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (02/04). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-04-06@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270405T170000Z
+DTEND:20270405T171500Z
+SUMMARY:🗑️ Sortir les poubelles : PMC\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (06/04). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : PMC\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-04-09@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270408T170000Z
+DTEND:20270408T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (09/04). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-04-13@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270412T170000Z
+DTEND:20270412T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Papiers-cartons\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (13/04). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Papiers-cartons\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-04-16@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270415T170000Z
+DTEND:20270415T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (16/04). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-04-20@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270419T170000Z
+DTEND:20270419T171500Z
+SUMMARY:🗑️ Sortir les poubelles : PMC\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (20/04). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : PMC\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-04-23@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270422T170000Z
+DTEND:20270422T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (23/04). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-04-27@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270426T170000Z
+DTEND:20270426T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Papiers-cartons\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (27/04). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Papiers-cartons\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-04-30@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270429T170000Z
+DTEND:20270429T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (30/04). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-05-04@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270503T170000Z
+DTEND:20270503T171500Z
+SUMMARY:🗑️ Sortir les poubelles : PMC\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (04/05). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : PMC\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-05-07@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270506T170000Z
+DTEND:20270506T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (07/05). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-05-11@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270510T170000Z
+DTEND:20270510T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Papiers-cartons\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (11/05). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Papiers-cartons\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-05-14@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270513T170000Z
+DTEND:20270513T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (14/05). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-05-18@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270517T170000Z
+DTEND:20270517T171500Z
+SUMMARY:🗑️ Sortir les poubelles : PMC\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (18/05). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : PMC\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-05-21@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270520T170000Z
+DTEND:20270520T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (21/05). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-05-25@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270524T170000Z
+DTEND:20270524T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Papiers-cartons\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (25/05). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Papiers-cartons\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-05-28@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270527T170000Z
+DTEND:20270527T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (28/05). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-06-01@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270531T170000Z
+DTEND:20270531T171500Z
+SUMMARY:🗑️ Sortir les poubelles : PMC\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (01/06). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : PMC\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-06-04@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270603T170000Z
+DTEND:20270603T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (04/06). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-06-08@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270607T170000Z
+DTEND:20270607T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Papiers-cartons\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (08/06). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Papiers-cartons\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-06-11@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270610T170000Z
+DTEND:20270610T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (11/06). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-06-15@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270614T170000Z
+DTEND:20270614T171500Z
+SUMMARY:🗑️ Sortir les poubelles : PMC\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (15/06). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : PMC\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-06-18@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270617T170000Z
+DTEND:20270617T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (18/06). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-06-22@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270621T170000Z
+DTEND:20270621T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Papiers-cartons\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (22/06). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Papiers-cartons\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-06-25@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270624T170000Z
+DTEND:20270624T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (25/06). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-06-29@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270628T170000Z
+DTEND:20270628T171500Z
+SUMMARY:🗑️ Sortir les poubelles : PMC\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (29/06). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : PMC\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-07-02@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270701T170000Z
+DTEND:20270701T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (02/07). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-07-06@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270705T170000Z
+DTEND:20270705T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Papiers-cartons\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (06/07). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Papiers-cartons\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-07-09@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270708T170000Z
+DTEND:20270708T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (09/07). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-07-13@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270712T170000Z
+DTEND:20270712T171500Z
+SUMMARY:🗑️ Sortir les poubelles : PMC\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (13/07). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : PMC\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-07-16@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270715T170000Z
+DTEND:20270715T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (16/07). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-07-20@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270719T170000Z
+DTEND:20270719T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Papiers-cartons\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (20/07). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Papiers-cartons\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-07-23@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270722T170000Z
+DTEND:20270722T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (23/07). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-07-27@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270726T170000Z
+DTEND:20270726T171500Z
+SUMMARY:🗑️ Sortir les poubelles : PMC\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (27/07). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : PMC\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-07-30@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270729T170000Z
+DTEND:20270729T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (30/07). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-08-03@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270802T170000Z
+DTEND:20270802T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Papiers-cartons\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (03/08). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Papiers-cartons\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-08-06@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270805T170000Z
+DTEND:20270805T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (06/08). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-08-10@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270809T170000Z
+DTEND:20270809T171500Z
+SUMMARY:🗑️ Sortir les poubelles : PMC\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (10/08). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : PMC\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-08-13@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270812T170000Z
+DTEND:20270812T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (13/08). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-08-17@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270816T170000Z
+DTEND:20270816T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Papiers-cartons\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (17/08). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Papiers-cartons\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-08-20@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270819T170000Z
+DTEND:20270819T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (20/08). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-08-24@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270823T170000Z
+DTEND:20270823T171500Z
+SUMMARY:🗑️ Sortir les poubelles : PMC\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (24/08). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : PMC\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-08-27@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270826T170000Z
+DTEND:20270826T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (27/08). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-08-31@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270830T170000Z
+DTEND:20270830T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Papiers-cartons\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (31/08). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Papiers-cartons\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-09-03@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270902T170000Z
+DTEND:20270902T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (03/09). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-09-07@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270906T170000Z
+DTEND:20270906T171500Z
+SUMMARY:🗑️ Sortir les poubelles : PMC\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (07/09). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : PMC\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-09-10@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270909T170000Z
+DTEND:20270909T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (10/09). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-09-14@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270913T170000Z
+DTEND:20270913T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Papiers-cartons\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (14/09). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Papiers-cartons\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-09-17@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270916T170000Z
+DTEND:20270916T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (17/09). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-09-21@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270920T170000Z
+DTEND:20270920T171500Z
+SUMMARY:🗑️ Sortir les poubelles : PMC\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (21/09). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : PMC\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-09-24@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270923T170000Z
+DTEND:20270923T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (24/09). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-09-28@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270927T170000Z
+DTEND:20270927T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Papiers-cartons\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (28/09). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Papiers-cartons\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-10-01@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20270930T170000Z
+DTEND:20270930T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (01/10). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-10-05@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20271004T170000Z
+DTEND:20271004T171500Z
+SUMMARY:🗑️ Sortir les poubelles : PMC\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (05/10). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : PMC\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-10-08@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20271007T170000Z
+DTEND:20271007T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (08/10). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-10-12@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20271011T170000Z
+DTEND:20271011T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Papiers-cartons\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (12/10). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Papiers-cartons\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-10-15@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20271014T170000Z
+DTEND:20271014T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (15/10). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-10-19@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20271018T170000Z
+DTEND:20271018T171500Z
+SUMMARY:🗑️ Sortir les poubelles : PMC\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (19/10). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : PMC\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-10-22@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20271021T170000Z
+DTEND:20271021T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (22/10). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-10-26@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20271025T170000Z
+DTEND:20271025T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Papiers-cartons\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (26/10). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Papiers-cartons\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-10-29@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20271028T170000Z
+DTEND:20271028T171500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (29/10). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-11-02@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20271101T180000Z
+DTEND:20271101T181500Z
+SUMMARY:🗑️ Sortir les poubelles : PMC\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (02/11). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : PMC\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-11-05@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20271104T180000Z
+DTEND:20271104T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (05/11). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-11-09@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20271108T180000Z
+DTEND:20271108T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Papiers-cartons\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (09/11). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Papiers-cartons\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-11-12@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20271111T180000Z
+DTEND:20271111T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (12/11). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-11-16@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20271115T180000Z
+DTEND:20271115T181500Z
+SUMMARY:🗑️ Sortir les poubelles : PMC\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (16/11). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : PMC\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-11-19@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20271118T180000Z
+DTEND:20271118T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (19/11). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-11-23@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20271122T180000Z
+DTEND:20271122T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Papiers-cartons\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (23/11). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Papiers-cartons\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-11-26@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20271125T180000Z
+DTEND:20271125T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (26/11). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-11-30@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20271129T180000Z
+DTEND:20271129T181500Z
+SUMMARY:🗑️ Sortir les poubelles : PMC\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (30/11). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : PMC\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-12-03@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20271202T180000Z
+DTEND:20271202T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (03/12). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-12-07@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20271206T180000Z
+DTEND:20271206T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Papiers-cartons\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (07/12). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Papiers-cartons\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-12-10@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20271209T180000Z
+DTEND:20271209T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (10/12). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-12-14@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20271213T180000Z
+DTEND:20271213T181500Z
+SUMMARY:🗑️ Sortir les poubelles : PMC\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (14/12). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : PMC\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-12-17@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20271216T180000Z
+DTEND:20271216T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (17/12). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-12-21@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20271220T180000Z
+DTEND:20271220T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Papiers-cartons\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (21/12). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Papiers-cartons\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-12-24@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20271223T180000Z
+DTEND:20271223T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (24/12). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-12-28@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20271227T180000Z
+DTEND:20271227T181500Z
+SUMMARY:🗑️ Sortir les poubelles : PMC\, Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (28/12). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : PMC\, Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-nous-poubelles-2027-12-31@steinope.github.io
+DTSTAMP:20261217T160023Z
+DTSTART:20271230T180000Z
+DTEND:20271230T181500Z
+SUMMARY:🗑️ Sortir les poubelles : Organiques\, Ordures ménagères
+DESCRIPTION:Collecte demain matin (31/12). À sortir la veille à partir de 18 h.\nRue Saint-Joseph\, 5000 Namur
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Sortir : Organiques\, Ordures ménagères
+END:VALARM
+END:VEVENT
+END:VCALENDAR
