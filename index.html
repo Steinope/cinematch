@@ -431,6 +431,8 @@ nav.tabs{scroll-behavior:smooth;-webkit-overflow-scrolling:touch}nav.tabs::-webk
 .sr .stt{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;margin-top:3px;background:var(--tint)}
 .sr .stt.on{background:var(--violet);color:var(--bg)}.sr .stt.ev{background:var(--coral);color:#fff}
 .sempty{text-align:center;padding:18px 6px}
+/* Intégration Chez Nous (bouton 🏠 quand Ciné-match est ouvert dans l'appli maison) */
+.tl{display:flex;align-items:center;gap:10px}.hb[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -446,7 +448,7 @@ nav.tabs{scroll-behavior:smooth;-webkit-overflow-scrolling:touch}nav.tabs::-webk
  <h3 id="imTitle"></h3><p class="im-n" id="imNext"></p>
  <div class="im-act"><button class="btn pri" id="imGo">Voir les séances</button><button class="btn" id="imLater">Continuer à swiper</button></div></div></div>
 <header><div class="wrap">
- <div class="top"><div><div class="logo">Ciné<span>·</span>match</div><div class="sub" id="week">Au Caméo, Namur</div></div>
+ <div class="top"><div class="tl"><button class="btn s gear hb" id="homeBtn" hidden aria-label="Retour à Chez Nous">🏠</button><div><div class="logo">Ciné<span>·</span>match</div><div class="sub" id="week">Au Caméo, Namur</div></div></div>
  <div class="topr"><span class="sub" id="me"></span><button class="btn s gear" id="srchBtn" aria-label="Rechercher un film">🔍<span class="gl"> Rechercher</span></button><button class="btn s gear" id="gear" aria-label="Réglages">⚙<span class="gl"> Réglages</span></button></div></div>
  <nav class="tabs" aria-label="Vues"><a href="#swiper"><i aria-hidden="true">♥</i><span>Swiper</span></a><a href="#matchs"><i aria-hidden="true">✦</i><span>Matchs</span><span class="badge" id="nb">0</span></a><a href="#avoir"><i aria-hidden="true">↺</i><span>À voir</span><span class="badge" id="nbA" hidden>0</span></a><a href="#vus"><i aria-hidden="true">✓</i><span>Vus</span></a><a href="#programme"><i aria-hidden="true">◷</i><span>Horaires</span></a><a href="#affiche"><i aria-hidden="true">▦</i><span>Affiche</span></a><a href="#events"><i aria-hidden="true">✷</i><span>Événements</span></a></nav>
 </div></header>
@@ -1271,6 +1273,7 @@ const VAPID='BPJND5bzmhFSZIZWyCIAeUUT3xVt7KSam2of9vCXwnFKaR0kLc4HMJbxT1EmOSWKsgE
 const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 function pushOn(){try{return 'Notification' in window&&Notification.permission==='granted'&&!!localStorage.getItem('cm-push')}catch(e){return false}}
 function paintPush(){const i=document.getElementById('pushInfo'),b=document.getElementById('pushBtn');
+ if(document.documentElement.classList.contains('emb')){i.textContent="Dans Chez Nous, la notif du mardi se règle depuis l'accueil (⚙ en haut à droite).";b.hidden=true;return}
  if(isIOS&&!standalone){i.textContent="Sur iPhone, les notifications marchent seulement dans l'app installée : Safari › Partager › « Sur l'écran d'accueil », puis ouvre Ciné-match depuis son icône et reviens ici.";b.hidden=true;return}
  if(!('Notification' in window)||!('serviceWorker' in navigator)||!('PushManager' in window)){i.textContent="Ce navigateur ne gère pas les notifications.";b.hidden=true;return}
  b.hidden=false;if(Notification.permission==='denied'){i.textContent="Notifications refusées. Pour les réactiver : Réglages de l'iPhone › Notifications › Ciné-match.";b.hidden=true;return}
@@ -1511,6 +1514,11 @@ const NAMES={valentin:'Valentin',elisa:'Elisa'};let P='';
  const check=async()=>{if(document.visibilityState!=='visible'||!base||Date.now()-last<60000)return;last=Date.now();const v=await ver();
   if(v&&v!==base){try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()}};
  document.addEventListener('visibilitychange',check);addEventListener('pageshow',e=>{if(e.persisted)check()});addEventListener('focus',check)})();
+</script>
+<script>/* Intégration Chez Nous : Ciné-match ouvert dans maison.html (iframe) affiche un bouton 🏠 de retour */
+(()=>{let emb=false;try{emb=window.top!==window&&window.parent.location.origin===location.origin}catch(e){}if(!emb)return;
+ document.documentElement.classList.add('emb');const b=document.getElementById('homeBtn');b.hidden=false;
+ b.addEventListener('click',()=>parent.postMessage({cn:'home'},location.origin))})();
 </script>
 </body>
 </html>
