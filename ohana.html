@@ -715,7 +715,7 @@ function renderCountdown(){const s=tripState();
  else{['cdD','cdH','cdM','cdS'].forEach(i=>$(i).textContent='0');$('tMsg').textContent=s.k==='during'?`Vous y êtes ! Jour ${s.day} sur 8 🌴`:'Que de beaux souvenirs de Marrakech 💛'}}
 function renderTrip(){
  const items=Object.keys(trip).length?trip:TRIP_DEF;
- const arr=Object.entries(items).map(([id,x])=>({id,...x})).filter(x=>x&&typeof x.t==='string');
+ const arr=Object.entries(items).map(([id,x])=>({id,...x})).filter(x=>x&&typeof x.t==='string').sort((a,b)=>((a.at||0)-(b.at||0))||a.id.localeCompare(b.id));
  const row=x=>`<div class="it${x.d?' on':''}" data-tid="${x.id}"><button class="ck" type="button" data-tck aria-label="${x.d?'Décocher':'Cocher'} ${esc(x.t)}">${x.d?'✓':''}</button><span class="t" data-tck>${esc(x.t)}</span><button class="x" type="button" data-tdel aria-label="Supprimer ${esc(x.t)}">✕</button></div>`;
  const prep=arr.filter(x=>x.l==='prep'),env=arr.filter(x=>x.l!=='prep');
  const done=prep.filter(x=>x.d).length;
