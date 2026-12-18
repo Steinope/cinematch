@@ -671,6 +671,18 @@ nav.tabs a>span:nth-child(2){white-space:nowrap}
 .npref input{width:46px;height:28px;appearance:none;-webkit-appearance:none;border-radius:14px;background:#E3D8C0;position:relative;cursor:pointer;transition:.2s;flex:none}
 .npref input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:.2s}
 .npref input:checked{background:#7BC96F}.npref input:checked::after{left:21px}
+
+/* bulles de notifs */
+.app .bub{position:relative}
+.app .bub[data-n]::after,nav.tabs a[data-n]::after{content:attr(data-n);position:absolute;display:grid;place-items:center;background:linear-gradient(#FF7A7A,#F04848);color:#fff;font:800 13px/1 Nunito,sans-serif;border:3px solid #fff;box-shadow:0 3px 0 rgba(190,50,50,.35);animation:nbPop .5s cubic-bezier(.3,1.7,.5,1),nbWig 5s 1.5s ease-in-out infinite;pointer-events:none;z-index:2;white-space:nowrap}
+.app .bub[data-n]::after{top:-7px;right:-7px;min-width:28px;height:28px;padding:0 6px;border-radius:14px}
+nav.tabs a[data-n]::after{top:2px;left:calc(50% + 6px);min-width:21px;height:21px;padding:0 4px;border-radius:11px;font-size:11px;border-width:2px}
+#v-accueil [data-news]{position:relative;overflow:visible!important}
+#v-accueil [data-news]::before{content:attr(data-news);position:absolute;top:-11px;right:14px;z-index:3;background:linear-gradient(#FF7A7A,#F04848);color:#fff;font:800 12.5px/1 Nunito,sans-serif;padding:6px 11px;border-radius:14px;border:2.5px solid #fff;box-shadow:0 3px 0 rgba(190,50,50,.3);animation:nbPop .5s cubic-bezier(.3,1.7,.5,1),nbWig 6s 2s ease-in-out infinite;pointer-events:none;white-space:nowrap}
+#wLet[data-news]::before{display:none}
+@keyframes nbPop{0%{transform:scale(0)}100%{transform:scale(1)}}
+@keyframes nbWig{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(-12deg) scale(1.1)}94%{transform:rotate(10deg) scale(1.1)}97%{transform:rotate(-5deg)}}
+@media(prefers-reduced-motion:reduce){[data-n]::after,[data-news]::before{animation:none!important}}
 </style>
 </head>
 <body>
@@ -856,10 +868,10 @@ nav.tabs a>span:nth-child(2){white-space:nowrap}
 
 <nav class="tabs" aria-label="Sections" id="tabs">
  <a href="#accueil"><span data-ic="home" data-s="30"></span><span>Accueil</span></a>
- <a href="#courses"><span data-ic="courses" data-s="30"></span><span>Courses</span><span class="badge" id="nbC" hidden>0</span></a>
+ <a href="#courses"><span data-ic="courses" data-s="30"></span><span>Courses</span></a>
  <a href="#agenda"><span data-ic="agenda" data-s="30"></span><span>Agenda</span></a>
  <a href="#tricount"><span data-ic="tricount" data-s="30"></span><span>Tricount</span></a>
- <a href="#lettres"><span data-ic="lettres" data-s="30"></span><span>Lettres</span><span class="badge" id="nbL" hidden>0</span></a>
+ <a href="#lettres"><span data-ic="lettres" data-s="30"></span><span>Lettres</span></a>
  <a href="#cine"><span data-ic="cine" data-s="30"></span><span>Ciné</span></a>
  <a href="#nous"><span data-ic="nous" data-s="30"></span><span>Nous deux</span></a>
  <a href="#meteo"><span data-ic="meteo" data-s="30"></span><span>Météo</span></a>
@@ -933,6 +945,7 @@ nav.tabs a>span:nth-child(2){white-space:nowrap}
  <div class="row" style="margin-top:18px"><button class="btn" data-close>Fermer</button></div>
 </div></div>
 <div id="toast" role="status" aria-live="polite"></div>
+<div hidden><span id="nbC"></span><span id="nbL"></span></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -1244,7 +1257,7 @@ const VIEWS=['accueil','courses','poubelles','wish','lettres','voyage','agenda',
 function markTab(v){document.querySelectorAll('nav.tabs a').forEach(a=>{const on=a.getAttribute('href')==='#'+v;if(on){a.setAttribute('aria-current','page');const n=$('tabs'),r=a.offsetLeft-n.clientWidth/2+a.offsetWidth/2;n.scrollTo({left:r,behavior:document.body.dataset.ready?'smooth':'auto'})}else a.removeAttribute('aria-current')})}
 function route(){let v=(location.hash||'#accueil').slice(1);
  if(v==='cine'){markTab('cine');openCine();return}
- closeCine();if(!VIEWS.includes(v))v='accueil';
+ closeCine();if(!VIEWS.includes(v))v='accueil';if(v!=='accueil')markSeen(v);setTimeout(paintNews,400);
  VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);document.body.dataset.view=v;
  markTab(v);
  scrollTo(0,0)}
@@ -1270,7 +1283,7 @@ function tips(){const t=[],on=NAMES[OTHER()]||'',h=now().getHours();
   const late=Object.values(taches).filter(x=>((x.f||7)-(x.last?Math.floor((Date.now()-x.last)/864e5):999))<0).length;if(late)t.push(late+' tâche'+(late>1?'s':'')+' en retard à la maison 🧹');
   const ag=evOn(k).filter(e=>e.k==='user');if(ag.length)t.push('Aujourd\'hui : '+ag.map(e=>e.t).join(', ')+' 📅')}catch(e){}
  if(!t.length)t.push('Tout est calme sur l\'île aujourd\'hui 🌺');return t}
-function renderTip(adv){try{updateMail()}catch(e){}const t=tips();if(adv)tipI++;const s=t[tipI%t.length];const b=$('bubble');if(!b)return;
+function renderTip(adv){try{updateMail();paintNews()}catch(e){}const t=tips();if(adv)tipI++;const s=t[tipI%t.length];const b=$('bubble');if(!b)return;
  if($('tip').textContent!==s){$('tip').textContent=s;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
  b.querySelector('.bnext').style.visibility=t.length>1?'visible':'hidden'}
 $('bubble').addEventListener('click',()=>renderTip(true));
@@ -1634,6 +1647,39 @@ const NPREFS=[['lettres','💌 Nouvelle lettre'],['pings','💗 « Je pense à t
 let nprefs={};
 function renderNPrefs(){const box=$('nPrefs');if(!box)return;const m=nprefs[me]||{};box.innerHTML='<p class="sub" style="margin:10px 0 2px">Ce que tu veux recevoir :</p>'+NPREFS.map(([k,l])=>`<label class="npref"><span>${l}</span><input type="checkbox" data-np="${k}" ${m[k]===false?'':'checked'}></label>`).join('')}
 document.addEventListener('change',e=>{const c=e.target.closest('[data-np]');if(!c||!db)return;nprefs[me]=nprefs[me]||{};nprefs[me][c.dataset.np]=c.checked;save(mdoc('notifs').set({[me]:{[c.dataset.np]:c.checked}},{merge:true}))});
+
+/* ---------- Bulles de nouveautés (applis, onglets, widgets) ---------- */
+const seenK=k=>{try{return +localStorage.getItem('oh-seen-'+k)||0}catch(e){return 0}};
+function markSeen(v){try{localStorage.setItem('oh-seen-'+v,String(Date.now()))}catch(e){}}
+['courses','agenda','tricount','wish','souvenirs','nous'].forEach(k=>{if(!seenK(k))markSeen(k)});
+const plur=(n,a,b)=>n+' '+(n>1?b:a);
+function newsMap(){const o=OTHER(),on=NAMES[o]||'',m={};const nb=(obj,k,f)=>Object.values(obj||{}).filter(x=>x&&x.by===o&&(x.at||0)>seenK(k)&&(!f||f(x))).length;
+ const k=todayIso(),h=now().getHours();
+ const un=Object.values(letters).filter(x=>x.to===me&&!x.read).length;if(un)m.lettres=[un,'💌 '+plur(un,'lettre non lue','lettres non lues')];
+ let n=nb(items,'courses',x=>!x.d);if(n)m.courses=[n,'🛒 '+plur(n,'ajout de '+on,'ajouts de '+on)];
+ n=nb(agenda,'agenda');const td=Object.values(agenda).filter(x=>x.d===k).length;if(n)m.agenda=[n,'📅 '+plur(n,'nouvel événement','nouveaux événements')];else if(td)m.agenda=['•','📅 '+plur(td,'événement aujourd\'hui','événements aujourd\'hui')];
+ n=nb(deps,'tricount',x=>x.kind!=='remb');if(n)m.tricount=[n,'💸 '+plur(n,'nouvelle dépense','nouvelles dépenses')];
+ const q=quest[k]||{};let qn=0,ql='';if(q[o]&&!q[me]){qn=1;ql='💬 '+on+' a répondu !'}else if(!q[me]){qn=1;ql='💬 Nouvelle question'}
+ const hm=humeur[o];if(hm&&hm.d===k&&(hm.at||0)>seenK('nous')){qn++;ql=ql||('🌤️ Humeur de '+on+' : '+hm.e)}
+ if(qn)m.nous=[qn,ql];
+ const late=Object.values(taches).filter(x=>((x.f||7)-(x.last?Math.floor((Date.now()-x.last)/864e5):999))<0).length;if(late)m.maison=[late,'🧹 '+plur(late,'tâche en retard','tâches en retard')];
+ const nx=upcoming(1)[0];if(nx&&dayDiff(nx)===1&&!sorti[nx]&&h>=12)m.poubelles=['!','🗑️ À sortir ce soir'];else if(nx&&dayDiff(nx)===0&&!sorti[nx]&&h<10)m.poubelles=['!','🗑️ Collecte ce matin'];
+ n=nb(wish,'wish');if(n)m.wish=[n,'🎁 '+plur(n,'nouvelle envie','nouvelles envies')];
+ n=nb(album,'souvenirs')+nb(bucket,'souvenirs');const dz=Object.values(dates).some(x=>x&&x.md===k.slice(5));if(dz)m.souvenirs=['🎉','🎉 C\'est le grand jour !'];else if(n)m.souvenirs=[n,'📸 '+plur(n,'nouveauté','nouveautés')];
+ const wd=typeof wxDay==='function'?wxDay(0):null;if(wd){if(isSnow(wd.code))m.meteo=['❄️','❄️ Neige aujourd\'hui'];else if(wd.pp>=50||isRain(wd.code))m.meteo=['☂️','☂️ Pluie prévue'];else if(wd.amax<=1)m.meteo=['🥶','🥶 Grand froid'];}
+ try{const tot=(ile.shells.valentin||0)+(ile.shells.elisa||0),spent=DECOS.filter(d=>ile.deco&&ile.deco[d.id]).reduce((a,d)=>a+d.p,0);if(DECOS.some(d=>!(ile.deco||{})[d.id]&&d.p<=tot-spent))m.ile=['+','🛍️ Une déco à s\'offrir']}catch(e){}
+ const s=tripState();if(s.k==='before'&&s.days<=30)m.voyage=['J-'+s.days,'🐪 Plus que '+s.days+' jours'];else if(s.k==='during')m.voyage=['🌴','🌴 On y est !'];
+ return m}
+const WIDG={lettres:'wLet',courses:'wCourses',agenda:'wAgenda',tricount:'wTc',nous:'wQuest',maison:'wTaches',poubelles:'wPoub',souvenirs:'wSouv',meteo:'wMeteo',voyage:'wTrip'};
+let _nf=0;
+function paintNews(){cancelAnimationFrame(_nf);_nf=requestAnimationFrame(()=>{let m={};try{m=newsMap()}catch(e){}
+ const cur=document.body.dataset.view;if(cur&&m[cur]&&!['lettres','maison','poubelles','meteo','voyage','ile'].includes(cur)&&!(cur==='nous'&&m.nous&&/question|répondu/.test(m.nous[1]))){markSeen(cur);try{m=newsMap()}catch(e){}}
+ const set=(el,a,v)=>{if(!el)return;if(v==null){el.removeAttribute(a)}else if(el.getAttribute(a)!==String(v))el.setAttribute(a,String(v))};
+ document.querySelectorAll('#apps .app').forEach(a=>set(a.querySelector('.bub'),'data-n',m[a.getAttribute('href').slice(1)]?.[0]));
+ document.querySelectorAll('nav.tabs a').forEach(a=>{const id=a.getAttribute('href').slice(1);set(a,'data-n',id==='accueil'?null:m[id]?.[0])});
+ Object.entries(WIDG).forEach(([id,w])=>set($(w),'data-news',m[id]?.[1]));
+ const tot=Object.values(m).filter(x=>typeof x[0]==='number').reduce((a,x)=>a+x[0],0);set(document.querySelector('nav.tabs a[href="#accueil"]'),'data-n',document.body.dataset.view!=='accueil'&&tot?tot:null)})}
+setInterval(paintNews,5000);
 /* ---------- Réglages & notifications ---------- */
 const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 function pushOn(){try{return 'Notification' in window&&Notification.permission==='granted'&&!!localStorage.getItem('cn-push')}catch(e){return false}}
