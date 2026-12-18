@@ -661,6 +661,16 @@ button.x{border:0;background:transparent;color:var(--brown2);font-size:18px;curs
 #v-accueil>.off{display:none!important}
 .homeedit{display:block;margin:6px auto 0;border:0;background:none;color:var(--brown2);font:800 15px Nunito,sans-serif;padding:12px;cursor:pointer}
 .tdo{display:flex;flex-direction:column;align-items:center}
+
+/* barre du bas : toutes les sections, glissable */
+nav.tabs{display:flex!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent)}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:0 0 calc((100% - 22px)/5.4);scroll-snap-align:center}
+nav.tabs a>span:nth-child(2){white-space:nowrap}
+.npref{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:2px dotted var(--line2);font-weight:800}
+.npref input{width:46px;height:28px;appearance:none;-webkit-appearance:none;border-radius:14px;background:#E3D8C0;position:relative;cursor:pointer;transition:.2s;flex:none}
+.npref input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:.2s}
+.npref input:checked{background:#7BC96F}.npref input:checked::after{left:21px}
 </style>
 </head>
 <body>
@@ -844,12 +854,21 @@ button.x{border:0;background:transparent;color:var(--brown2);font-size:18px;curs
 
 </main>
 
-<nav class="tabs" aria-label="Sections">
+<nav class="tabs" aria-label="Sections" id="tabs">
  <a href="#accueil"><span data-ic="home" data-s="30"></span><span>Accueil</span></a>
  <a href="#courses"><span data-ic="courses" data-s="30"></span><span>Courses</span><span class="badge" id="nbC" hidden>0</span></a>
  <a href="#agenda"><span data-ic="agenda" data-s="30"></span><span>Agenda</span></a>
  <a href="#tricount"><span data-ic="tricount" data-s="30"></span><span>Tricount</span></a>
  <a href="#lettres"><span data-ic="lettres" data-s="30"></span><span>Lettres</span><span class="badge" id="nbL" hidden>0</span></a>
+ <a href="#cine"><span data-ic="cine" data-s="30"></span><span>Ciné</span></a>
+ <a href="#nous"><span data-ic="nous" data-s="30"></span><span>Nous deux</span></a>
+ <a href="#meteo"><span data-ic="meteo" data-s="30"></span><span>Météo</span></a>
+ <a href="#maison"><span data-ic="maison" data-s="30"></span><span>Maison</span></a>
+ <a href="#poubelles"><span data-ic="poubelles" data-s="30"></span><span>Poubelles</span></a>
+ <a href="#wish"><span data-ic="wish" data-s="30"></span><span>Wishlist</span></a>
+ <a href="#souvenirs"><span data-ic="souvenirs" data-s="30"></span><span>Souvenirs</span></a>
+ <a href="#voyage"><span data-ic="voyage" data-s="30"></span><span>Voyage</span></a>
+ <a href="#ile"><span data-ic="ile" data-s="30"></span><span>Île</span></a>
 </nav>
 
 <div id="cine" hidden></div>
@@ -907,9 +926,10 @@ button.x{border:0;background:transparent;color:var(--brown2);font-size:18px;curs
  <h3 id="setT"><span data-ic="shell" data-s="28"></span>Réglages</h3>
  <p class="sub" id="meInfo"></p>
  <div class="row"><button class="btn s" id="swapWho">Changer de personne</button></div>
- <h3 style="margin-top:18px;font-size:17px">Notification du mardi</h3>
+ <h3 style="margin-top:18px;font-size:17px">🔔 Notifications</h3>
  <p class="sub" id="pushInfo"></p>
  <div class="row"><button class="btn s pri" id="pushBtn" hidden></button></div>
+ <div id="nPrefs"></div>
  <div class="row" style="margin-top:18px"><button class="btn" data-close>Fermer</button></div>
 </div></div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -1221,11 +1241,12 @@ addEventListener('message',e=>{if(e.origin!==location.origin)return;if(e.data&&e
 
 /* ---------- Navigation ---------- */
 const VIEWS=['accueil','courses','poubelles','wish','lettres','voyage','agenda','tricount','nous','maison','souvenirs','ile','meteo'];
+function markTab(v){document.querySelectorAll('nav.tabs a').forEach(a=>{const on=a.getAttribute('href')==='#'+v;if(on){a.setAttribute('aria-current','page');const n=$('tabs'),r=a.offsetLeft-n.clientWidth/2+a.offsetWidth/2;n.scrollTo({left:r,behavior:document.body.dataset.ready?'smooth':'auto'})}else a.removeAttribute('aria-current')})}
 function route(){let v=(location.hash||'#accueil').slice(1);
- if(v==='cine'){openCine();return}
+ if(v==='cine'){markTab('cine');openCine();return}
  closeCine();if(!VIEWS.includes(v))v='accueil';
  VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);document.body.dataset.view=v;
- document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ markTab(v);
  scrollTo(0,0)}
 addEventListener('hashchange',route);
 
@@ -1607,6 +1628,12 @@ function updateMail(){const un=Object.values(letters).filter(x=>x.to===me&&!x.re
  if(mb){mb.classList.toggle('full',un>0);$('mbN').textContent=un;mb.setAttribute('aria-label',un?`${un} lettre${un>1?'s':''} dans ta boîte aux lettres`:'Boîte aux lettres vide')}
  try{if(navigator.setAppBadge){if(un+pg)navigator.setAppBadge(un+pg);else navigator.clearAppBadge()}}catch(e){}}
 
+
+/* ---------- Préférences de notifications (lues par le serveur GitHub) ---------- */
+const NPREFS=[['lettres','💌 Nouvelle lettre'],['pings','💗 « Je pense à toi »'],['question','💬 Question du jour'],['agenda','📅 Événement ajouté + rappel du jour'],['depenses','💸 Dépense ajoutée'],['poub','🗑️ Poubelles à sortir (19h)'],['meteo','🌤️ Météo de Spritz (7h30)'],['dates','🎂 Dates importantes'],['bilan','🏆 Bilan de la semaine (dimanche)']];
+let nprefs={};
+function renderNPrefs(){const box=$('nPrefs');if(!box)return;const m=nprefs[me]||{};box.innerHTML='<p class="sub" style="margin:10px 0 2px">Ce que tu veux recevoir :</p>'+NPREFS.map(([k,l])=>`<label class="npref"><span>${l}</span><input type="checkbox" data-np="${k}" ${m[k]===false?'':'checked'}></label>`).join('')}
+document.addEventListener('change',e=>{const c=e.target.closest('[data-np]');if(!c||!db)return;nprefs[me]=nprefs[me]||{};nprefs[me][c.dataset.np]=c.checked;save(mdoc('notifs').set({[me]:{[c.dataset.np]:c.checked}},{merge:true}))});
 /* ---------- Réglages & notifications ---------- */
 const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 function pushOn(){try{return 'Notification' in window&&Notification.permission==='granted'&&!!localStorage.getItem('cn-push')}catch(e){return false}}
@@ -1614,8 +1641,8 @@ function paintSet(){$('meInfo').textContent='Connecté·e en tant que '+(NAMES[m
  if(isIOS&&!standalone){i.textContent="Sur iPhone, les notifications marchent seulement dans l'app installée : Safari › Partager › « Sur l'écran d'accueil », puis ouvre Ohana depuis son icône.";b.hidden=true;return}
  if(!('Notification' in window)||!('PushManager' in window)){i.textContent="Ce navigateur ne gère pas les notifications.";b.hidden=true;return}
  if(Notification.permission==='denied'){i.textContent="Notifications refusées. Pour les réactiver : Réglages de l'iPhone › Notifications › Ohana.";b.hidden=true;return}
- const on=pushOn();b.hidden=false;i.textContent=on?"✓ Activée sur ce téléphone : chaque mardi, le nouveau programme du Caméo.":"Reçois une notif chaque mardi quand le nouveau programme du Caméo est en ligne.";
- b.textContent=on?'🔄 Réactiver':'🔔 Activer la notif du mardi'}
+ const on=pushOn();b.hidden=false;i.textContent=on?"✓ Activées sur ce téléphone. Lettres, cœurs, poubelles, météo… arrivent même appli fermée (quelques minutes de délai).":"Active-les pour recevoir les lettres, les cœurs, le rappel des poubelles et la météo de Spritz, même appli fermée.";
+ b.textContent=on?'🔄 Réactiver':'🔔 Activer les notifications'}
 $('pushBtn').onclick=async()=>{const i=$('pushInfo');i.textContent='Activation…';
  try{const p=await Notification.requestPermission();if(p!=='granted'){paintSet();return}
   const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
@@ -1623,7 +1650,7 @@ $('pushBtn').onclick=async()=>{const i=$('pushInfo');i.textContent='Activation�
   try{localStorage.setItem('cn-push',tok)}catch(e){}
   await db.doc(P+'/votes/'+me).set({pt:tok},{merge:true});paintSet();toast('🔔 Notifications activées !')}
  catch(e){i.textContent="Impossible d'activer les notifications ("+(e.message||e)+")."}};
-$('gear').onclick=()=>{paintSet();$('set').hidden=false};
+$('gear').onclick=()=>{paintSet();renderNPrefs();$('set').hidden=false};
 $('set').addEventListener('click',e=>{if(e.target===$('set')||e.target.closest('[data-close]'))$('set').hidden=true});
 $('swapWho').onclick=()=>{try{localStorage.removeItem('cm-who')}catch(e){}location.reload()};
 
@@ -1660,6 +1687,7 @@ $('swapWho').onclick=()=>{try{localStorage.removeItem('cm-who')}catch(e){}locati
   dsnap('dates',x=>{dates=x.items||{};renderSouv();renderAgenda()});
   snap('album',n=>{album=n;renderSouv()});
   snap('bucket',n=>{bucket=n;renderSouv()});
+  dsnap('notifs',x=>{nprefs=x;renderNPrefs()});
   dsnap('ile',x=>{ile={shells:Object.assign({valentin:0,elisa:0},x.shells||{}),deco:x.deco||{}};renderShells()});
   try{if(pushOn())firebase.messaging().onMessage(m=>{const n=m.notification||m.data||{};toast((n.title?n.title+' · ':'')+(n.body||''))})}catch(e){}};
  if(code)$('gCode').hidden=true;
