@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icon-oh-180.png">
 <link rel="icon" href="icon-oh-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=Inter+Tight:wght@500;800&display=swap" rel="stylesheet">
 <style>
 /* Ohana : l'île de Valentin et Elisa. Ambiance île tropicale douce : lagon turquoise, sable chaud,
    hibiscus, palmiers. Polices rondes (Fredoka + Nunito), cartes en bulles, petites icônes kawaii
@@ -113,7 +113,7 @@ nav.tabs .badge{position:absolute;top:3px;left:calc(50% + 10px);background:var(-
 nav.tabs .badge[hidden]{display:none}
 section[hidden]{display:none}
 /* Ciné-match intégré : plein écran au-dessus de tout */
-#cine{position:fixed;inset:0;z-index:80;background:light-dark(#FFF6E0,#1B1230);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#cine{position:fixed;inset:0;z-index:80;background:#14181C;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #cine[hidden]{display:none}
 #cine iframe{border:0;width:100%;height:100%;display:block}
 /* Feuilles */
@@ -129,6 +129,29 @@ section[hidden]{display:none}
 #gate input{width:100%;min-height:50px;border-radius:25px;border:3px solid var(--line);background:var(--card);padding:0 16px;margin-top:6px;text-align:center;font-weight:700}
 #toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:#1E4A5A;color:#fff;border:3px solid var(--sun);padding:12px 16px;border-radius:20px;font-size:14px;font-weight:800;max-width:min(92vw,420px);z-index:95;transition:opacity .25s,transform .25s;pointer-events:none}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+/* Transition île -> cinéma (et retour) : un cercle sombre façon Letterboxd s'ouvre depuis le doigt */
+#trans{position:fixed;inset:0;z-index:85;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#fff;pointer-events:none;
+ background:radial-gradient(60% 40% at 20% 10%,rgba(255,128,0,.22),transparent 70%),radial-gradient(55% 40% at 85% 20%,rgba(64,188,244,.2),transparent 70%),radial-gradient(70% 45% at 50% 100%,rgba(0,224,84,.16),transparent 70%),#14181C}
+#trans[hidden]{display:none}#trans [hidden]{display:none!important}
+#trans .tr-dots{display:flex;gap:10px}
+#trans .tr-dots i{width:26px;height:26px;border-radius:50%;transform:scale(0)}
+#trans .tr-dots i:nth-child(1){background:#FF8000}#trans .tr-dots i:nth-child(2){background:#00E054}#trans .tr-dots i:nth-child(3){background:#40BCF4}
+#trans .tr-t{font:800 38px/1 Inter Tight,sans-serif;letter-spacing:-1px;opacity:0}#trans .tr-t span{color:#00E054}
+#trans .tr-s{font:500 14px Inter Tight,sans-serif;color:#9AABBB;opacity:0;letter-spacing:.3px}
+#trans .tr-h{font-size:46px;opacity:0}
+#trans.in{animation:trIn .62s cubic-bezier(.75,0,.2,1) both}
+#trans.in .tr-dots i{animation:trDot .5s cubic-bezier(.3,1.7,.5,1) both}
+#trans.in .tr-dots i:nth-child(1){animation-delay:.32s}#trans.in .tr-dots i:nth-child(2){animation-delay:.42s}#trans.in .tr-dots i:nth-child(3){animation-delay:.52s}
+#trans.in .tr-t{animation:trUp .45s ease .6s both}#trans.in .tr-s{animation:trUp .45s ease .72s both}
+#trans.in.out{animation:trFade .38s ease both}
+#trans.back{animation:trBack .55s cubic-bezier(.75,0,.2,1) .12s both}
+#trans.back .tr-h{animation:trPop .5s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes trIn{from{clip-path:circle(0 at var(--x,50%) var(--y,50%))}to{clip-path:circle(150vmax at var(--x,50%) var(--y,50%))}}
+@keyframes trBack{from{clip-path:circle(150vmax at var(--x,50%) var(--y,50%))}to{clip-path:circle(0 at var(--x,50%) var(--y,50%))}}
+@keyframes trFade{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.06)}}
+@keyframes trDot{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes trUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes trPop{0%{opacity:0;transform:scale(.3) rotate(-30deg)}60%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .bobbing{animation:bob 3s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -179,6 +202,7 @@ section[hidden]{display:none}
 </nav>
 
 <div id="cine" hidden></div>
+<div id="trans" hidden aria-hidden="true"><div class="tr-dots"><i></i><i></i><i></i></div><div class="tr-t">Ciné<span>·</span>match</div><div class="tr-s">Au Caméo, Namur</div><div class="tr-h" hidden>🌺</div></div>
 
 <div class="sheet" id="set" hidden><div class="sin" role="dialog" aria-modal="true" aria-labelledby="setT">
  <h3 id="setT"><span data-ic="shell" data-s="28"></span>Réglages</h3>
@@ -304,15 +328,29 @@ $('clearDone').onclick=async()=>{const done=Object.entries(items).filter(([,x])=
  b.commit().then(()=>toast('🧹 Liste nettoyée')).catch(()=>toast("Pas de connexion : réessaie."))};
 
 /* ---------- Ciné-match intégré ---------- */
-let cineLoaded=false;
-function openCine(){const c=$('cine');if(!cineLoaded){c.innerHTML='<iframe src="index.html" title="Ciné-match" allow="clipboard-write"></iframe>';cineLoaded=true}c.hidden=false}
+let cineLoaded=false,tTimers=[];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lastPt=null;document.addEventListener('pointerdown',e=>{lastPt=[e.clientX,e.clientY]},true);
+function trReset(){tTimers.forEach(clearTimeout);tTimers=[];const tr=$('trans');tr.className='';tr.hidden=true}
+function openCine(){const c=$('cine'),tr=$('trans');if(!cineLoaded){c.innerHTML='<iframe src="index.html" title="Ciné-match" allow="clipboard-write"></iframe>';cineLoaded=true}
+ if(!c.hidden)return;trReset();c.hidden=false;if(RM||!document.body.dataset.ready)return;
+ const[x,y]=lastPt||[innerWidth/2,innerHeight-40];tr.style.setProperty('--x',x+'px');tr.style.setProperty('--y',y+'px');
+ tr.querySelector('.tr-h').hidden=true;['.tr-dots','.tr-t','.tr-s'].forEach(s=>tr.querySelector(s).hidden=false);
+ tr.hidden=false;void tr.offsetWidth;tr.className='in';
+ tTimers.push(setTimeout(()=>{tr.className='in out'},1250),setTimeout(trReset,1650))}
+function closeCine(){const c=$('cine'),tr=$('trans');if(c.hidden)return;trReset();
+ if(RM){c.hidden=true;return}
+ const tab=document.querySelector('nav.tabs a[href="#cine"]'),r=tab?tab.getBoundingClientRect():null;
+ tr.style.setProperty('--x',(r?r.left+r.width/2:innerWidth/2)+'px');tr.style.setProperty('--y',(r?r.top+r.height/2:innerHeight-40)+'px');
+ ['.tr-dots','.tr-t','.tr-s'].forEach(s=>tr.querySelector(s).hidden=true);tr.querySelector('.tr-h').hidden=false;
+ tr.hidden=false;void tr.offsetWidth;tr.className='back';c.hidden=true;tTimers.push(setTimeout(trReset,800))}
 addEventListener('message',e=>{if(e.origin!==location.origin)return;if(e.data&&e.data.cn==='home'){location.hash='#accueil'}});
 
 /* ---------- Navigation ---------- */
 const VIEWS=['accueil','courses','poubelles'];
 function route(){let v=(location.hash||'#accueil').slice(1);
  if(v==='cine'){openCine();return}
- $('cine').hidden=true;if(!VIEWS.includes(v))v='accueil';
+ closeCine();if(!VIEWS.includes(v))v='accueil';
  VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);
  document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  scrollTo(0,0)}
@@ -350,7 +388,7 @@ $('swapWho').onclick=()=>{try{localStorage.removeItem('cm-who')}catch(e){}locati
  const qs=new URLSearchParams(location.search).get('c');
  try{code=localStorage.getItem('cm-code');me=localStorage.getItem('cm-who')}catch(e){}
  if(qs&&/^\w{8,40}$/.test(qs)){code=qs;try{localStorage.setItem('cm-code',qs)}catch(e){}}
- route();renderAll();
+ route();renderAll();setTimeout(()=>document.body.dataset.ready='1',50);
  const start=()=>{$('gate').hidden=true;P='couples/'+code;renderAll();
   try{firebase.initializeApp(FBC)}catch(e){}db=firebase.firestore();
   db.collection(P+'/courses').onSnapshot(q=>{const n={};q.docs.forEach(d=>{const x=d.data();if(x&&typeof x.t==='string')n[d.id]={t:x.t,by:x.by||'',at:x.at||0,d:!!x.d}});items=n;renderCourses()},
