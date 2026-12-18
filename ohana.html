@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#7FD8E0">
+<meta name="theme-color" content="#7ED6E6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ohana">
@@ -154,6 +154,41 @@ section[hidden]{display:none}
 @keyframes trPop{0%{opacity:0;transform:scale(.3) rotate(-30deg)}60%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .bobbing{animation:bob 3s ease-in-out infinite}
+/* ===== Liquid Glass × île (déc. 2026) =====
+   Un décor d'île dessiné (#scene : ciel, nuages, soleil, lagon, plage) reste fixe derrière l'appli ;
+   toutes les surfaces sont en verre dépoli façon iOS par-dessus (flou, transparence, reflet en haut). */
+:root{--glass:light-dark(rgba(255,255,255,.52),rgba(14,38,50,.55));--gborder:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.14));
+ --ghi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.22));--blur:blur(20px) saturate(180%);
+ --gsh:inset 0 1px 0 var(--ghi),inset 0 -1px 0 light-dark(rgba(255,255,255,.25),rgba(255,255,255,.04)),0 10px 28px light-dark(rgba(30,74,90,.16),rgba(0,0,0,.4))}
+html{background:#7ED6E6}
+body{background:transparent}
+#scene{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#scene svg{display:block}
+@media(prefers-color-scheme:dark){#scene{filter:brightness(.42) saturate(1.25) hue-rotate(8deg)}html{background:#0F2A36}}
+header{background:transparent;padding-bottom:10px}
+header::after{display:none}
+.card,nav.tabs,.sin,.add input,#gate input{background:var(--glass)!important;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--gborder)!important;box-shadow:var(--gsh)!important}
+.card{border-radius:30px}
+.alert{background:linear-gradient(135deg,rgba(255,122,143,.82),rgba(255,94,126,.82))!important;border-color:rgba(255,255,255,.55)!important}
+.app .bub{background:color-mix(in srgb,var(--b,#fff) 60%,transparent);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--gborder);box-shadow:var(--gsh)}
+.app.soon .bub{background:var(--glass)}
+.app{text-shadow:0 1px 0 light-dark(rgba(255,255,255,.6),transparent)}
+.ibtn{background:var(--glass)!important;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--gborder);box-shadow:var(--gsh)}
+.btn{background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.12));border:1px solid var(--gborder);box-shadow:inset 0 1px 0 var(--ghi)}
+.btn.pri{background:linear-gradient(180deg,#3CCAD6,#1FA2B0);color:#fff;border-color:rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 16px rgba(31,162,176,.35)}
+.btn:active,.btn.pri:active{transform:scale(.96)}
+nav.tabs{background:light-dark(rgba(255,255,255,.45),rgba(14,38,50,.5))!important;border-radius:32px}
+nav.tabs a{color:var(--ink)}
+nav.tabs a[aria-current=page]{background:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.14));box-shadow:inset 0 1px 0 var(--ghi),0 2px 8px rgba(30,74,90,.12)}
+.sheet{background:rgba(15,42,54,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.list li,.it{border-top:1px solid light-dark(rgba(30,74,90,.10),rgba(255,255,255,.08))}
+.mini li,.it .by{background:light-dark(rgba(255,255,255,.65),rgba(255,255,255,.1))}
+.calh .ibtn{background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.1))!important}
+.sub{color:light-dark(#3F6977,#A9D3DC)}
+header .sub{opacity:1}
+h2{text-shadow:0 1px 0 light-dark(rgba(255,255,255,.7),transparent)}
+#gate{background:transparent}
+#toast{background:rgba(30,74,90,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -163,7 +198,25 @@ section[hidden]{display:none}
  <p class="sub" id="gErr"></p>
  <p><b>Qui es-tu ?</b></p><div class="row" style="justify-content:center"><button class="btn pri" data-who="valentin">Valentin</button><button class="btn pri" data-who="elisa">Elisa</button></div></div></div>
 
-<header><div class="sunb" aria-hidden="true"></div><div class="wrap"><div class="top"><div><div class="logo"><span class="bobbing" data-ic="hibiscus" data-s="34"></span>Ohana</div><div class="sub" id="today"></div></div>
+<div id="scene" aria-hidden="true"><svg viewBox="0 0 400 900" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ED6E6"/><stop offset=".55" stop-color="#CFF5F1"/></linearGradient>
+<linearGradient id="se" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ED3D6"/><stop offset="1" stop-color="#1E9FB0"/></linearGradient>
+<radialGradient id="su"><stop offset=".45" stop-color="#FFE48C"/><stop offset=".5" stop-color="#FFF2C2" stop-opacity=".7"/><stop offset="1" stop-color="#FFF2C2" stop-opacity="0"/></radialGradient>
+<g id="cl"><circle cx="20" cy="20" r="18"/><circle cx="44" cy="12" r="22"/><circle cx="70" cy="22" r="16"/><rect x="2" y="22" width="84" height="16" rx="8"/></g></defs>
+<rect width="400" height="900" fill="url(#sk)"/>
+<circle cx="318" cy="120" r="92" fill="url(#su)"/>
+<g fill="#fff" opacity=".92"><use href="#cl" transform="translate(40 150)"/><use href="#cl" transform="translate(220 250) scale(.8)"/><use href="#cl" transform="translate(120 330) scale(.55)" opacity=".8"/></g>
+<path d="M230 486 C250 462 330 458 360 486Z" fill="#F7DFA6"/><path d="M262 482c-2-18 2-30 8-40M300 480c1-15-1-24-4-32" stroke="#A8743F" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g fill="#3FA45A"><path d="M270 442c-10-4-20 0-24 6 8-3 16-3 24-6zM270 442c8-8 18-8 24-4-8 0-16 2-24 4zM270 442c-2-9 2-16 8-18-3 6-5 12-8 18z"/><path d="M296 448c-9-5-18-2-22 3 7-2 14-2 22-3zM296 448c7-7 16-7 21-3-7 0-14 1-21 3z"/></g>
+<rect y="484" width="400" height="260" fill="url(#se)"/>
+<g stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".45"><path d="M30 540q20-10 40 0t40 0"/><path d="M230 580q20-10 40 0t40 0"/><path d="M90 640q20-10 40 0t40 0"/><path d="M280 680q20-10 40 0t40 0"/></g>
+<path d="M0 730 C60 705 120 712 200 726 S340 744 400 720 V900 H0Z" fill="#FFE9BC"/>
+<path d="M0 744 C60 722 120 728 200 740 S340 756 400 734" stroke="#fff" stroke-width="5" fill="none" opacity=".7"/>
+<path transform="translate(70 820)" fill="#FF9B85" d="M0-14 4-4 14-3 6 4 9 14 0 8-9 14-6 4-14-3-4-4z"/>
+<g transform="translate(320 800)"><path d="M0 12C-10 12-15 4-13-6c5-7 21-7 26 0 2 10-3 18-13 18z" fill="#FFC4B8"/><path d="M0 12-7-6M0 12V-8M0 12 7-6" stroke="#F09A8A" stroke-width="1.8"/></g>
+<g fill="#E7C98A"><circle cx="210" cy="860" r="3"/><circle cx="150" cy="790" r="2.5"/><circle cx="260" cy="840" r="2"/></g>
+</svg></div>
+<header><div class="wrap"><div class="top"><div><div class="logo"><span class="bobbing" data-ic="hibiscus" data-s="34"></span>Ohana</div><div class="sub" id="today"></div></div>
  <button class="ibtn" id="gear" aria-label="Réglages"><span data-ic="shell" data-s="30"></span></button></div>
  <p class="hello" id="hello"></p></div></header>
 
@@ -357,7 +410,7 @@ function route(){let v=(location.hash||'#accueil').slice(1);
 addEventListener('hashchange',route);
 
 /* ---------- Accueil ---------- */
-function renderApps(){$('apps').innerHTML=APPS.map(a=>a.soon?`<span class="app soon"><span class="bub" style="background:${a.bg}">${ic(a.id,44)}</span>${a.n}</span>`:`<a class="app" href="#${a.id}"><span class="bub" style="background:${a.bg}">${ic(a.id,58)}</span>${a.n}</a>`).join('')}
+function renderApps(){$('apps').innerHTML=APPS.map(a=>a.soon?`<span class="app soon"><span class="bub" style="--b:${a.bg}">${ic(a.id,44)}</span>${a.n}</span>`:`<a class="app" href="#${a.id}"><span class="bub" style="--b:${a.bg}">${ic(a.id,58)}</span>${a.n}</a>`).join('')}
 function renderHead(){const d=now();$('today').textContent=cap(JOURS[d.getDay()])+' '+d.getDate()+' '+MOIS[d.getMonth()];
  const h=d.getHours(),n=NAMES[me]||'';$('hello').textContent=(h<5?'Bonne nuit':h<12?'Aloha':h<18?'Aloha':'Bonsoir')+(n?' '+n:'')+(h<18?' 🌴':' 🌙')}
 function renderAll(){renderHead();renderPoub();renderCourses()}
