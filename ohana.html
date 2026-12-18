@@ -344,22 +344,57 @@ nav.tabs a{font-size:11px}
 #gate .gin{background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.85);border-radius:32px;padding:26px 20px;box-shadow:inset 0 1px 0 #fff,0 16px 40px rgba(30,74,90,.2)}
 #gate .logo{color:#fff}
 
-/* ===== Style dessin animé vintage (années 30-60) =====
-   Fond peint « encre + aquarelle » (v-bg.jpg), soleil qui rebondit façon rubber hose,
-   nuages qui dérivent, palmier qui se dandine, grain de vieille pellicule et rayures. */
-#scene{background:#E9D9AE!important}
-.sc-sun{left:58%;top:9.5%;width:32%;transform-origin:50% 60%;animation:sc-bounce 1.6s ease-in-out infinite}
-@keyframes sc-bounce{0%,100%{transform:translateY(0) scale(1,1)}45%{transform:translateY(-6%) scale(.97,1.04)}55%{transform:translateY(-6%) scale(.97,1.04)}90%{transform:translateY(0) scale(1.05,.95)}}
-.sc-palm{animation:sc-wiggle 1.8s ease-in-out infinite!important}
-@keyframes sc-wiggle{0%,100%{transform:rotate(-1.6deg) skewX(1deg)}50%{transform:rotate(1.6deg) skewX(-1deg)}}
-.sc-crab{animation:sc-crab 24s ease-in-out infinite,sc-hop .5s ease-in-out infinite}
-@keyframes sc-hop{50%{translate:0 -6%}}
-.sc-grain{inset:-50%;background:url(v-grain.png);opacity:.32;mix-blend-mode:multiply;animation:sc-grain .5s steps(4) infinite}
-@keyframes sc-grain{0%{transform:translate(0,0)}25%{transform:translate(-7%,4%)}50%{transform:translate(5%,-6%)}75%{transform:translate(-3%,-2%)}100%{transform:translate(0,0)}}
-.sc-scratch{top:0;bottom:0;left:30%;width:2px;background:rgba(35,24,21,.18);animation:sc-scr 7s steps(1) infinite}
-@keyframes sc-scr{0%{left:22%;opacity:.8}8%{left:71%;opacity:0}20%{left:44%;opacity:.6}24%{opacity:0}55%{left:83%;opacity:.7}58%{opacity:0}80%{left:12%;opacity:.5}83%{opacity:0}}
-.sc-gl i{background:#FBF4E2;box-shadow:0 0 0 2px #231815}
-.logo{color:#FBF4E2!important;-webkit-text-stroke:2.2px #231815;paint-order:stroke fill;text-shadow:3px 3px 0 #C8473A!important;letter-spacing:.5px}
+
+/* ===== DA « petite île douillette » (inspiration Animal Crossing, dessins originaux) =====
+   Décor pastel ac-bg.jpg (lagon, plage, herbe à motifs, arbres ronds, fleurs, maisonnette),
+   nuages qui dérivent, papillons, vaguelettes. Interface : bulles crème, texte brun chaleureux,
+   gros boutons ronds « dodus ». Pas de flou (plus léger pour le téléphone). */
+:root{--ink:#6B5A43;--soft:#9C8A6E;--lagoon:#36B3AE;--glass:rgba(255,250,234,.95);--gborder:#FFFFFF;--ghi:#FFFFFF;--blur:none;
+ --gsh:0 5px 0 rgba(190,160,110,.35),0 12px 24px rgba(110,85,45,.12)}
+#scene{background:#BFEAFB!important}
+.sc-cl.c1{top:9.5%!important}.sc-cl.c2{top:18%!important}.sc-cl.c3{top:26%!important}
+.sc-gulls{top:30%!important}
+.sc-bg{image-rendering:auto}
+.ac-wave{left:0;top:52%;width:100%;height:3.2%;background:radial-gradient(circle at 20px 100%,transparent 18px,rgba(255,255,255,.8) 19px 23px,transparent 24px) 0 0/40px 100% repeat-x;opacity:.0;animation:ac-wave 6s ease-in-out infinite}
+@keyframes ac-wave{0%,100%{transform:translateY(0);opacity:.0}50%{transform:translateY(-35%);opacity:.75}}
+.ac-bf{width:5.5%;animation:ac-fly 18s ease-in-out infinite}
+.ac-bf.b1{left:20%;top:72%}.ac-bf.b2{left:62%;top:82%;animation-duration:22s;animation-delay:-8s}
+.ac-bf .wg{transform-box:fill-box;transform-origin:center;animation:ac-flap .35s ease-in-out infinite}
+@keyframes ac-flap{50%{transform:scaleX(.35)}}
+@keyframes ac-fly{0%,100%{transform:translate(0,0)}25%{transform:translate(160%,-120%)}50%{transform:translate(320%,20%)}75%{transform:translate(120%,90%)}}
+body{color:var(--ink)}
+.card,nav.tabs,.sin,.add input,#gate input,.seg2,.fld input{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.card{border:3px solid #fff!important;border-radius:32px}
+h2,h3,.big,.hello{color:var(--ink)}
+h2{text-shadow:0 2px 0 rgba(255,255,255,.9)}
+header .sub,.hello{color:#3E6B7A}
+.hello{font-weight:600}
+.logo{color:#fff!important;-webkit-text-stroke:0!important;text-shadow:0 3px 0 #36B3AE,0 5px 10px rgba(30,90,110,.3)!important}
+.btn{background:#FFFAEA;border:2px solid #fff;color:var(--ink);box-shadow:0 4px 0 rgba(190,160,110,.45)!important}
+.btn.pri{background:#7BC96F;border-color:#9BDB8F;color:#fff;box-shadow:0 4px 0 #4FA346!important;text-shadow:0 1px 0 rgba(0,0,0,.12)}
+.btn:active,.btn.pri:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.15)!important}
+.app .bub{border:3px solid #fff!important;box-shadow:0 5px 0 rgba(190,160,110,.4)!important;background:var(--b,#fff)!important}
+.app.soon .bub{background:rgba(255,250,234,.7)!important}
+.app{color:#4F6D78;text-shadow:0 1px 0 rgba(255,255,255,.9)}
+nav.tabs{background:rgba(255,250,234,.97)!important;border:3px solid #fff!important;box-shadow:0 5px 0 rgba(190,160,110,.4),0 12px 30px rgba(80,60,30,.18)!important}
+nav.tabs a{color:var(--soft)}
+nav.tabs a[aria-current=page]{background:#FCE38A;color:var(--ink);box-shadow:0 3px 0 #E8C55A}
+.ibtn{background:#FFFAEA!important;border:3px solid #fff!important;box-shadow:0 4px 0 rgba(190,160,110,.45)!important}
+.alert{background:#FF9E7A!important;border-color:#FFC2AA!important;box-shadow:0 5px 0 #E07A55,0 12px 24px rgba(110,85,45,.12)!important}
+.wlet{background:#FF9EC4!important;border-color:#FFC7DD!important;box-shadow:0 5px 0 #E27AA5!important}
+.wtrip{background:#F6A55E!important;border-color:#FFC891!important;box-shadow:0 5px 0 #D9803A!important}
+.tile .go{color:#36B3AE}
+.sub{color:var(--soft)}
+.mini li,.it .by,.pill{background:#F3EBD6}
+.list li,.it,.wi,.lo{border-top:2px dotted #E8DCC0!important}
+.seg2{background:#F3EBD6!important;border:0!important;box-shadow:none!important}
+.seg2 button[aria-pressed=true]{background:#fff;box-shadow:0 3px 0 rgba(190,160,110,.4)}
+.it .ck{border-color:#7BC96F}.it.on .ck{background:#7BC96F;border-color:#7BC96F}
+.sugg button{border-color:#7BC96F;color:#4FA346}
+#gate{background:rgba(191,234,251,.75)!important}
+#gate .gin{background:#FFFAEA;border:3px solid #fff;border-radius:32px;padding:26px 20px;box-shadow:0 6px 0 rgba(190,160,110,.4)}
+#toast{background:#6B5A43;border-color:#FCE38A}
+.trip{border:3px solid #fff}
 </style>
 </head>
 <body>
@@ -369,14 +404,12 @@ nav.tabs a{font-size:11px}
  <p><b>Qui es-tu ?</b></p><div class="row" style="justify-content:center"><button class="btn pri" data-who="valentin">Valentin</button><button class="btn pri" data-who="elisa">Elisa</button></div></div></div>
 
 <div id="scene" aria-hidden="true"><div class="sc-box">
-<img class="sc-bg" src="v-bg.jpg" alt="" decoding="async">
-<img class="sc-sun" src="v-sun.png" alt="">
-<img class="sc-cl c1" src="v-cloud-1.png" alt=""><img class="sc-cl c2" src="v-cloud-2.png" alt=""><img class="sc-cl c3" src="v-cloud-3.png" alt="">
-<svg class="sc-gulls" viewBox="0 0 60 24"><g fill="none" stroke="#231815" stroke-width="2.4" stroke-linecap="round"><path class="w1" d="M2 10q6-7 12 0q6-7 12 0"/><path class="w2" d="M32 20q5-6 10 0q5-6 10 0"/></g></svg>
-<div class="sc-gl"><i style="left:66%;top:55%;animation-delay:0s"></i><i style="left:70%;top:58%;animation-delay:0.7s"></i><i style="left:64%;top:61%;animation-delay:1.4s"></i><i style="left:68%;top:64%;animation-delay:2.1s"></i><i style="left:72%;top:57%;animation-delay:0.4s"></i><i style="left:62%;top:67%;animation-delay:1.8s"></i></div>
-<svg class="sc-crab" viewBox="-26 -18 52 34"><g stroke="#231815" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-9 4l-6 5M-8 7l-5 6M9 4l6 5M8 7l5 6M-10-2l-7-7M10-2l7-7" fill="none"/><circle cx="-18" cy="-10" r="4.4" fill="#C8473A"/><circle cx="18" cy="-10" r="4.4" fill="#C8473A"/><ellipse cx="0" cy="2" rx="13" ry="8.5" fill="#C8473A"/></g><g><ellipse cx="-4" cy="-1" rx="1.8" ry="2.8" fill="#231815"/><ellipse cx="4" cy="-1" rx="1.8" ry="2.8" fill="#231815"/><path d="M-4 -1l1.8-1 -.9-1.8zM4 -1l1.8-1 -.9-1.8z" fill="#fff"/><path d="M-4 4q4 4 8 0q-4 1.6-8 0z" fill="#231815"/></g></svg>
-<img class="sc-palm" src="v-palm.png" alt="">
-<div class="sc-grain"></div><div class="sc-scratch"></div>
+<img class="sc-bg" src="ac-bg.jpg" alt="" decoding="async">
+<img class="sc-cl c1" src="ac-cloud-1.png" alt=""><img class="sc-cl c2" src="ac-cloud-2.png" alt=""><img class="sc-cl c3" src="ac-cloud-3.png" alt="">
+<svg class="sc-gulls" viewBox="0 0 60 24"><g fill="none" stroke="#5B7A86" stroke-width="2.4" stroke-linecap="round"><path class="w1" d="M2 10q6-7 12 0q6-7 12 0"/><path class="w2" d="M32 20q5-6 10 0q5-6 10 0"/></g></svg>
+<div class="ac-wave"></div>
+<svg class="ac-bf b1" viewBox="-12 -10 24 20"><g class="wg"><ellipse cx="-5" cy="-3" rx="6" ry="5" fill="#FFD84D"/><ellipse cx="5" cy="-3" rx="6" ry="5" fill="#FFD84D"/><ellipse cx="-4" cy="4" rx="4" ry="3.4" fill="#FFB547"/><ellipse cx="4" cy="4" rx="4" ry="3.4" fill="#FFB547"/></g><rect x="-1" y="-6" width="2" height="12" rx="1" fill="#6B5A43"/></svg>
+<svg class="ac-bf b2" viewBox="-12 -10 24 20"><g class="wg"><ellipse cx="-5" cy="-3" rx="6" ry="5" fill="#FF9EC4"/><ellipse cx="5" cy="-3" rx="6" ry="5" fill="#FF9EC4"/><ellipse cx="-4" cy="4" rx="4" ry="3.4" fill="#C9A0FF"/><ellipse cx="4" cy="4" rx="4" ry="3.4" fill="#C9A0FF"/></g><rect x="-1" y="-6" width="2" height="12" rx="1" fill="#6B5A43"/></svg>
 </div></div>
 <header><div class="wrap"><div class="top"><div><div class="logo"><span class="bobbing" data-ic="hibiscus" data-s="34"></span>Ohana</div><div class="sub" id="today"></div></div>
  <button class="ibtn" id="gear" aria-label="Réglages"><span data-ic="shell" data-s="30"></span></button></div>
@@ -486,22 +519,18 @@ nav.tabs a{font-size:11px}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
 <script>
 /* ---------- Petites icônes de l'île (SVG maison, une par widget) ---------- */
-/* Icônes façon dessin animé des années 30-60 : contour à l'encre, yeux « part de tarte », grands sourires, gants blancs */
-const K='#231815';
-const FACE=(x,y)=>`<g stroke="none">${[-1,1].map(d=>`<ellipse cx="${x+d*5.6}" cy="${y}" rx="2.7" ry="4.1" fill="${K}"/><path d="M${x+d*5.6} ${y} l2.7 -1.6 l-1.3 -2.6z" fill="#fff"/><ellipse cx="${x+d*10.8}" cy="${y+4.6}" rx="2.9" ry="1.9" fill="#E8826E" opacity=".85"/>`).join('')}<path d="M${x-6.2} ${y+4.4} Q${x} ${y+13.5} ${x+6.2} ${y+4.4} Q${x} ${y+7.2} ${x-6.2} ${y+4.4}Z" fill="${K}"/><path d="M${x-2.8} ${y+8.8} Q${x} ${y+7.2} ${x+2.8} ${y+8.8} Q${x} ${y+10.9} ${x-2.8} ${y+8.8}Z" fill="#D8493B"/></g>`;
-const GLOVE=(x,y,a=0)=>`<g transform="rotate(${a} ${x} ${y})"><path d="M${x-3} ${y+4} h6 v3 h-6z" fill="#fff"/><circle cx="${x}" cy="${y}" r="4.6" fill="#fff"/><path d="M${x-1.5} ${y-1} v3M${x+1.5} ${y-1} v3" stroke-width="1.2"/></g>`;
-const G=(inner)=>`<g stroke="${K}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">${inner}</g>`;
+const FACE=(x,y,c='#3B2A2A')=>`<circle cx="${x-6}" cy="${y}" r="2.4" fill="${c}"/><circle cx="${x+6}" cy="${y}" r="2.4" fill="${c}"/><path d="M${x-3} ${y+4} q3 3 6 0" stroke="${c}" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="${x-10}" cy="${y+4}" rx="3" ry="2" fill="#FF8FA3" opacity=".7"/><ellipse cx="${x+10}" cy="${y+4}" rx="3" ry="2" fill="#FF8FA3" opacity=".7"/>`;
 const ICONS={
- home:G(`<path d="M7 53h50" stroke-width="3"/><rect x="14" y="30" width="36" height="23" rx="3" fill="#E9C98C"/><path d="M5 32 32 11l27 21z" fill="#C98F3E"/><path d="M15 29l5-7M25 29l3-9M35 29l1-10M45 29l-1-8" stroke-width="1.6"/><rect x="38" y="38" width="9" height="15" rx="4.5" fill="#7A4B2A"/>${FACE(25,39)}`),
- courses:G(`<path d="M24 15c1-7 5-10 8-10 0 5-2 8-5 11M32 15c2-7 7-10 11-9-1 5-5 9-9 11M30 16c-5-4-10-4-13-2 3 3 7 4 11 4" fill="#6E9E5A"/><ellipse cx="32" cy="38" rx="15" ry="18" fill="#E8B547"/><path d="M21 28l22 19M21 46l22-19M18 37h28" stroke-width="1.4" opacity=".45"/><path d="M46 40c5-1 8-5 9-10" fill="none"/>${GLOVE(55,27,-20)}${FACE(31,36)}`),
- poubelles:G(`<path d="M16 22h32l-3 33a4 4 0 0 1-4 3H23a4 4 0 0 1-4-3z" fill="#5E9E97"/><path d="M23 28v24M32 28v24M41 28v24" stroke-width="1.4" opacity=".35"/><rect x="11" y="15" width="42" height="9" rx="4.5" fill="#4A847E"/><rect x="27" y="9" width="10" height="7" rx="3.5" fill="#4A847E"/><path d="M47 13c4-6 10-6 12-3-5 0-8 3-10 6z" fill="#6E9E5A"/>${FACE(32,37)}`),
- cine:G(`<circle cx="22" cy="19" r="7" fill="#FBF4E2"/><circle cx="32" cy="14" r="8" fill="#FBF4E2"/><circle cx="42" cy="19" r="7" fill="#FBF4E2"/><circle cx="27" cy="23" r="6" fill="#F6E7C1"/><circle cx="37" cy="23" r="6" fill="#F6E7C1"/><path d="M14 25h36l-4 31H18z" fill="#C8473A"/><path d="M23 25l2 31M32 25v31M41 25l-2 31" stroke="#FBF4E2" stroke-width="4"/><path d="M14 25h36l-4 31H18z" fill="none"/>${FACE(32,39)}`),
- lettres:G(`<rect x="7" y="16" width="50" height="37" rx="6" fill="#F3E4C3"/><path d="M8 20l24 17 24-17" fill="none"/><path d="M32 33c-3-1-6-4-6-7 0-2 2-4 4-4 1 0 2 1 2 2 0-1 1-2 2-2 2 0 4 2 4 4 0 3-3 6-6 7z" fill="#D9534F" stroke-width="2"/>${FACE(32,42)}`),
- wish:G(`<rect x="12" y="28" width="40" height="28" rx="5" fill="#D9637A"/><rect x="9" y="20" width="46" height="11" rx="5" fill="#C24E66"/><path d="M29 20h6v36h-6z" fill="#E8B547"/><path d="M32 20c-7-11-17-10-15-3 1 4 9 4 15 3zM32 20c7-11 17-10 15-3-1 4-9 4-15 3z" fill="#E8B547"/>${FACE(32,41)}`),
- voyage:G(`<rect x="24" y="8" width="16" height="12" rx="4" fill="none" stroke-width="3.4"/><rect x="9" y="18" width="46" height="37" rx="8" fill="#D98A3D"/><path d="M9 29h46" stroke-width="2"/><circle cx="17" cy="23.5" r="2.6" fill="#E8B547" stroke-width="1.6"/><rect x="41" y="21" width="9" height="5" rx="2" fill="#9CD2BE" stroke-width="1.6"/><circle cx="18" cy="57" r="2.8" fill="#7A4B2A"/><circle cx="46" cy="57" r="2.8" fill="#7A4B2A"/>${FACE(32,40)}`),
- shell:G(`<path d="M32 54C18 54 8 42 10 28c8-12 36-12 44 0 2 14-8 26-22 26z" fill="#F1B7A6"/><path d="M32 52 18 22M32 52 26 18M32 52V17M32 52l6-34M32 52l14-30" stroke-width="2"/><rect x="26" y="50" width="12" height="7" rx="3" fill="#E08A78"/>`),
- hibiscus:G(`<g transform="translate(32 32)">${[0,72,144,216,288].map(a=>`<ellipse rx="10" ry="14" cy="-13" fill="#D9534F" transform="rotate(${a})"/>`).join('')}<circle r="6" fill="#8E2A33"/><path d="M0 0 10 -10" stroke-width="2.4"/><circle cx="11" cy="-11" r="2.6" fill="#E8B547" stroke-width="1.6"/></g>`),
- plus:`<circle cx="32" cy="32" r="22" fill="none" stroke="#8A7A66" stroke-width="3" stroke-dasharray="5 5"/><path d="M32 22v20M22 32h20" stroke="#8A7A66" stroke-width="4" stroke-linecap="round"/>`};
+ home:`<path d="M10 52h44" stroke="#F2D59B" stroke-width="6" stroke-linecap="round"/><rect x="15" y="29" width="34" height="23" rx="5" fill="#FFE2A8"/><path d="M6 31 32 10l26 21z" fill="#E9A83B" stroke="#C98522" stroke-width="2" stroke-linejoin="round"/><path d="M18 27l4-6M26 27l3-8M34 27l2-9M42 27l1-7" stroke="#C98522" stroke-width="2" stroke-linecap="round"/><rect x="27" y="37" width="10" height="15" rx="5" fill="#B8733D"/><circle cx="21" cy="38" r="3" fill="#7FD8E0"/><circle cx="43" cy="38" r="3" fill="#7FD8E0"/><path d="M52 24c4-6 9-5 10-3-4-1-7 1-9 4" fill="#4DB560"/>`,
+ courses:`<path d="M24 12c2-6 6-8 8-8 0 4-2 7-4 9M32 13c1-6 6-9 10-9-1 5-4 8-8 10M30 14c-4-4-9-5-12-4 2 3 6 5 10 5" fill="#4DB560"/><ellipse cx="32" cy="37" rx="15" ry="19" fill="#FFC93C"/><path d="M20 28l24 20M20 44l24-20M18 36l28 0" stroke="#E9A400" stroke-width="2" opacity=".55"/>${FACE(32,36)}`,
+ poubelles:`<rect x="16" y="20" width="32" height="34" rx="7" fill="#2BB3C0"/><rect x="12" y="14" width="40" height="9" rx="4.5" fill="#1B8C97"/><rect x="27" y="9" width="10" height="6" rx="3" fill="#1B8C97"/><path d="M44 12c5-6 11-5 13-3-5 0-8 3-10 6z" fill="#4DB560"/>${FACE(32,36,'#0E3A44')}`,
+ cine:`<circle cx="22" cy="18" r="7" fill="#FFF7E6"/><circle cx="32" cy="14" r="8" fill="#FFFFFF"/><circle cx="42" cy="18" r="7" fill="#FFF7E6"/><circle cx="27" cy="23" r="6" fill="#FFF1D2"/><circle cx="37" cy="23" r="6" fill="#FFF1D2"/><path d="M15 24h34l-4 32H19z" fill="#FF5E7E"/><path d="M24 24l2 32M32 24v32M40 24l-2 32" stroke="#fff" stroke-width="4"/>${FACE(32,40,'#3B2A2A')}`,
+ wish:`<rect x="12" y="28" width="40" height="28" rx="6" fill="#FF8FB1"/><rect x="9" y="20" width="46" height="11" rx="5" fill="#FF6F98"/><rect x="29" y="20" width="6" height="36" fill="#FFD36B"/><path d="M32 20c-7-11-17-10-15-3 1 4 9 4 15 3zM32 20c7-11 17-10 15-3-1 4-9 4-15 3z" fill="#FFC93C"/>${FACE(32,42,'#5A1E33')}`,
+ lettres:`<rect x="8" y="16" width="48" height="36" rx="7" fill="#FFF1E4"/><path d="M9 20l23 17 23-17" fill="none" stroke="#F2BFA0" stroke-width="3" stroke-linejoin="round"/><path d="M32 33c-3-1-6-4-6-7 0-2 2-4 4-4 1 0 2 1 2 2 0-1 1-2 2-2 2 0 4 2 4 4 0 3-3 6-6 7z" fill="#FF5E7E"/>${FACE(32,44,'#7A4E2E')}`,
+ voyage:`<rect x="24" y="9" width="16" height="12" rx="4" fill="none" stroke="#B9452F" stroke-width="4"/><rect x="9" y="18" width="46" height="37" rx="9" fill="#F6A55E"/><rect x="9" y="29" width="46" height="4" fill="#DD6A3E"/><circle cx="17" cy="23.5" r="2.6" fill="#FFE38A"/><rect x="42" y="21" width="8" height="5" rx="2" fill="#7FD8E0"/><circle cx="18" cy="57" r="2.6" fill="#B9452F"/><circle cx="46" cy="57" r="2.6" fill="#B9452F"/>${FACE(32,43,'#5A2A10')}`,
+ shell:`<path d="M32 54C18 54 8 42 10 28c8-12 36-12 44 0 2 14-8 26-22 26z" fill="#FFB3A7"/><path d="M32 54 18 22M32 54 26 18M32 54V17M32 54l6-36M32 54l14-32" stroke="#F08A7C" stroke-width="2.5" stroke-linecap="round"/><rect x="26" y="50" width="12" height="7" rx="3" fill="#F08A7C"/>`,
+ hibiscus:`<g transform="translate(32 32)">${[0,72,144,216,288].map(a=>`<ellipse rx="10" ry="15" cy="-13" fill="#FF5E7E" transform="rotate(${a})"/>`).join('')}<circle r="7" fill="#FFC93C"/><path d="M0 0 9 -9" stroke="#E3405F" stroke-width="2.5" stroke-linecap="round"/><circle cx="10" cy="-10" r="2.5" fill="#FFE38A"/></g>`,
+ plus:`<circle cx="32" cy="32" r="22" fill="none" stroke="#9FC9D3" stroke-width="3" stroke-dasharray="5 5"/><path d="M32 22v20M22 32h20" stroke="#9FC9D3" stroke-width="4" stroke-linecap="round"/>`};
 const ic=(n,s=32)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true">${ICONS[n]||''}</svg>`;
 function paintIcons(root=document){root.querySelectorAll('[data-ic]').forEach(e=>{e.outerHTML=ic(e.dataset.ic,+e.dataset.s||32)})}
 
