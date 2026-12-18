@@ -695,6 +695,11 @@ body::before{background:linear-gradient(#4FB8EE,#5EC4F4)!important}
 .wxchip{position:absolute;top:-19px;right:12px;background:#fff;border:2.5px solid #BFE6F7;border-radius:14px;padding:3px 9px;font:800 14px/1.2 Nunito,sans-serif;color:var(--brown);box-shadow:0 3px 0 rgba(120,170,200,.35)}
 .mailbox{right:0!important}
 @media(max-width:380px){.lgw{font-size:30px!important}.lgi{width:38px;height:38px}}
+
+/* en-tête descendu sous la zone floutée d'iOS */
+:root{--heroH:calc(384px + env(safe-area-inset-top))!important}
+body[data-view]:not([data-view=accueil]){--heroH:calc(160px + env(safe-area-inset-top))!important}
+header{padding-top:calc(max(12px,env(safe-area-inset-top)) + 44px)!important}
 </style>
 </head>
 <body>
