@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-1453-29-12-2000@steinope.github.io
+DTSTAMP:20261222T123104Z
+DTSTART:20261229T190000Z
+DTEND:20261229T211700Z
+SUMMARY:🎬 Le Fabuleux Destin d'Amélie Poulain au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Montmartre\, une serveuse rêveuse et une vieille boîte à souvenirs : le feel-good qui a fait aimer Paris au monde entier.\n2 h 02 · VF\nFiche du film : https://www.grignoux.be/fr/film/1453/x
+URL:https://www.grignoux.be/fr/film/1453/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Le Fabuleux Destin d'Amélie Poulain au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR
