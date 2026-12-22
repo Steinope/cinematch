@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3350-11-1-2045@steinope.github.io
+DTSTAMP:20261222T123104Z
+DTSTART:20270111T194500Z
+DTEND:20270111T220800Z
+SUMMARY:🎬 I Play Rocky au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Avant Rocky\, il y avait un acteur fauché qui refusait de vendre son scénario sans lui dedans.\n2 h 08 · VO s.-t.\nFiche du film : https://www.grignoux.be/fr/film/3350/x
+URL:https://www.grignoux.be/fr/film/3350/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:I Play Rocky au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR
