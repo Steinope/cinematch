@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3366-30-12-2045@steinope.github.io
+DTSTAMP:20261222T123104Z
+DTSTART:20261230T194500Z
+DTEND:20261230T215900Z
+SUMMARY:🎬 Rocky au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Un boxeur de quartier\, une vendeuse timide et des marches à monter en courant : 50 ans et toujours debout.\n1 h 59 · VO s.-t.\nFiche du film : https://www.grignoux.be/fr/film/3366/x
+URL:https://www.grignoux.be/fr/film/3366/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Rocky au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

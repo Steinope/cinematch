@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3390-13-1-2000@steinope.github.io
+DTSTAMP:20261222T123104Z
+DTSTART:20270113T190000Z
+DTEND:20270113T205200Z
+SUMMARY:🎬 Fini de rire ! L'humour politique au garde-à-vous ? au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Des Guignols à France Inter : qui a encore le droit de se moquer du pouvoir ?\n1 h 37 · VF\nFiche du film : https://www.grignoux.be/fr/film/3390/x
+URL:https://www.grignoux.be/fr/film/3390/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Fini de rire ! L'humour politique au garde-à-vous ? au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3372-18-1-1945@steinope.github.io
+DTSTAMP:20261222T123104Z
+DTSTART:20270118T184500Z
+DTEND:20270118T215400Z
+SUMMARY:🎬 You Can See Everything au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Nathan Fielder s'installe chez Elizabeth Holmes juste avant sa prison : trois heures vertigineuses sur le vrai et le faux.\n2 h 54 · VO s.-t.\nFiche du film : https://www.grignoux.be/fr/film/3372/x
+URL:https://www.grignoux.be/fr/film/3372/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:You Can See Everything au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

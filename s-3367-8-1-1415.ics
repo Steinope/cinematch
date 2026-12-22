@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3367-8-1-1415@steinope.github.io
+DTSTAMP:20261222T123104Z
+DTSTART:20270108T131500Z
+DTEND:20270108T145800Z
+SUMMARY:🎬 The Only Living Pickpocket in New York au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:John Turturro en voleur à l'ancienne\, perdu dans un New York qui n'a plus de cash en poche.\n1 h 28 · VO s.-t.\nFiche du film : https://www.grignoux.be/fr/film/3367/x
+URL:https://www.grignoux.be/fr/film/3367/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:The Only Living Pickpocket in New York au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR
