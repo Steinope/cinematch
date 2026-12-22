@@ -2,19 +2,20 @@ BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//Cine-match//FR
 CALSCALE:GREGORIAN
+METHOD:PUBLISH
 BEGIN:VEVENT
 UID:cinematch-ev-3270@steinope.github.io
-DTSTAMP:20261216T085703Z
+DTSTAMP:20261222T123104Z
 DTSTART:20270128T130000Z
 DTEND:20270128T153000Z
-SUMMARY:Ciné-Seniors · CinéSeniors
+SUMMARY:Ciné-Seniors · CinéSeniors : La Troisième Nuit
 LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
-DESCRIPTION:Séance de l'après-midi pour les seniors\, film à annoncer. https://www.grignoux.be/fr/evenement/3270/x
+DESCRIPTION:Daniel Auteuil raconte le sauvetage d'enfants juifs en août 1942\, avec Antoine Reinartz. Séance organisée avec la Ville de Namur\, inscription au 081 24 72 54. https://www.grignoux.be/fr/evenement/3270/x
 URL:https://www.grignoux.be/fr/evenement/3270/x
 BEGIN:VALARM
 TRIGGER:-PT2H
 ACTION:DISPLAY
-DESCRIPTION:CinéSeniors
+DESCRIPTION:CinéSeniors : La Troisième Nuit
 END:VALARM
 END:VEVENT
 END:VCALENDAR
