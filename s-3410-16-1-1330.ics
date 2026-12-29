@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3410-16-1-1330@steinope.github.io
+DTSTAMP:20261229T125658Z
+DTSTART:20270116T123000Z
+DTEND:20270116T142800Z
+SUMMARY:🎬 To Hold a Mountain au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Une bergère\, une adolescente et leurs montagnes du Monténégro\, face à l'armée.\n1 h 43 · VO s.-t.\nFiche du film : https://www.grignoux.be/fr/film/3410/x
+URL:https://www.grignoux.be/fr/film/3410/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:To Hold a Mountain au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

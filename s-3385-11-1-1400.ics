@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3385-11-1-1400@steinope.github.io
+DTSTAMP:20261229T125658Z
+DTSTART:20270111T130000Z
+DTEND:20270111T145500Z
+SUMMARY:🎬 En haut de la pile au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Deux amoureux veulent un enfant\, et toute la famille s'en mêle. Avec de très mauvaises idées.\n1 h 40 · VF\nFiche du film : https://www.grignoux.be/fr/film/3385/x
+URL:https://www.grignoux.be/fr/film/3385/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:En haut de la pile au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

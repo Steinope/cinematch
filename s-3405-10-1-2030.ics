@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3405-10-1-2030@steinope.github.io
+DTSTAMP:20261229T125658Z
+DTSTART:20270110T193000Z
+DTEND:20270110T214500Z
+SUMMARY:🎬 Mouse au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:L'été 2002\, deux meilleures amies inséparables\, et l'accident qui change tout.\n2 h 00 · VO s.-t.\nFiche du film : https://www.grignoux.be/fr/film/3405/x
+URL:https://www.grignoux.be/fr/film/3405/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Mouse au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

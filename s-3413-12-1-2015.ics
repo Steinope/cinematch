@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3413-12-1-2015@steinope.github.io
+DTSTAMP:20261229T125658Z
+DTSTART:20270112T191500Z
+DTEND:20270112T213000Z
+SUMMARY:🎬 Werwulf : La Bête maudite au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Un paysan maudit\, la pleine lune et l'Angleterre médiévale : le réalisateur de Nosferatu va encore plus loin.\n2 h 00 · VO s.-t.\nFiche du film : https://www.grignoux.be/fr/film/3413/x
+URL:https://www.grignoux.be/fr/film/3413/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Werwulf : La Bête maudite au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR

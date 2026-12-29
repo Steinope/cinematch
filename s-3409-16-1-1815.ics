@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cine-match//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:cinematch-s-3409-16-1-1815@steinope.github.io
+DTSTAMP:20261229T125658Z
+DTSTART:20270116T171500Z
+DTEND:20270116T192600Z
+SUMMARY:🎬 Tabloïd au Caméo
+LOCATION:Cinéma Caméo\, Rue des Carmes 49\, 5000 Namur
+DESCRIPTION:Londres\, 1969 : Rupert Murdoch achète un journal moribond et invente la presse à scandale.\n1 h 56 · VO s.-t.\nFiche du film : https://www.grignoux.be/fr/film/3409/x
+URL:https://www.grignoux.be/fr/film/3409/x
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Tabloïd au Caméo dans 2 h
+END:VALARM
+END:VEVENT
+END:VCALENDAR
